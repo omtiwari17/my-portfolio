@@ -615,6 +615,19 @@ body.light #themeToggle .theme-icon-moon {
   background: var(--grad-hero);
 }
 
+.section-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.section-header-row .section-title {
+  margin-bottom: 0;
+}
+
 /* ===== GRID SYSTEM ===== */
 .grid {
   display: grid;
@@ -1074,6 +1087,52 @@ kbd {
   font-size: 0.84rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* ===== CLOSING CTA BANNER & EMPTY STATE ===== */
+.cta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  padding: 1.75rem 2rem;
+}
+
+.cta-banner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.cta-banner p {
+  font-size: 0.94rem;
+  max-width: 56ch;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.25rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state p {
+  font-size: 0.92rem;
+  margin: 0.35rem auto 1.1rem;
+  max-width: 44ch;
 }
 
 /* ===== FORM ===== */
@@ -1834,6 +1893,15 @@ input::placeholder, textarea::placeholder {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.1rem;
+  }
+
+  .cta-banner {
+    padding: 1.35rem;
+  }
+
+  .cta-actions,
+  .cta-actions .btn {
+    width: 100%;
   }
 
   .projects-controls {
