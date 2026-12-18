@@ -356,7 +356,7 @@ if (codeTarget) {
     { text: 'hello world!', delay: 200 },
     { text: 'profile = {', delay: 700 },
     { text: '  name: "Om Tiwari",', delay: 1000 },
-    { text: '  role: "CS Graduate",', delay: 1200 },
+    { text: '  role: "Associate Software Engineer",', delay: 1200 },
     { text: '  stack: ["Python", "Django", "AWS"],', delay: 1400 },
     { text: '  status: "available for roles"', delay: 1600 },
     { text: '}', delay: 1900 },
