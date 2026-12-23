@@ -875,7 +875,12 @@ kbd {
 }
 
 .work-grid {
-  align-items: start;
+  align-items: stretch;
+}
+
+.work-grid .card {
+  display: flex;
+  flex-direction: column;
 }
 
 .work-card-meta {
@@ -889,6 +894,7 @@ kbd {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.65rem;
+  margin-top: auto;
 }
 
 /* ===== COPY EMAIL BOX & TOAST ===== */
