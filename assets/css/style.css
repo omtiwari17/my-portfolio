@@ -868,22 +868,14 @@ kbd {
   border: 1px solid rgba(52, 211, 153, 0.3);
 }
 
-.project-badge.private {
-  background: rgba(148, 163, 184, 0.12);
-  color: var(--muted);
-  border: 1px solid var(--border-light);
-}
-
 .light .project-badge.live {
   background: rgba(5, 150, 105, 0.1);
   color: #047857;
   border-color: rgba(5, 150, 105, 0.3);
 }
 
-.light .project-badge.private {
-  background: #f1f5f9;
-  color: #475569;
-  border-color: #cbd5e1;
+.work-grid {
+  align-items: start;
 }
 
 .work-card-meta {
@@ -897,12 +889,6 @@ kbd {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin-top: auto;
-}
-
-.source-note {
-  font-size: 0.78rem;
-  color: var(--muted);
 }
 
 /* ===== COPY EMAIL BOX & TOAST ===== */
