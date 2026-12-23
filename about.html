@@ -65,32 +65,6 @@
   <script defer src="assets/js/main.js"></script>
   <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
-  <style>
-    .cards-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    @media (max-width: 560px) {
-      .cards-4 { grid-template-columns: 1fr; }
-    }
-    .cert-org-badge.aws {
-      background: rgba(255, 153, 0, .14);
-      border-color: rgba(255, 153, 0, .35);
-      color: #ff9900;
-    }
-    .light .cert-org-badge.aws {
-      background: rgba(255, 153, 0, .1);
-      border-color: rgba(255, 153, 0, .3);
-      color: #b35c00;
-    }
-    .cert-org-badge.tcs {
-      background: rgba(0, 112, 194, .14);
-      border-color: rgba(0, 112, 194, .35);
-      color: #38bdf8;
-    }
-    .light .cert-org-badge.tcs {
-      background: rgba(0, 112, 194, .1);
-      border-color: rgba(0, 112, 194, .3);
-      color: #0059a3;
-    }
-  </style>
 </head>
 <body class="theme-auto">
   <!-- Preloader -->
@@ -165,7 +139,7 @@
     <!-- Certifications Grid -->
     <section class="section alt reveal">
       <h2 class="section-title">Certifications</h2>
-      <div class="grid cards-4">
+      <div class="grid certs-row">
         <!-- Cert 1 -->
         <div class="card hover glow tilt">
           <div class="cert-header">
