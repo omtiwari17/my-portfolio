@@ -883,18 +883,25 @@ kbd {
   flex-direction: column;
 }
 
+.work-grid .project-header-row {
+  flex-wrap: wrap;
+}
+
+.work-grid .tags {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.btn.small.work-live-btn {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
 .work-card-meta {
   font-size: 0.84rem;
   color: var(--muted);
   margin: 0.15rem 0 0.65rem;
-}
-
-.work-card-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: auto;
 }
 
 /* ===== COPY EMAIL BOX & TOAST ===== */
