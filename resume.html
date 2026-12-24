@@ -37,37 +37,6 @@
   <script defer src="assets/js/main.js"></script>
   <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
-  <style>
-    .certs-row {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    @media (max-width: 900px) {
-      .certs-row { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 700px) {
-      .certs-row { grid-template-columns: 1fr; }
-    }
-    .cert-org-badge.aws {
-      background: rgba(255, 153, 0, .14);
-      border-color: rgba(255, 153, 0, .35);
-      color: #ff9900;
-    }
-    .light .cert-org-badge.aws {
-      background: rgba(255, 153, 0, .1);
-      border-color: rgba(255, 153, 0, .3);
-      color: #b35c00;
-    }
-    .cert-org-badge.tcs {
-      background: rgba(0, 112, 194, .14);
-      border-color: rgba(0, 112, 194, .35);
-      color: #38bdf8;
-    }
-    .light .cert-org-badge.tcs {
-      background: rgba(0, 112, 194, .1);
-      border-color: rgba(0, 112, 194, .3);
-      color: #0059a3;
-    }
-  </style>
 </head>
 <body class="theme-auto">
   <!-- Preloader -->
@@ -225,7 +194,7 @@
               <h3>Cloud Foundations</h3>
               <p class="muted" style="font-size:.84rem; margin:.1rem 0 .5rem;">Issued Jun 17, 2025</p>
               <p style="font-size:.88rem; color:var(--muted);">AWS Academy Graduate certificate - core AWS services and cloud concepts.</p>
-              <div style="margin-top:.75rem;">
+              <div class="cert-actions">
                 <a class="btn small outline" href="https://drive.google.com/file/d/1RoXQzyyL8TqMRHVOw1PTv3wtq8leyox_/view?usp=sharing" target="_blank" rel="noopener">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
                   View Badge
@@ -244,7 +213,7 @@
               <h3>Cloud Architecting</h3>
               <p class="muted" style="font-size:.84rem; margin:.1rem 0 .5rem;">Issued Jul 2, 2025</p>
               <p style="font-size:.88rem; color:var(--muted);">AWS Academy Graduate certificate - designing scalable, resilient architectures.</p>
-              <div style="margin-top:.75rem;">
+              <div class="cert-actions">
                 <a class="btn small outline" href="https://drive.google.com/file/d/1nzfnkCX_TEaOgcfilgIgcWcMB2fS5k6P/view?usp=sharing" target="_blank" rel="noopener">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
                   View Badge
@@ -261,9 +230,12 @@
                 </div>
                 <span class="pill">80 hrs</span>
               </div>
-              <h3>Generative AI</h3>
+              <h3>Generative AI Engineering</h3>
               <p class="muted" style="font-size:.84rem; margin:.1rem 0 .5rem;">Apr - May 2026</p>
-              <p style="font-size:.88rem; color:var(--muted);">Skill project in Generative AI - foundation models, prompt engineering, and apps.</p>
+              <p style="font-size:.88rem; color:var(--muted);">Skill project in Generative AI - foundation models, prompt engineering, and AI web applications.</p>
+              <div class="cert-actions">
+                <span class="cert-status">Skill Project · Datagami</span>
+              </div>
             </div>
 
             <!-- Cert 4 -->
@@ -275,10 +247,10 @@
                 </div>
                 <span class="pill">80 hrs</span>
               </div>
-              <h3>Agentic AI</h3>
+              <h3>Agentic AI Specialization</h3>
               <p class="muted" style="font-size:.84rem; margin:.1rem 0 .5rem;">Jan - Feb 2026</p>
               <p style="font-size:.88rem; color:var(--muted);">Practical training in autonomous agent design and multi-agent coordination.</p>
-              <div style="margin-top:.75rem;">
+              <div class="cert-actions">
                 <a class="btn small outline" href="https://drive.google.com/file/d/1HOYkEgzWUkQny9Xchn0THtwkviwbcTcK/view?usp=drive_link" target="_blank" rel="noopener">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
                   View Cert
@@ -298,7 +270,7 @@
               <h3>DevOps Foundation</h3>
               <p class="muted" style="font-size:.84rem; margin:.1rem 0 .5rem;">Feb - Mar 2026</p>
               <p style="font-size:.88rem; color:var(--muted);">CI/CD pipelines, containerization, infrastructure automation, and cloud deployments.</p>
-              <div style="margin-top:.75rem;">
+              <div class="cert-actions">
                 <a class="btn small outline" href="https://drive.google.com/file/d/1YSG1NZkOxdCIYHRAJteghK8ok4z_el87/view?usp=drive_link" target="_blank" rel="noopener">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
                   View Cert
@@ -317,7 +289,7 @@
               <h3>CodeVita Season 13</h3>
               <p class="muted" style="font-size:.84rem; margin:.1rem 0 .5rem;">Global Certificate</p>
               <p style="font-size:.88rem; color:var(--muted);">Recognized for competitive programming performance in TCS CodeVita.</p>
-              <div style="margin-top:.75rem;">
+              <div class="cert-actions">
                 <a class="btn small outline" href="https://drive.google.com/file/d/1fe_fEjJS9PSmEtSFx6xbCK0qobQowI8m/view?usp=sharing" target="_blank" rel="noopener">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
                   View Certificate

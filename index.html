@@ -254,16 +254,16 @@ profile = {
         <h2 class="section-title">Core Competencies & Stack</h2>
         <div class="grid skills-grid">
           <div class="card skill hover glow tilt">
-            <h3>Languages & Backend</h3>
+            <h3>Backend & Cross-Platform</h3>
             <div style="margin-top: 0.4rem;">
-              <span class="pill">Python</span><span class="pill">Django</span><span class="pill">REST APIs</span><span class="pill">C / C++</span>
+              <span class="pill">Python</span><span class="pill">Django REST</span><span class="pill">Flutter</span><span class="pill">Capacitor</span><span class="pill">C / C++</span>
             </div>
           </div>
 
           <div class="card skill hover glow tilt">
-            <h3>Cloud Architecture</h3>
+            <h3>Cloud & Platform Services</h3>
             <div style="margin-top: 0.4rem;">
-              <span class="pill">AWS EC2</span><span class="pill">AWS S3</span><span class="pill">AWS IAM</span><span class="pill">VPC</span>
+              <span class="pill">AWS EC2</span><span class="pill">AWS S3</span><span class="pill">AWS IAM</span><span class="pill">VPC</span><span class="pill">Firebase</span>
             </div>
           </div>
 
@@ -275,9 +275,9 @@ profile = {
           </div>
 
           <div class="card skill hover glow tilt">
-            <h3>DevOps & Tools</h3>
+            <h3>DevOps & Automation</h3>
             <div style="margin-top: 0.4rem;">
-              <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">GitHub Actions</span><span class="pill">Celery</span><span class="pill">Git</span>
+              <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">GitHub Actions</span><span class="pill">Scheduled Jobs</span><span class="pill">Git</span>
             </div>
           </div>
         </div>
@@ -285,8 +285,33 @@ profile = {
 
       <!-- Featured Projects Section -->
       <section class="section alt reveal">
-        <h2 class="section-title">Featured Projects</h2>
-        <div class="grid cards-3">
+        <div class="section-header-row">
+          <h2 class="section-title">Featured Projects</h2>
+          <a class="accent-link" href="projects">View all 8 projects →</a>
+        </div>
+        <div class="grid cards-3 featured-projects">
+          <a
+            class="card hover glow tilt"
+            href="projects#memora-vault"
+          >
+            <img
+              class="project-img"
+              src="assets/img/memora.png"
+              alt="Memora Personal Memory Vault preview"
+              loading="lazy"
+            />
+            <div class="project-header-row">
+              <h3>Memora - Memory Vault</h3>
+              <span class="project-badge flagship">Flagship</span>
+            </div>
+            <p>
+              Live at memora.omtiwari.dev - cross-device external memory system built with Django 5 and HTMX for instant capture into 8+ smart vaults.
+            </p>
+            <div class="tags">
+              <span class="pill">Django 5</span><span class="pill">HTMX</span><span class="pill">PostgreSQL</span>
+            </div>
+          </a>
+
           <a
             class="card hover glow tilt"
             href="projects#live-cricket-winpulse"
@@ -304,7 +329,9 @@ profile = {
             <p>
               Real-time cricket dashboard integrating live sports API to calculate dynamic, ball-by-ball win probabilities using custom WASP algorithms.
             </p>
-            <span class="pill">Django</span><span class="pill">Python</span><span class="pill">REST API</span>
+            <div class="tags">
+              <span class="pill">Django</span><span class="pill">Python</span><span class="pill">REST API</span>
+            </div>
           </a>
 
           <a
@@ -324,27 +351,9 @@ profile = {
             <p>
               End-to-end DevOps pipeline containerizing and deploying a Multi-Agent system to Kubernetes with GitHub Actions CI/CD and rolling updates.
             </p>
-            <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">CI/CD</span>
-          </a>
-
-          <a
-            class="card hover glow tilt"
-            href="projects#patient-depict-system"
-          >
-            <img
-              class="project-img"
-              src="assets/img/pds.png"
-              alt="Patient Depict System preview"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Patient Depict System</h3>
-              <span class="project-badge ai">Fullstack</span>
+            <div class="tags">
+              <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">CI/CD</span>
             </div>
-            <p>
-              Django web app for medical record management with secure authentication and privacy-safe tokenized status sharing links.
-            </p>
-            <span class="pill">Django</span><span class="pill">Python</span><span class="pill">SQLite</span>
           </a>
         </div>
       </section>
@@ -415,6 +424,22 @@ profile = {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing CTA Section -->
+      <section class="section reveal">
+        <div class="card glow cta-banner">
+          <div>
+            <h2>Want to explore more or start a conversation?</h2>
+            <p class="muted">
+              Browse all 8 projects across backend systems, cloud infrastructure, and AI, or send a message directly.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn ripple" href="projects">Explore All Projects →</a>
+            <a class="btn outline ripple" href="contact">Get in Touch</a>
           </div>
         </div>
       </section>

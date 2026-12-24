@@ -81,6 +81,8 @@ $$('.btn').forEach(btn => {
 // ===== PROJECT SEARCH & FILTER =====
 const searchInput = $('#projectSearch');
 const projectCountEl = $('#projectCount');
+const projectEmptyEl = $('#projectEmptyState');
+const resetProjectFiltersBtn = $('#resetProjectFilters');
 const filterButtons = $$('[data-filter]');
 const projects = $$('.project');
 
@@ -104,14 +106,34 @@ function filterProjects() {
   if (projectCountEl) {
     projectCountEl.textContent = `Showing ${visibleCount} of ${projects.length} Projects`;
   }
+  if (projectEmptyEl) {
+    projectEmptyEl.hidden = visibleCount > 0;
+  }
 }
 
 filterButtons.forEach(btn => {
   btn.addEventListener('click', () => {
-    filterButtons.forEach(b => b.classList.remove('active'));
+    filterButtons.forEach(b => {
+      b.classList.remove('active');
+      b.classList.add('outline');
+      b.setAttribute('aria-pressed', 'false');
+    });
     btn.classList.add('active');
+    btn.classList.remove('outline');
+    btn.setAttribute('aria-pressed', 'true');
     filterProjects();
   });
+});
+
+resetProjectFiltersBtn?.addEventListener('click', () => {
+  if (searchInput) searchInput.value = '';
+  const allBtn = $('[data-filter="all"]');
+  if (allBtn) {
+    allBtn.click();
+  } else {
+    filterProjects();
+  }
+  searchInput?.focus();
 });
 
 searchInput?.addEventListener('input', filterProjects);
@@ -356,7 +378,7 @@ if (codeTarget) {
     { text: 'hello world!', delay: 200 },
     { text: 'profile = {', delay: 700 },
     { text: '  name: "Om Tiwari",', delay: 1000 },
-    { text: '  role: "CS Graduate",', delay: 1200 },
+    { text: '  role: "Associate Software Engineer",', delay: 1200 },
     { text: '  stack: ["Python", "Django", "AWS"],', delay: 1400 },
     { text: '  status: "available for roles"', delay: 1600 },
     { text: '}', delay: 1900 },

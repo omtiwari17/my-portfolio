@@ -615,6 +615,19 @@ body.light #themeToggle .theme-icon-moon {
   background: var(--grad-hero);
 }
 
+.section-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.section-header-row .section-title {
+  margin-bottom: 0;
+}
+
 /* ===== GRID SYSTEM ===== */
 .grid {
   display: grid;
@@ -849,6 +862,75 @@ kbd {
   border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
+.project-badge.live {
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.light .project-badge.flagship {
+  background: rgba(217, 119, 6, 0.1);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.3);
+}
+
+.light .project-badge.devops {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+.light .project-badge.ai {
+  background: rgba(124, 58, 237, 0.1);
+  color: #6d28d9;
+  border-color: rgba(124, 58, 237, 0.28);
+}
+
+.light .project-badge.live {
+  background: rgba(5, 150, 105, 0.1);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+.featured-projects .card,
+.project-grid .project {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-projects .tags {
+  margin-top: auto;
+  padding-top: 0.45rem;
+}
+
+.project-grid .project .tags {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.work-grid {
+  align-items: stretch;
+}
+
+.work-grid .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card-meta {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0.15rem 0 0.65rem;
+}
+
+.work-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
 /* ===== COPY EMAIL BOX & TOAST ===== */
 .copy-email-box {
   display: flex;
@@ -994,7 +1076,7 @@ kbd {
 
 .certs-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
 }
 
@@ -1076,7 +1158,58 @@ kbd {
   font-variant-numeric: tabular-nums;
 }
 
+/* ===== CLOSING CTA BANNER & EMPTY STATE ===== */
+.cta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  padding: 1.75rem 2rem;
+}
+
+.cta-banner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.cta-banner p {
+  font-size: 0.94rem;
+  max-width: 56ch;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.25rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state p {
+  font-size: 0.92rem;
+  margin: 0.35rem auto 1.1rem;
+  max-width: 44ch;
+}
+
 /* ===== FORM ===== */
+.form-card {
+  margin-top: 1.5rem;
+  padding: 2rem;
+}
+
 .form .row {
   display: flex;
   flex-direction: column;
@@ -1377,6 +1510,9 @@ input::placeholder, textarea::placeholder {
 
 /* ===== ENHANCED IMAGE HOVER ===== */
 .card.hover .project-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
   transition: transform var(--t-mid), filter var(--t-mid);
   border-radius: var(--radius);
 }
@@ -1387,7 +1523,22 @@ input::placeholder, textarea::placeholder {
 }
 
 /* ===== CERTIFICATE CARDS ===== */
-.cert-card { margin-bottom: 0.25rem; }
+.cert-card {
+  margin-bottom: 0.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-actions {
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.cert-status {
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
 
 .cert-header {
   display: flex;
@@ -1421,6 +1572,30 @@ input::placeholder, textarea::placeholder {
   color: var(--accent-2);
 }
 
+.cert-org-badge.aws {
+  background: rgba(255, 153, 0, 0.14);
+  border-color: rgba(255, 153, 0, 0.35);
+  color: #ff9900;
+}
+
+.light .cert-org-badge.aws {
+  background: rgba(255, 153, 0, 0.1);
+  border-color: rgba(255, 153, 0, 0.3);
+  color: #b35c00;
+}
+
+.cert-org-badge.tcs {
+  background: rgba(0, 112, 194, 0.14);
+  border-color: rgba(0, 112, 194, 0.35);
+  color: #38bdf8;
+}
+
+.light .cert-org-badge.tcs {
+  background: rgba(0, 112, 194, 0.1);
+  border-color: rgba(0, 112, 194, 0.3);
+  color: #0059a3;
+}
+
 .accent-link {
   color: var(--accent);
   font-size: 0.85rem;
@@ -1441,6 +1616,7 @@ input::placeholder, textarea::placeholder {
   --muted-2:      #94a3b8;
   --accent:       #0284c7;
   --accent-hover: #0369a1;
+  --purple:       #7c3aed;
   --accent-glow:  rgba(2, 132, 199, 0.14);
   --border:       #e2e8f0;
   --border-hover: rgba(2, 132, 199, 0.4);
@@ -1658,7 +1834,7 @@ input::placeholder, textarea::placeholder {
   .cards-3       { grid-template-columns: 1fr; }
   .skills-grid   { grid-template-columns: 1fr; }
   .resume-grid   { grid-template-columns: 1fr; grid-template-areas: "left" "right" "certs"; }
-  .certs-row     { grid-template-columns: 1fr; }
+  .certs-row     { grid-template-columns: repeat(2, 1fr); }
   .bullets.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 1.25rem; }
 
   .hero-art .card-xl {
@@ -1834,6 +2010,23 @@ input::placeholder, textarea::placeholder {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.1rem;
+  }
+
+  .cta-banner {
+    padding: 1.35rem;
+  }
+
+  .cta-actions,
+  .cta-actions .btn {
+    width: 100%;
+  }
+
+  .certs-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card {
+    padding: 1.35rem;
   }
 
   .projects-controls {
