@@ -7,7 +7,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const yearEl = $('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// ===== ACTIVE NAVIGATION LINK =====
+// ===== ACTIVE NAV =====
 const rawPath = window.location.pathname.replace(/\/index(\.html)?$/, '').replace(/\/$/, '');
 const currentSlug = rawPath.split('/').pop() || '';
 
@@ -23,7 +23,7 @@ $$('.nav a').forEach(link => {
   }
 });
 
-// ===== THEME TOGGLE & PERSISTENCE =====
+// ===== THEME TOGGLE & PERSISTENCE (Warm Carbon Dark Default) =====
 const themeToggle = $('#themeToggle');
 
 function applyTheme() {
@@ -34,28 +34,23 @@ function applyTheme() {
 }
 
 if (!localStorage.getItem('theme')) {
-  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-  localStorage.setItem('theme', prefersLight ? 'light' : 'dark');
+  localStorage.setItem('theme', 'dark');
 }
 
 applyTheme();
 
 function toggleTheme(announce = false) {
-  const next = localStorage.getItem('theme') === 'dark' ? 'light' : 'dark';
+  const next = localStorage.getItem('theme') === 'light' ? 'dark' : 'light';
   localStorage.setItem('theme', next);
   applyTheme();
   if (announce) {
-    showToast(`Switched to ${next === 'light' ? 'Light' : 'Dark'} theme`);
+    showToast(`${next === 'light' ? 'Paper Light' : 'Carbon Dark'} mode`);
   }
-}
-
-function isLight() {
-  return document.body.classList.contains('light');
 }
 
 themeToggle?.addEventListener('click', () => toggleTheme(false));
 
-// ===== MOBILE NAVIGATION DRAWER =====
+// ===== MOBILE MENU =====
 const menuToggle = $('#menuToggle');
 const nav = $('#nav');
 
@@ -80,7 +75,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// ===== SUBTLE SCROLL REVEAL =====
+// ===== SCROLL REVEAL (Immediate for above-fold / tall viewports) =====
 const revealEls = $$('.reveal');
 if (prefersReducedMotion || !('IntersectionObserver' in window)) {
   revealEls.forEach(el => el.classList.add('is-visible'));
@@ -92,14 +87,113 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' });
+  }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
+
   revealEls.forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 1.1) {
+    if (el.getBoundingClientRect().top < window.innerHeight * 1.1) {
       el.classList.add('is-visible');
     } else {
       io.observe(el);
     }
+  });
+}
+
+// ===== INTERACTIVE HOVER IMAGE PREVIEW (Selected Work Index) =====
+const workIndexRows = $$('.work-index-row');
+const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (workIndexRows.length && isFinePointer && !prefersReducedMotion) {
+  const preview = document.createElement('div');
+  preview.className = 'hover-preview';
+  preview.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(preview);
+
+  let targetX = 0;
+  let targetY = 0;
+  let curX = 0;
+  let curY = 0;
+  let visible = false;
+  let rafId = null;
+
+  function renderPreviewContent(row) {
+    const src = row.dataset.previewImg;
+    const label = row.dataset.previewLabel || '';
+    const meta = row.dataset.previewMeta || '';
+    const posterTitle = row.dataset.previewPoster;
+
+    preview.innerHTML = '';
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      preview.appendChild(img);
+    } else {
+      const poster = document.createElement('div');
+      poster.className = 'hover-preview-poster';
+      const top = document.createElement('span');
+      top.textContent = meta || 'Production';
+      const strong = document.createElement('strong');
+      strong.textContent = posterTitle || label;
+      const bot = document.createElement('span');
+      bot.textContent = 'LIVE IN PRODUCTION';
+      poster.append(top, strong, bot);
+      preview.appendChild(poster);
+    }
+
+    const cap = document.createElement('div');
+    cap.className = 'hover-preview-cap';
+    const capLeft = document.createElement('span');
+    capLeft.textContent = label;
+    const capRight = document.createElement('span');
+    capRight.textContent = meta;
+    cap.append(capLeft, capRight);
+    preview.appendChild(cap);
+  }
+
+  function tick() {
+    curX += (targetX - curX) * 0.22;
+    curY += (targetY - curY) * 0.22;
+    preview.style.transform = `translate3d(${Math.round(curX)}px, ${Math.round(curY)}px, 0) scale(${visible ? 1 : 0.94})`;
+    if (visible || Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function positionFromEvent(e) {
+    const pw = 340;
+    const ph = 246;
+    const pad = 22;
+    let x = e.clientX + pad;
+    let y = e.clientY - ph / 2;
+    if (x + pw > window.innerWidth - 16) x = e.clientX - pw - pad;
+    if (y < 76) y = 76;
+    if (y + ph > window.innerHeight - 16) y = window.innerHeight - ph - 16;
+    targetX = x;
+    targetY = y;
+    if (!visible) {
+      curX = x;
+      curY = y;
+    }
+  }
+
+  workIndexRows.forEach(row => {
+    row.addEventListener('pointerenter', (e) => {
+      renderPreviewContent(row);
+      positionFromEvent(e);
+      visible = true;
+      preview.classList.add('active');
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    });
+    row.addEventListener('pointermove', (e) => {
+      positionFromEvent(e);
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }, { passive: true });
+    row.addEventListener('pointerleave', () => {
+      visible = false;
+      preview.classList.remove('active');
+    });
   });
 }
 
@@ -120,15 +214,13 @@ function filterProjects() {
   projects.forEach(p => {
     const tags = (p.dataset.tags || '').toLowerCase();
     const text = p.textContent.toLowerCase();
-    const showTag = tag === 'all' || tags.includes(tag);
-    const showQuery = !query || text.includes(query);
-    const show = showTag && showQuery;
+    const show = (tag === 'all' || tags.includes(tag)) && (!query || text.includes(query));
     p.style.display = show ? '' : 'none';
     if (show) visibleCount++;
   });
 
   if (projectCountEl) {
-    projectCountEl.textContent = `Showing ${visibleCount} of ${projects.length} projects`;
+    projectCountEl.textContent = `Showing ${visibleCount} of ${projects.length}`;
   }
   if (projectEmptyEl) {
     projectEmptyEl.hidden = visibleCount > 0;
@@ -157,22 +249,20 @@ resetProjectFiltersBtn?.addEventListener('click', () => {
 
 searchInput?.addEventListener('input', filterProjects);
 
-// ===== COMMAND PALETTE (Ctrl+K / Cmd+K) =====
+// ===== COMMAND PALETTE (Ctrl+K / Cmd+K / ?) =====
 const CMD_ITEMS = [
   { group: 'Pages', label: 'Home', hint: 'H', action: () => navigate('/') },
   { group: 'Pages', label: 'Projects & Production Systems', hint: 'P', action: () => navigate('projects') },
   { group: 'Pages', label: 'About', hint: 'A', action: () => navigate('about') },
   { group: 'Pages', label: 'Resume', hint: 'R', action: () => navigate('resume') },
   { group: 'Pages', label: 'Contact', hint: 'C', action: () => navigate('contact') },
-  { group: 'Projects', label: 'FitMom Belly - Postpartum Coaching', hint: 'Live', action: () => window.open('https://fitmombelly.com', '_blank', 'noopener,noreferrer') },
-  { group: 'Projects', label: 'Memora - Personal Memory Vault', hint: 'Live', action: () => window.open('https://memora.omtiwari.dev', '_blank', 'noopener,noreferrer') },
-  { group: 'Projects', label: 'Live Cricket WinPulse', hint: 'Live', action: () => window.open('https://live-cricket-winpulse.onrender.com', '_blank', 'noopener,noreferrer') },
-  { group: 'Projects', label: 'K8s Manufacturing Deployment', hint: 'DevOps', action: () => navigate('projects#deploy-manufacturing-k8s') },
-  { group: 'Projects', label: 'Multi-Agent Manufacturing System', hint: 'AI Agents', action: () => navigate('projects#multi-agent-system') },
-  { group: 'Actions', label: 'Toggle Dark / Light Theme', hint: 'T', action: () => toggleTheme(true) },
+  { group: 'Live Work', label: 'Memora - Personal Memory Vault', hint: 'Live', action: () => window.open('https://memora.omtiwari.dev', '_blank', 'noopener,noreferrer') },
+  { group: 'Live Work', label: 'FitMom Belly - Postpartum Coaching', hint: 'Live', action: () => window.open('https://fitmombelly.com', '_blank', 'noopener,noreferrer') },
+  { group: 'Live Work', label: 'Live Cricket WinPulse', hint: 'Demo', action: () => window.open('https://live-cricket-winpulse.onrender.com', '_blank', 'noopener,noreferrer') },
+  { group: 'Actions', label: 'Toggle Carbon Dark / Paper Light', hint: 'T', action: () => toggleTheme(true) },
   { group: 'Actions', label: 'Download Resume PDF', hint: 'PDF', action: () => window.open('https://drive.google.com/file/d/1TSF3Wf_30CzVi_2ymFzF89lOqwu2uoW4/view?usp=sharing', '_blank', 'noopener,noreferrer') },
-  { group: 'Links', label: 'GitHub', hint: 'omtiwari17', action: () => window.open('https://github.com/omtiwari17', '_blank', 'noopener,noreferrer') },
-  { group: 'Links', label: 'LinkedIn', hint: 'tiwariom', action: () => window.open('https://www.linkedin.com/in/tiwariom/', '_blank', 'noopener,noreferrer') },
+  { group: 'Social', label: 'GitHub', hint: 'omtiwari17', action: () => window.open('https://github.com/omtiwari17', '_blank', 'noopener,noreferrer') },
+  { group: 'Social', label: 'LinkedIn', hint: 'tiwariom', action: () => window.open('https://www.linkedin.com/in/tiwariom/', '_blank', 'noopener,noreferrer') },
 ];
 
 function navigate(href) {
@@ -192,16 +282,16 @@ function ensureCommandPalette() {
   cmdOverlay.id = 'cmdOverlay';
   cmdOverlay.hidden = true;
   cmdOverlay.innerHTML = `
-    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick Navigation">
       <div class="cmd-input-row">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input class="cmd-input" id="cmdInput" type="text" placeholder="Jump to a page, project, or action..." autocomplete="off" aria-label="Search commands" />
+        <span class="mono" style="color:var(--accent);font-weight:700;">&gt;</span>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="Type a page, project, or action..." autocomplete="off" aria-label="Search commands" />
         <kbd>Esc</kbd>
       </div>
       <div class="cmd-list" id="cmdList" role="listbox"></div>
       <div class="cmd-foot">
-        <span>Navigate with <kbd>&uarr;</kbd> <kbd>&darr;</kbd> and <kbd>Enter</kbd></span>
-        <span>Press <kbd>T</kbd> for theme</span>
+        <span>Arrows + Enter</span>
+        <span>Press T for theme</span>
       </div>
     </div>
   `;
@@ -219,18 +309,14 @@ function ensureCommandPalette() {
   });
 
   cmdInput.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown' && cmdFiltered.length) {
       e.preventDefault();
-      if (cmdFiltered.length) {
-        cmdIndex = (cmdIndex + 1) % cmdFiltered.length;
-        updateCommandSelection();
-      }
-    } else if (e.key === 'ArrowUp') {
+      cmdIndex = (cmdIndex + 1) % cmdFiltered.length;
+      updateCommandSelection();
+    } else if (e.key === 'ArrowUp' && cmdFiltered.length) {
       e.preventDefault();
-      if (cmdFiltered.length) {
-        cmdIndex = (cmdIndex - 1 + cmdFiltered.length) % cmdFiltered.length;
-        updateCommandSelection();
-      }
+      cmdIndex = (cmdIndex - 1 + cmdFiltered.length) % cmdFiltered.length;
+      updateCommandSelection();
     } else if (e.key === 'Enter' && cmdFiltered[cmdIndex]) {
       e.preventDefault();
       const item = cmdFiltered[cmdIndex];
@@ -252,7 +338,7 @@ function renderCommandItems(query = '') {
     empty.className = 'cmd-group-label';
     empty.style.padding = '20px 12px';
     empty.style.textAlign = 'center';
-    empty.textContent = 'No matching commands';
+    empty.textContent = 'No matches';
     cmdList.appendChild(empty);
     return;
   }
@@ -311,21 +397,18 @@ function openCommandPalette() {
 }
 
 function closeCommandPalette() {
-  if (cmdOverlay && !cmdOverlay.hidden) {
-    cmdOverlay.hidden = true;
-  }
+  if (cmdOverlay && !cmdOverlay.hidden) cmdOverlay.hidden = true;
 }
 
 document.addEventListener('click', (e) => {
-  if (e.target.closest('#cmdTrigger, #shortcutHelpBtn, .footer-shortcut')) {
+  if (e.target.closest('#shortcutHelpBtn, .footer-shortcut')) {
     openCommandPalette();
   }
 });
 
 // ===== GLOBAL KEYBOARD SHORTCUTS =====
 document.addEventListener('keydown', (e) => {
-  const isCmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
-  if (isCmdK) {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     if (cmdOverlay && !cmdOverlay.hidden) closeCommandPalette();
     else openCommandPalette();
@@ -337,11 +420,10 @@ document.addEventListener('keydown', (e) => {
       closeCommandPalette();
       return;
     }
-    const activeEl = document.activeElement;
-    if (activeEl && activeEl.id === 'projectSearch') {
-      activeEl.value = '';
+    if (document.activeElement?.id === 'projectSearch') {
+      document.activeElement.value = '';
       filterProjects();
-      activeEl.blur();
+      document.activeElement.blur();
       return;
     }
     closeMobileNav();
@@ -358,19 +440,16 @@ document.addEventListener('keydown', (e) => {
     openCommandPalette();
     return;
   }
-
   if (e.key === '/' && searchInput) {
     e.preventDefault();
     searchInput.focus();
     searchInput.select();
     return;
   }
-
   if (key === 't') {
     toggleTheme(true);
     return;
   }
-
   if (key === 'h' && !isCurrent('')) navigate('/');
   else if (key === 'a' && !isCurrent('about')) navigate('about');
   else if (key === 'p' && !isCurrent('projects')) navigate('projects');
@@ -378,31 +457,27 @@ document.addEventListener('keydown', (e) => {
   else if (key === 'c' && !isCurrent('contact')) navigate('contact');
 });
 
-// ===== EMAIL VALIDATION (Anti-Bogus & Disposable Block, Supports All Custom Domains) =====
+// ===== EMAIL VALIDATION =====
 function validateContactEmail(email) {
   const trimmed = (email || '').trim().toLowerCase();
   const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
   if (!emailRegex.test(trimmed)) {
-    return { valid: false, message: 'Please enter a valid email address with a domain (e.g. you@company.com).' };
+    return { valid: false, message: 'Please enter a valid email address (e.g. you@company.com).' };
   }
-
   const parts = trimmed.split('@');
   const localPart = parts[0];
   const domain = parts[1];
   const domainParts = domain.split('.');
-  const tld = domainParts[domainParts.length - 1];
-  if (tld.length < 2) {
-    return { valid: false, message: 'Please enter a valid domain extension (e.g. .com, .io, .dev).' };
+  if (domainParts[domainParts.length - 1].length < 2) {
+    return { valid: false, message: 'Please enter a valid domain extension.' };
   }
-
   const obviousFakes = [
     'test@test.com', 'asdf@asdf.com', 'fake@fake.com', 'a@a.com', '123@123.com',
     'admin@admin.com', 'no@no.com', 'none@none.com', 'xyz@xyz.com', 'user@user.com'
   ];
   if (obviousFakes.includes(trimmed) || localPart === domainParts[0]) {
-    return { valid: false, message: 'Please provide a genuine email address so I can reply back to you.' };
+    return { valid: false, message: 'Please provide a genuine email address so I can reply back.' };
   }
-
   const disposableDomains = [
     'mailinator.com', 'tempmail.com', '10minutemail.com', 'guerrillamail.com',
     'sharklasers.com', 'throwawaymail.com', 'yopmail.com', 'trashmail.com',
@@ -410,9 +485,8 @@ function validateContactEmail(email) {
     'burnermail.io', 'fakemailgenerator.com', 'generator.email', 'crazymailing.com'
   ];
   if (disposableDomains.includes(domain)) {
-    return { valid: false, message: 'Temporary disposable emails are not accepted. Please use a work or personal email.' };
+    return { valid: false, message: 'Disposable emails are not accepted. Please use a work or personal email.' };
   }
-
   return { valid: true };
 }
 
@@ -468,11 +542,11 @@ if (contactForm) {
 
       if (response.ok) {
         if (formStatus) {
-          formStatus.style.color = 'var(--emerald)';
+          formStatus.style.color = 'var(--live)';
           formStatus.textContent = 'Message sent. I will reply soon.';
         }
         contactForm.reset();
-        showToast('Message sent successfully.');
+        showToast('Message sent');
       } else {
         throw new Error('Form submission failed');
       }
@@ -481,7 +555,7 @@ if (contactForm) {
         formStatus.style.color = 'var(--danger)';
         formStatus.textContent = 'Error sending message. Please try again.';
       }
-      showToast('Failed to send message.');
+      showToast('Failed to send');
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
@@ -489,7 +563,7 @@ if (contactForm) {
   });
 }
 
-// ===== TOAST NOTIFICATION =====
+// ===== TOAST =====
 let toastTimer = null;
 function showToast(msg) {
   let toast = $('#toastNotification');
@@ -504,7 +578,7 @@ function showToast(msg) {
   toast.textContent = msg;
   toast.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
 }
 
 // ===== SCROLL PROGRESS & BACK TO TOP =====
@@ -514,9 +588,9 @@ const backToTop = $('#backToTop');
 window.addEventListener('scroll', () => {
   const total = document.documentElement.scrollHeight - window.innerHeight;
   const current = window.scrollY;
-  const pct = total > 0 ? (current / total) * 100 : 0;
-  if (scrollProgress) scrollProgress.style.width = `${pct}%`;
-
+  if (scrollProgress) {
+    scrollProgress.style.width = `${total > 0 ? (current / total) * 100 : 0}%`;
+  }
   if (backToTop) {
     backToTop.classList.toggle('visible', current > 360);
   }
@@ -525,73 +599,3 @@ window.addEventListener('scroll', () => {
 backToTop?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 });
-
-// ===== HERO SYSTEM CONSOLE TABS =====
-const consoleTabs = $$('.console-tab');
-const consolePanels = $$('.console-panel');
-
-consoleTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    const targetId = tab.getAttribute('aria-controls');
-    consoleTabs.forEach(t => {
-      const active = t === tab;
-      t.classList.toggle('active', active);
-      t.setAttribute('aria-selected', String(active));
-    });
-    consolePanels.forEach(panel => {
-      panel.hidden = panel.id !== targetId;
-    });
-  });
-});
-
-// ===== CURSOR-REACTIVE SPOTLIGHT (Fine Pointers Only, rAF-Throttled) =====
-const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-if (isFinePointer && !prefersReducedMotion) {
-  let activeCard = null;
-  let pointerX = 0;
-  let pointerY = 0;
-  let rafId = null;
-
-  document.addEventListener('pointermove', (e) => {
-    const card = e.target.closest('.spotlight-card');
-    if (!card) return;
-    activeCard = card;
-    pointerX = e.clientX;
-    pointerY = e.clientY;
-    if (!rafId) {
-      rafId = requestAnimationFrame(() => {
-        if (activeCard) {
-          const rect = activeCard.getBoundingClientRect();
-          activeCard.style.setProperty('--mx', `${pointerX - rect.left}px`);
-          activeCard.style.setProperty('--my', `${pointerY - rect.top}px`);
-        }
-        rafId = null;
-      });
-    }
-  }, { passive: true });
-}
-
-// ===== SUBTLE PROOF COUNT-UP =====
-const countEls = $$('[data-count]');
-if (countEls.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
-  const countObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
-      const suffix = el.dataset.suffix || '';
-      if (Number.isNaN(target)) return;
-      const duration = 680;
-      const start = performance.now();
-      const step = (now) => {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = `${Math.round(target * eased)}${suffix}`;
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-      countObserver.unobserve(el);
-    });
-  }, { threshold: 0.4 });
-  countEls.forEach(el => countObserver.observe(el));
-}

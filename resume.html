@@ -6,7 +6,7 @@
     <meta name="description" content="View Om Tiwari's interactive resume covering Associate Software Engineer experience, Python, Django REST, Flutter, AWS, Docker, and verified credentials." />
     <meta name="author" content="Om Tiwari" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#12110f" />
     <title>Resume &amp; Experience | Om Tiwari - Software Engineer</title>
 
     <link rel="canonical" href="https://omtiwari.dev/resume" />
@@ -34,25 +34,13 @@
           "name": "Om Tiwari Resume",
           "url": "https://omtiwari.dev/resume",
           "description": "View Om Tiwari's interactive resume covering Associate Software Engineer experience, Python, Django REST, Flutter, AWS, Docker, and verified credentials.",
-          "mainEntity": {
-            "@id": "https://omtiwari.dev/#person"
-          }
+          "mainEntity": { "@id": "https://omtiwari.dev/#person" }
         },
         {
           "@type": "BreadcrumbList",
           "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://omtiwari.dev/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Resume",
-              "item": "https://omtiwari.dev/resume"
-            }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://omtiwari.dev/" },
+            { "@type": "ListItem", "position": 2, "name": "Resume", "item": "https://omtiwari.dev/resume" }
           ]
         },
         {
@@ -74,7 +62,7 @@
     <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light');}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <script defer src="assets/js/main.js"></script>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
@@ -87,8 +75,8 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/">
-          <span class="monogram" aria-hidden="true">OM</span>
-          <span>Om Tiwari</span>
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Om/Tiwari</span>
         </a>
         <nav class="nav" id="nav" aria-label="Primary">
           <a href="/">Home</a>
@@ -98,258 +86,192 @@
           <a href="contact">Contact</a>
         </nav>
         <div class="header-actions">
-          <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open command palette">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span>Search</span>
-            <kbd>Ctrl K</kbd>
+          <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+            <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="label-light">Paper</span>
+            <span class="label-dark">Dark</span>
           </button>
-          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
-            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <button class="icon-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
           </button>
         </div>
       </div>
     </header>
 
-    <main class="container" id="main">
-      <section class="page-intro">
-        <div class="resume-head">
-          <div>
-            <span class="eyebrow">Curriculum Vitae</span>
-            <h1>Interactive Resume</h1>
-            <p>Experience, education, core technologies, project index, and verified credentials.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn" href="https://drive.google.com/file/d/1TSF3Wf_30CzVi_2ymFzF89lOqwu2uoW4/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download PDF
-            </a>
+    <main id="main">
+      <section class="page-mast">
+        <div class="container">
+          <div class="mast-flex">
+            <div>
+              <span class="kicker"><span class="sq-dot" aria-hidden="true"></span> Curriculum Vitae</span>
+              <h1>Resume<span style="color:var(--accent);">.</span></h1>
+              <p>Experience, education, technical stack, project index, and verified credentials.</p>
+            </div>
+            <a class="btn" href="https://drive.google.com/file/d/1TSF3Wf_30CzVi_2ymFzF89lOqwu2uoW4/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download PDF &nearr;</a>
           </div>
         </div>
       </section>
 
-      <div class="surface-card resume-sheet spotlight-card">
-        <div class="resume-grid">
-          <!-- Left: Experience & Education -->
-          <div>
-            <div class="resume-block">
-              <h2>Professional Experience</h2>
+      <div class="container">
+        <div class="resume-sheet">
+          <div class="resume-grid">
+            <div>
+              <div class="resume-block">
+                <h2>Professional Experience</h2>
 
-              <div class="resume-entry">
-                <div class="resume-entry-head">
-                  <h3>Engineer Philosophy Web Services Pvt. Ltd.</h3>
-                  <span class="resume-date">Jul 2026 - Present</span>
-                </div>
-                <div class="role-history">
-                  <div class="role-row current">
-                    <span class="role-title">Associate Software Engineer</span>
-                    <span class="role-date">Nov 2026 - Present</span>
+                <div class="resume-entry">
+                  <div class="resume-entry-head">
+                    <h3>Engineer Philosophy Web Services Pvt. Ltd.</h3>
+                    <span class="resume-date">Jul 2026 - Present</span>
                   </div>
-                  <div class="role-row">
-                    <span class="role-title">Professional Trainee</span>
-                    <span class="role-date">Jul 2026 - Oct 2026</span>
+                  <div class="role-history" style="margin-top:12px;">
+                    <div class="role-row current">
+                      <span class="role-title">Associate Software Engineer</span>
+                      <span class="role-date">Nov 2026 - Present</span>
+                    </div>
+                    <div class="role-row">
+                      <span class="role-title">Professional Trainee</span>
+                      <span class="role-date">Jul 2026 - Oct 2026</span>
+                    </div>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>Develop and maintain two cross-platform applications: a Flutter-based Personal CRM and a Capacitor-based postpartum coaching platform, both powered by Django REST APIs.</li>
+                    <li>Develop key features including CRM reminders, relationship tracking, and coaching challenges.</li>
+                    <li>Manage infrastructure using PostgreSQL, Docker, scheduled jobs, and Firebase push notifications across iOS, Android, and web.</li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag">Django REST</span><span class="tag">Flutter</span><span class="tag">Capacitor</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Firebase</span>
                   </div>
                 </div>
-                <ul class="bullet-list">
-                  <li>Develop and maintain two cross-platform applications: a Flutter-based Personal CRM and a Capacitor-based postpartum coaching platform, both powered by Django REST APIs.</li>
-                  <li>Develop key features including CRM reminders, relationship tracking, and coaching challenges.</li>
-                  <li>Manage infrastructure using PostgreSQL, Docker, scheduled jobs, and Firebase push notifications across iOS, Android, and web.</li>
-                </ul>
-                <div class="tags" style="margin-top: 12px;">
-                  <span class="pill">Django REST</span>
-                  <span class="pill">Flutter</span>
-                  <span class="pill">Capacitor</span>
-                  <span class="pill">PostgreSQL</span>
-                  <span class="pill">Docker</span>
-                  <span class="pill">Firebase</span>
+
+                <div class="resume-entry">
+                  <div class="resume-entry-head">
+                    <h3>AWS Cloud Architecture Trainee &middot; Credly</h3>
+                    <span class="resume-date">Jun 2025 - Jul 2025</span>
+                  </div>
+                  <ul class="bullet-list" style="margin-top:10px;">
+                    <li>Executed hands-on cloud labs to design and deploy scalable, secure AWS infrastructure.</li>
+                    <li>Gained practical experience with EC2, S3, IAM, and VPC following AWS Well-Architected Framework.</li>
+                    <li>Built high-availability, fault-tolerant, and cost-optimized environments.</li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag">AWS EC2</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">VPC</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="resume-entry">
-                <div class="resume-entry-head">
-                  <h3>AWS Cloud Architecture Trainee &middot; Credly</h3>
-                  <span class="resume-date">Jun 2025 - Jul 2025</span>
+              <div class="resume-block">
+                <h2>Education</h2>
+                <div class="resume-entry">
+                  <div class="resume-entry-head">
+                    <h3>B.Tech in Computer Science &amp; Engineering</h3>
+                    <span class="resume-date">2022 - 2026</span>
+                  </div>
+                  <p class="muted" style="font-size:0.9rem;">Medi-Caps University, Indore</p>
                 </div>
-                <ul class="bullet-list" style="margin-top: 8px;">
-                  <li>Executed hands-on cloud labs to design and deploy scalable, secure AWS infrastructure.</li>
-                  <li>Gained practical experience with EC2, S3, IAM, and VPC following AWS Well-Architected Framework.</li>
-                  <li>Built high-availability, fault-tolerant, and cost-optimized environments.</li>
-                </ul>
-                <div class="tags" style="margin-top: 12px;">
-                  <span class="pill">AWS EC2</span>
-                  <span class="pill">AWS S3</span>
-                  <span class="pill">AWS IAM</span>
-                  <span class="pill">VPC</span>
+                <div class="resume-entry">
+                  <div class="resume-entry-head">
+                    <h3>12th (CBSE) PCM + Computer Science</h3>
+                    <span class="resume-date">2021 - 2022</span>
+                  </div>
+                  <p class="muted" style="font-size:0.9rem;">Carmel Convent H.S School, Indore</p>
                 </div>
               </div>
             </div>
 
-            <div class="resume-block">
-              <h2>Education</h2>
-              <div class="resume-entry">
-                <div class="resume-entry-head">
-                  <h3>B.Tech in Computer Science &amp; Engineering</h3>
-                  <span class="resume-date">2022 - 2026</span>
+            <div>
+              <div class="resume-block">
+                <h2>Core Technologies</h2>
+                <div class="tags">
+                  <span class="tag">Python</span><span class="tag">Django REST</span><span class="tag">Flutter</span><span class="tag">Capacitor</span><span class="tag">AWS Cloud</span><span class="tag">Docker &amp; K8s</span><span class="tag">GitHub Actions</span><span class="tag">Firebase</span><span class="tag">AI Agents</span><span class="tag">PostgreSQL / MySQL</span><span class="tag">Git &amp; Linux</span>
                 </div>
-                <p class="muted" style="font-size: 0.875rem;">Medi-Caps University, Indore</p>
               </div>
-              <div class="resume-entry">
-                <div class="resume-entry-head">
-                  <h3>12th (CBSE) PCM + Computer Science</h3>
-                  <span class="resume-date">2021 - 2022</span>
-                </div>
-                <p class="muted" style="font-size: 0.875rem;">Carmel Convent H.S School, Indore</p>
+
+              <div class="resume-block">
+                <h2>Projects Index</h2>
+                <ul class="project-index-list">
+                  <li>
+                    <span>Memora - Memory Vault</span>
+                    <span class="index-links">
+                      <a href="https://github.com/omtiwari17/Memora" target="_blank" rel="noopener noreferrer">Code</a>
+                      <a href="https://memora.omtiwari.dev" target="_blank" rel="noopener noreferrer" aria-label="Memora live demo">Live</a>
+                    </span>
+                  </li>
+                  <li>
+                    <span>K8s Manufacturing Deploy</span>
+                    <span class="index-links"><a href="https://github.com/omtiwari17/Deploy-Manufacturing-App-to-Kubernetes" target="_blank" rel="noopener noreferrer">Code</a></span>
+                  </li>
+                  <li>
+                    <span>Live Cricket WinPulse</span>
+                    <span class="index-links">
+                      <a href="https://github.com/omtiwari17/live-cricket-winpulse" target="_blank" rel="noopener noreferrer">Code</a>
+                      <a href="https://live-cricket-winpulse.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="WinPulse live demo">Live</a>
+                    </span>
+                  </li>
+                  <li>
+                    <span>Multi-Agent System</span>
+                    <span class="index-links"><a href="https://github.com/omtiwari17/Multi-agent-system" target="_blank" rel="noopener noreferrer">Code</a></span>
+                  </li>
+                  <li>
+                    <span>Patient Depict System</span>
+                    <span class="index-links"><a href="https://github.com/omtiwari17/Patient-Depict-System" target="_blank" rel="noopener noreferrer">Code</a></span>
+                  </li>
+                  <li>
+                    <span>Find My Book (OCR)</span>
+                    <span class="index-links"><a href="https://github.com/omtiwari17/Find_My_Book" target="_blank" rel="noopener noreferrer">Code</a></span>
+                  </li>
+                  <li>
+                    <span>Smart Traffic System</span>
+                    <span class="index-links"><a href="https://github.com/omtiwari17/Smart_Traffic_System" target="_blank" rel="noopener noreferrer">Code</a></span>
+                  </li>
+                  <li>
+                    <span>Banking System</span>
+                    <span class="index-links"><a href="https://github.com/omtiwari17/BANKING_SYSTEM" target="_blank" rel="noopener noreferrer">Code</a></span>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
 
-          <!-- Right: Core Stack & Project Index -->
-          <div>
-            <div class="resume-block">
-              <h2>Core Technologies</h2>
-              <div class="skill-list">
-                <span class="pill">Python</span>
-                <span class="pill">Django REST</span>
-                <span class="pill">Flutter</span>
-                <span class="pill">Capacitor</span>
-                <span class="pill">AWS Cloud</span>
-                <span class="pill">Docker &amp; K8s</span>
-                <span class="pill">GitHub Actions</span>
-                <span class="pill">Firebase</span>
-                <span class="pill">AI Agents</span>
-                <span class="pill">PostgreSQL / MySQL</span>
-                <span class="pill">Git &amp; Linux</span>
+          <div class="resume-block" id="certs">
+            <h2>Certifications &amp; Credentials</h2>
+            <div class="resume-certs-grid">
+              <div class="cert-mini">
+                <div class="work-card-head"><span class="tag">AWS Academy</span><span class="mono muted" style="font-size:0.7rem;">20 hrs</span></div>
+                <h3>Cloud Foundations</h3>
+                <p>AWS Academy Graduate certificate covering core AWS services and cloud concepts.</p>
+                <div class="cert-mini-foot"><span>Jun 17, 2025</span><a href="https://drive.google.com/file/d/1RoXQzyyL8TqMRHVOw1PTv3wtq8leyox_/view?usp=sharing" target="_blank" rel="noopener noreferrer">Badge &nearr;</a></div>
               </div>
-            </div>
-
-            <div class="resume-block">
-              <h2>Projects Index</h2>
-              <ul class="project-index-list">
-                <li>
-                  <span>Memora - Personal Memory Vault</span>
-                  <span class="index-links">
-                    <a href="https://github.com/omtiwari17/Memora" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://memora.omtiwari.dev" target="_blank" rel="noopener noreferrer" aria-label="Memora live demo">Live Demo</a>
-                  </span>
-                </li>
-                <li>
-                  <span>K8s Manufacturing Deployment</span>
-                  <span class="index-links"><a href="https://github.com/omtiwari17/Deploy-Manufacturing-App-to-Kubernetes" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-                </li>
-                <li>
-                  <span>Live Cricket WinPulse</span>
-                  <span class="index-links">
-                    <a href="https://github.com/omtiwari17/live-cricket-winpulse" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://live-cricket-winpulse.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Live Cricket WinPulse live demo">Live Demo</a>
-                  </span>
-                </li>
-                <li>
-                  <span>Multi-Agent Manufacturing System</span>
-                  <span class="index-links"><a href="https://github.com/omtiwari17/Multi-agent-system" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-                </li>
-                <li>
-                  <span>Patient Depict System</span>
-                  <span class="index-links"><a href="https://github.com/omtiwari17/Patient-Depict-System" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-                </li>
-                <li>
-                  <span>Find My Book (OCR)</span>
-                  <span class="index-links"><a href="https://github.com/omtiwari17/Find_My_Book" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-                </li>
-                <li>
-                  <span>Smart Traffic System</span>
-                  <span class="index-links"><a href="https://github.com/omtiwari17/Smart_Traffic_System" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-                </li>
-                <li>
-                  <span>Banking System</span>
-                  <span class="index-links"><a href="https://github.com/omtiwari17/BANKING_SYSTEM" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Certifications -->
-        <div class="resume-block" id="certs">
-          <h2>Certifications &amp; Credentials</h2>
-          <div class="resume-certs-grid">
-            <div class="cert-mini">
-              <div class="project-header-row">
-                <span class="badge">AWS Academy</span>
-                <span class="mono muted" style="font-size: 0.7rem;">20 hrs</span>
+              <div class="cert-mini">
+                <div class="work-card-head"><span class="tag">AWS Academy</span><span class="mono muted" style="font-size:0.7rem;">60 hrs</span></div>
+                <h3>Cloud Architecting</h3>
+                <p>AWS Academy Graduate certificate covering scalable, resilient cloud architectures.</p>
+                <div class="cert-mini-foot"><span>Jul 2, 2025</span><a href="https://drive.google.com/file/d/1nzfnkCX_TEaOgcfilgIgcWcMB2fS5k6P/view?usp=sharing" target="_blank" rel="noopener noreferrer">Badge &nearr;</a></div>
               </div>
-              <h3>Cloud Foundations</h3>
-              <p>AWS Academy Graduate certificate covering core AWS services and cloud concepts.</p>
-              <div class="cert-mini-foot">
-                <span>Jun 17, 2025</span>
-                <a href="https://drive.google.com/file/d/1RoXQzyyL8TqMRHVOw1PTv3wtq8leyox_/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Badge &nearr;</a>
+              <div class="cert-mini">
+                <div class="work-card-head"><span class="tag hot">nasscom / IBM</span><span class="mono muted" style="font-size:0.7rem;">80 hrs</span></div>
+                <h3>Generative AI Engineering</h3>
+                <p>Skill project covering foundation models, prompt engineering, and AI web apps.</p>
+                <div class="cert-mini-foot"><span>Apr - May 2026</span><span>Datagami</span></div>
               </div>
-            </div>
-
-            <div class="cert-mini">
-              <div class="project-header-row">
-                <span class="badge">AWS Academy</span>
-                <span class="mono muted" style="font-size: 0.7rem;">60 hrs</span>
+              <div class="cert-mini">
+                <div class="work-card-head"><span class="tag hot">nasscom / IBM</span><span class="mono muted" style="font-size:0.7rem;">80 hrs</span></div>
+                <h3>Agentic AI Specialization</h3>
+                <p>Practical training in autonomous agent design and multi-agent coordination.</p>
+                <div class="cert-mini-foot"><span>Jan - Feb 2026</span><a href="https://drive.google.com/file/d/1HOYkEgzWUkQny9Xchn0THtwkviwbcTcK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Cert &nearr;</a></div>
               </div>
-              <h3>Cloud Architecting</h3>
-              <p>AWS Academy Graduate certificate covering scalable, resilient cloud architectures.</p>
-              <div class="cert-mini-foot">
-                <span>Jul 2, 2025</span>
-                <a href="https://drive.google.com/file/d/1nzfnkCX_TEaOgcfilgIgcWcMB2fS5k6P/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Badge &nearr;</a>
+              <div class="cert-mini">
+                <div class="work-card-head"><span class="tag hot">nasscom / IBM</span><span class="mono muted" style="font-size:0.7rem;">80 hrs</span></div>
+                <h3>DevOps Foundation</h3>
+                <p>CI/CD pipelines, containerization, infrastructure automation, and cloud delivery.</p>
+                <div class="cert-mini-foot"><span>Feb - Mar 2026</span><a href="https://drive.google.com/file/d/1YSG1NZkOxdCIYHRAJteghK8ok4z_el87/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Cert &nearr;</a></div>
               </div>
-            </div>
-
-            <div class="cert-mini">
-              <div class="project-header-row">
-                <span class="badge accent">nasscom / IBM</span>
-                <span class="mono muted" style="font-size: 0.7rem;">80 hrs</span>
-              </div>
-              <h3>Generative AI Engineering</h3>
-              <p>Skill project covering foundation models, prompt engineering, and AI web apps.</p>
-              <div class="cert-mini-foot">
-                <span>Apr - May 2026</span>
-                <span>Datagami</span>
-              </div>
-            </div>
-
-            <div class="cert-mini">
-              <div class="project-header-row">
-                <span class="badge accent">nasscom / IBM</span>
-                <span class="mono muted" style="font-size: 0.7rem;">80 hrs</span>
-              </div>
-              <h3>Agentic AI Specialization</h3>
-              <p>Practical training in autonomous agent design and multi-agent coordination.</p>
-              <div class="cert-mini-foot">
-                <span>Jan - Feb 2026</span>
-                <a href="https://drive.google.com/file/d/1HOYkEgzWUkQny9Xchn0THtwkviwbcTcK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Cert &nearr;</a>
-              </div>
-            </div>
-
-            <div class="cert-mini">
-              <div class="project-header-row">
-                <span class="badge accent">nasscom / IBM</span>
-                <span class="mono muted" style="font-size: 0.7rem;">80 hrs</span>
-              </div>
-              <h3>DevOps Foundation</h3>
-              <p>CI/CD pipelines, containerization, infrastructure automation, and cloud delivery.</p>
-              <div class="cert-mini-foot">
-                <span>Feb - Mar 2026</span>
-                <a href="https://drive.google.com/file/d/1YSG1NZkOxdCIYHRAJteghK8ok4z_el87/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Cert &nearr;</a>
-              </div>
-            </div>
-
-            <div class="cert-mini">
-              <div class="project-header-row">
-                <span class="badge">TCS</span>
-                <span class="mono muted" style="font-size: 0.7rem;">Rank 13,840</span>
-              </div>
-              <h3>CodeVita Season 13</h3>
-              <p>Global Certificate recognized for competitive programming performance.</p>
-              <div class="cert-mini-foot">
-                <span>Global Rank</span>
-                <a href="https://drive.google.com/file/d/1fe_fEjJS9PSmEtSFx6xbCK0qobQowI8m/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Cert &nearr;</a>
+              <div class="cert-mini">
+                <div class="work-card-head"><span class="tag">TCS</span><span class="mono muted" style="font-size:0.7rem;">Rank 13,840</span></div>
+                <h3>CodeVita Season 13</h3>
+                <p>Global Certificate recognized for competitive programming performance.</p>
+                <div class="cert-mini-foot"><span>Global Rank</span><a href="https://drive.google.com/file/d/1fe_fEjJS9PSmEtSFx6xbCK0qobQowI8m/view?usp=sharing" target="_blank" rel="noopener noreferrer">Cert &nearr;</a></div>
               </div>
             </div>
           </div>
@@ -358,27 +280,27 @@
     </main>
 
     <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-meta">
+        <div class="footer-left">
           <span>&copy; <span id="year"></span> Om Tiwari</span>
           <button class="footer-shortcut" id="shortcutHelpBtn" type="button">
             <kbd>Ctrl K</kbd>
-            <span>Command Palette</span>
+            <span>Quick Jump</span>
           </button>
         </div>
         <div class="footer-links">
-          <a class="social-icon" href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+          <a class="icon-square" style="width:36px;height:36px;" href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
           </a>
-          <a class="social-icon" href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a class="icon-square" style="width:36px;height:36px;" href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-.9 1.8-2.2 3.7-2.2C20.3 8 24 10.6 24 16v8h-4v-7c0-1.7-.03-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V24h-4V8z"/></svg>
           </a>
-          <a class="social-icon" href="contact" aria-label="Contact">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a class="icon-square" style="width:36px;height:36px;" href="contact" aria-label="Contact">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
         </div>
       </div>

@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Page not found - Om Tiwari's Portfolio" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#12110f" />
     <title>404 | Page Not Found - Om Tiwari</title>
     <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light');}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <script defer src="assets/js/main.js"></script>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
@@ -22,8 +22,8 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/">
-          <span class="monogram" aria-hidden="true">OM</span>
-          <span>Om Tiwari</span>
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Om/Tiwari</span>
         </a>
         <nav class="nav" id="nav" aria-label="Primary">
           <a href="/">Home</a>
@@ -33,38 +33,29 @@
           <a href="contact">Contact</a>
         </nav>
         <div class="header-actions">
-          <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open command palette">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span>Search</span>
-            <kbd>Ctrl K</kbd>
+          <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+            <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="label-light">Paper</span>
+            <span class="label-dark">Dark</span>
           </button>
-          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
-            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <button class="icon-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
           </button>
         </div>
       </div>
     </header>
 
     <main class="container" id="main">
-      <section class="error-wrap">
-        <span class="eyebrow">HTTP Error</span>
+      <section class="error-poster">
+        <span class="kicker"><span class="sq-dot" aria-hidden="true"></span> HTTP Error</span>
         <div class="error-code" aria-label="Error 404">404</div>
-        <h1 style="font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: var(--heading);">Page Not Found</h1>
-        <p class="muted" style="max-width: 44ch;">The page you requested does not exist or may have moved.</p>
-
-        <div class="error-terminal" aria-label="Error details">
-          <div><span class="tk">status</span>: 404 Not Found</div>
-          <div><span class="tk">path</span>: <span class="ts" id="missingPath">/</span></div>
-          <div><span class="tk">hint</span>: Press Ctrl+K to jump to any page</div>
-        </div>
-
-        <div class="card-actions" style="justify-content: center; margin-top: 8px;">
+        <h1>Page Not Found</h1>
+        <div class="error-path">PATH: <span id="missingPath">/</span></div>
+        <p class="ink-2" style="max-width:46ch;">The route you requested does not exist or moved to another page.</p>
+        <div class="card-actions" style="margin-top:8px;">
           <a class="btn" href="/">Back to Home</a>
-          <a class="btn outline" href="projects">View Projects</a>
+          <a class="btn outline" href="projects">Projects</a>
           <a class="btn outline" href="contact">Contact</a>
         </div>
       </section>
@@ -72,22 +63,22 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-meta">
+        <div class="footer-left">
           <span>&copy; <span id="year"></span> Om Tiwari</span>
           <button class="footer-shortcut" id="shortcutHelpBtn" type="button">
             <kbd>Ctrl K</kbd>
-            <span>Command Palette</span>
+            <span>Quick Jump</span>
           </button>
         </div>
         <div class="footer-links">
-          <a class="social-icon" href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+          <a class="icon-square" style="width:36px;height:36px;" href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
           </a>
-          <a class="social-icon" href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a class="icon-square" style="width:36px;height:36px;" href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-.9 1.8-2.2 3.7-2.2C20.3 8 24 10.6 24 16v8h-4v-7c0-1.7-.03-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V24h-4V8z"/></svg>
           </a>
-          <a class="social-icon" href="contact" aria-label="Contact">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a class="icon-square" style="width:36px;height:36px;" href="contact" aria-label="Contact">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
         </div>
       </div>
