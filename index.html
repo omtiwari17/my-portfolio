@@ -10,13 +10,11 @@
     <meta name="geo.region" content="IN-MP" />
     <meta name="geo.placename" content="Indore" />
     <meta name="google-site-verification" content="C0i6TWLKn61zyaCvvn2oIYoWq9I9BiIxF79G0-CjVD4" />
-    <meta name="theme-color" content="#38bdf8" />
+    <meta name="theme-color" content="#09090b" />
     <title>Om Tiwari - Software Engineer | Official Website</title>
 
-    <!-- Canonical URL -->
     <link rel="canonical" href="https://omtiwari.dev/" />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://omtiwari.dev/" />
     <meta property="og:site_name" content="Om Tiwari" />
@@ -27,14 +25,12 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Om Tiwari - Associate Software Engineer | omtiwari.dev" />
 
-    <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://omtiwari.dev/" />
     <meta name="twitter:title" content="Om Tiwari - Software Engineer" />
     <meta name="twitter:description" content="Official portfolio of Om Tiwari featuring Python and Django systems, AWS cloud architectures, and DevOps pipelines." />
     <meta name="twitter:image" content="https://omtiwari.dev/assets/img/og-banner.png" />
 
-    <!-- JSON-LD Structured Data: Person & WebSite Schema for Google Knowledge Graph -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -113,381 +109,371 @@
     }
     </script>
 
+    <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light');}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Shadows+Into+Light&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <script defer src="assets/js/main.js"></script>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png" />
   </head>
-  <body class="theme-auto">
-    <!-- Preloader -->
-    <div class="preloader" id="preloader"><div class="preloader-logo">OM</div></div>
-    
-    <!-- Scroll Progress -->
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="scroll-progress" id="scrollProgress"></div>
-    
-    <!-- Particle Canvas -->
-    <canvas id="bgParticles" aria-hidden="true"></canvas>
 
-    <!-- Header Navigation -->
-    <header class="site-header reveal-down">
-      <a class="brand" href="/">
-        <span class="logo glow">OM</span> <strong>Om Tiwari</strong>
-      </a>
-      <nav class="nav" id="nav">
-        <a href="/">Home</a>
-        <a href="about">About</a>
-        <a href="projects">Projects</a>
-        <a href="resume">Resume</a>
-        <a href="contact">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <button
-          class="btn small outline"
-          id="themeToggle"
-          aria-label="Toggle theme"
-        >
-          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-        <button class="btn small" id="menuToggle" aria-label="Open menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"
-            />
-          </svg>
-        </button>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="monogram" aria-hidden="true">OM</span>
+          <span>Om Tiwari</span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="projects">Projects</a>
+          <a href="about">About</a>
+          <a href="resume">Resume</a>
+          <a href="contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open command palette">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Search</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="icon-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="container">
-      <!-- Hero Section -->
-      <section class="hero reveal">
+    <main class="container" id="main">
+      <!-- Hero -->
+      <section class="hero">
         <div class="hero-text">
-          <div class="live-status">
-            <span class="pulse-dot"></span> Available for Software Roles
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for Software Roles</span>
           </div>
-          <h1 class="gradient-text">
-            Hi, I'm <span class="accent">Om Tiwari</span>. Building High-Performance Python & AWS Solutions.
-          </h1>
-          <p>
-            <strong>Associate Software Engineer</strong> specializing in <strong>Django REST APIs</strong>, <strong>cross-platform apps</strong>, <strong>Dockerized services</strong>, and <strong>AWS cloud infrastructure</strong>. Building reliable production systems from backend architecture to deployment.
+          <h1>Om Tiwari</h1>
+          <p class="hero-sub">
+            <strong>Associate Software Engineer</strong> building Django REST APIs, AWS cloud infrastructure, Dockerized services, and cross-platform apps for iOS, Android, and web.
           </p>
           <div class="hero-cta">
-            <a class="btn ripple" href="projects">Explore Projects →</a>
-            <a class="btn outline ripple" href="resume">View Resume</a>
-            <a
-              class="btn outline ripple"
-              href="https://drive.google.com/file/d/1TSF3Wf_30CzVi_2ymFzF89lOqwu2uoW4/view?usp=sharing"
-              target="_blank"
-              rel="noopener"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <a class="btn" href="projects">View Projects</a>
+            <a class="btn outline" href="resume">Resume</a>
+            <a class="btn ghost" href="https://drive.google.com/file/d/1TSF3Wf_30CzVi_2ymFzF89lOqwu2uoW4/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download PDF
             </a>
           </div>
-          <div class="hero-socials icons">
-            <a
-              class="icon"
-              href="https://github.com/omtiwari17"
-              target="_blank"
-              rel="noopener"
-              aria-label="GitHub"
-            >
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z" />
-              </svg>
+          <div class="hero-socials">
+            <a class="social-icon" href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
             </a>
-            <a
-              class="icon"
-              href="https://www.linkedin.com/in/tiwariom/"
-              target="_blank"
-              rel="noopener"
-              aria-label="LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-.9 1.8-2.2 3.7-2.2C20.3 8 24 10.6 24 16v8h-4v-7c0-1.7-.03-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V24h-4V8z" />
-              </svg>
+            <a class="social-icon" href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-.9 1.8-2.2 3.7-2.2C20.3 8 24 10.6 24 16v8h-4v-7c0-1.7-.03-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V24h-4V8z"/></svg>
             </a>
-            <a class="icon" href="contact" aria-label="Contact">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.01L12 13 22 6.01V6H2zm0 12h20V8l-10 7L2 8v10z" />
-              </svg>
+            <a class="social-icon" href="contact" aria-label="Contact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
             </a>
           </div>
-          <div class="stats">
-            <div class="tilt"><strong data-count="8" data-suffix="+">0</strong><span>Projects</span></div>
-            <div class="tilt"><strong>B.Tech</strong><span>CSE Graduate</span></div>
-            <div class="tilt"><strong>AWS</strong><span>Certified</span></div>
-          </div>
         </div>
-        <div class="hero-art float-subtle">
-          <div class="glass card-xl tilt">
-            <div class="radar"></div>
-            <div class="code-block">
-              <div class="code-block-header">
-                <span class="code-dot red"></span>
-                <span class="code-dot yellow"></span>
-                <span class="code-dot green"></span>
-                <span class="code-filename">profile.py</span>
-              </div>
-              <pre><code>hello world!
-profile = { 
-  name: "Om Tiwari",
-  role: "Associate Software Engineer",
-  stack: ["Python", "Django", "AWS"],
-  status: "available for roles",
-}</code></pre>
+
+        <aside class="surface-card snapshot-card" aria-label="Profile snapshot">
+          <div class="snapshot-header">
+            <span class="eyebrow">Snapshot</span>
+            <span class="badge live"><span class="badge-dot" aria-hidden="true"></span>Shipping</span>
+          </div>
+          <div class="snapshot-rows">
+            <div class="snapshot-row">
+              <span class="snapshot-key">role</span>
+              <span class="snapshot-val">Associate Software Engineer</span>
+            </div>
+            <div class="snapshot-row">
+              <span class="snapshot-key">degree</span>
+              <span class="snapshot-val">B.Tech CSE, Medi-Caps Univ.</span>
+            </div>
+            <div class="snapshot-row">
+              <span class="snapshot-key">focus</span>
+              <span class="snapshot-val">Python, Django REST, AWS</span>
+            </div>
+            <div class="snapshot-row">
+              <span class="snapshot-key">apps</span>
+              <span class="snapshot-val">Flutter &amp; Capacitor</span>
+            </div>
+            <div class="snapshot-row">
+              <span class="snapshot-key">live</span>
+              <span class="snapshot-val"><a class="inline-link mono" href="https://memora.omtiwari.dev" target="_blank" rel="noopener noreferrer">memora.omtiwari.dev</a></span>
             </div>
           </div>
-        </div>
+          <div class="snapshot-footer">
+            <div class="snapshot-stat">
+              <strong>10+</strong>
+              <span>Systems</span>
+            </div>
+            <div class="snapshot-stat">
+              <strong>B.Tech</strong>
+              <span>2022-26</span>
+            </div>
+            <div class="snapshot-stat">
+              <strong>AWS</strong>
+              <span>Certified</span>
+            </div>
+          </div>
+        </aside>
       </section>
 
-      <!-- Skills & Tech Architecture -->
+      <!-- Selected Work (Asymmetric Showcase) -->
       <section class="section reveal">
-        <h2 class="section-title">Core Competencies & Stack</h2>
-        <div class="grid skills-grid">
-          <div class="card skill hover glow tilt">
-            <h3>Backend & Cross-Platform</h3>
-            <div style="margin-top: 0.4rem;">
-              <span class="pill">Python</span><span class="pill">Django REST</span><span class="pill">Flutter</span><span class="pill">Capacitor</span><span class="pill">C / C++</span>
-            </div>
-          </div>
-
-          <div class="card skill hover glow tilt">
-            <h3>Cloud & Platform Services</h3>
-            <div style="margin-top: 0.4rem;">
-              <span class="pill">AWS EC2</span><span class="pill">AWS S3</span><span class="pill">AWS IAM</span><span class="pill">VPC</span><span class="pill">Firebase</span>
-            </div>
-          </div>
-
-          <div class="card skill hover glow tilt">
-            <h3>Databases & Storage</h3>
-            <div style="margin-top: 0.4rem;">
-              <span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">SQLite</span><span class="pill">SQL</span>
-            </div>
-          </div>
-
-          <div class="card skill hover glow tilt">
-            <h3>DevOps & Automation</h3>
-            <div style="margin-top: 0.4rem;">
-              <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">GitHub Actions</span><span class="pill">Scheduled Jobs</span><span class="pill">Git</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Featured Projects Section -->
-      <section class="section alt reveal">
-        <div class="section-header-row">
-          <h2 class="section-title">Featured Projects</h2>
-          <a class="accent-link" href="projects">View all 8 projects →</a>
-        </div>
-        <div class="grid cards-3 featured-projects">
-          <a
-            class="card hover glow tilt"
-            href="projects#memora-vault"
-          >
-            <img
-              class="project-img"
-              src="assets/img/memora.webp"
-              alt="Memora Personal Memory Vault preview"
-              width="960"
-              height="586"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Memora - Memory Vault</h3>
-              <span class="project-badge flagship">Flagship</span>
-            </div>
-            <p>
-              Live at memora.omtiwari.dev - cross-device external memory system built with Django 5 and HTMX for instant capture into 8+ smart vaults.
-            </p>
-            <div class="tags">
-              <span class="pill">Django 5</span><span class="pill">HTMX</span><span class="pill">PostgreSQL</span>
-            </div>
-          </a>
-
-          <a
-            class="card hover glow tilt"
-            href="projects#live-cricket-winpulse"
-          >
-            <img
-              class="project-img"
-              src="assets/img/winpulse.webp"
-              alt="Live Cricket WinPulse preview"
-              width="716"
-              height="439"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Live Cricket WinPulse</h3>
-              <span class="project-badge flagship">Flagship</span>
-            </div>
-            <p>
-              Real-time cricket dashboard integrating live sports API to calculate dynamic, ball-by-ball win probabilities using custom WASP algorithms.
-            </p>
-            <div class="tags">
-              <span class="pill">Django</span><span class="pill">Python</span><span class="pill">REST API</span>
-            </div>
-          </a>
-
-          <a
-            class="card hover glow tilt"
-            href="projects#deploy-manufacturing-k8s"
-          >
-            <img
-              class="project-img"
-              src="assets/img/k8s-deploy.webp"
-              alt="Deploy Manufacturing App to Kubernetes preview"
-              width="716"
-              height="439"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>K8s Manufacturing Deployment</h3>
-              <span class="project-badge devops">DevOps</span>
-            </div>
-            <p>
-              End-to-end DevOps pipeline containerizing and deploying a Multi-Agent system to Kubernetes with GitHub Actions CI/CD and rolling updates.
-            </p>
-            <div class="tags">
-              <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">CI/CD</span>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- Experience Section -->
-      <section class="section reveal">
-        <h2 class="section-title">Professional Experience</h2>
-        <div class="timeline">
-          <div class="t-item">
-            <div class="t-dot"></div>
-            <div class="t-content card hover glow tilt internship-card">
-              <div class="internship-wrapper">
-                <div class="internship-text">
-                  <h3>
-                    <span class="accent">Engineer Philosophy Web Services Pvt. Ltd.</span>
-                  </h3>
-                  <div class="role-history">
-                    <div class="role-row current">
-                      <span class="role-title">Associate Software Engineer</span>
-                      <span class="role-date">Nov 2026 - Present</span>
-                    </div>
-                    <div class="role-row">
-                      <span class="role-title">Professional Trainee</span>
-                      <span class="role-date">Jul 2026 - Oct 2026</span>
-                    </div>
-                  </div>
-                  <ul>
-                    <li>
-                      Develop and maintain two cross-platform applications: a Flutter-based Personal CRM and a Capacitor-based postpartum coaching platform, both powered by Django REST APIs.
-                    </li>
-                    <li>
-                      Develop key features including CRM reminders, relationship tracking, and coaching challenges.
-                    </li>
-                    <li>
-                      Manage infrastructure using PostgreSQL, Docker, scheduled jobs, and Firebase push notifications across iOS, Android, and web.
-                    </li>
-                  </ul>
-                  <div style="margin-top: 0.75rem;">
-                    <span class="pill">Django REST</span><span class="pill">Flutter</span><span class="pill">Capacitor</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span><span class="pill">Firebase</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="t-item" style="margin-top: 1.25rem">
-            <div class="t-dot"></div>
-            <div class="t-content card hover glow tilt internship-card">
-              <div class="internship-wrapper">
-                <div class="internship-text">
-                  <h3>
-                    AWS Cloud Architecture Trainee · <span class="accent">Credly</span>
-                  </h3>
-                  <p class="muted">Jun 2025 - Jul 2025</p>
-                  <ul>
-                    <li>
-                      Designed and provisioned resilient cloud infrastructure hands-on across AWS EC2, S3, IAM, and VPC.
-                    </li>
-                    <li>
-                      Applied AWS Well-Architected Framework principles to construct high-availability, cost-optimized environments.
-                    </li>
-                  </ul>
-                  <div style="margin-top: 0.75rem;">
-                    <span class="pill">AWS EC2</span><span class="pill">AWS S3</span><span class="pill">AWS IAM</span><span class="pill">VPC</span>
-                  </div>
-                </div>
-                <div class="internship-badge">
-                  <img src="assets/img/aws-badge.webp" alt="AWS Badge" width="600" height="600" loading="lazy" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Closing CTA Section -->
-      <section class="section reveal">
-        <div class="card glow cta-banner">
+        <div class="section-head">
           <div>
-            <h2>Want to explore more or start a conversation?</h2>
-            <p class="muted">
-              Browse all 8 projects across backend systems, cloud infrastructure, and AI, or send a message directly.
-            </p>
+            <span class="eyebrow">01 / Selected Work</span>
+            <h2>Featured Projects</h2>
           </div>
-          <div class="cta-actions">
-            <a class="btn ripple" href="projects">Explore All Projects →</a>
-            <a class="btn outline ripple" href="contact">Get in Touch</a>
+          <a class="accent-link" href="projects">View all projects &rarr;</a>
+        </div>
+
+        <div class="work-showcase">
+          <a class="project-card featured-wide" href="projects#memora-vault">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/memora.webp" alt="Memora Personal Memory Vault preview" width="960" height="586" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Memora - Personal Memory Vault</h3>
+                <span class="badge live"><span class="badge-dot" aria-hidden="true"></span>Live</span>
+              </div>
+              <p class="project-desc">
+                Cross-device external memory system live at memora.omtiwari.dev. Built with Django 5, HTMX, and PostgreSQL for sub-200ms auto-categorization into 8+ smart vaults.
+              </p>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Django 5</span>
+                  <span class="pill">HTMX</span>
+                  <span class="pill">PostgreSQL</span>
+                  <span class="pill">Tailwind</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a class="project-card" href="projects#live-cricket-winpulse">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/winpulse.webp" alt="Live Cricket WinPulse preview" width="716" height="439" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Live Cricket WinPulse</h3>
+                <span class="badge accent">Flagship</span>
+              </div>
+              <p class="project-desc">
+                Real-time cricket dashboard integrating live sports APIs to compute ball-by-ball win probabilities with custom WASP algorithms.
+              </p>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Django</span>
+                  <span class="pill">Python</span>
+                  <span class="pill">REST API</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a class="project-card" href="projects#deploy-manufacturing-k8s">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/k8s-deploy.webp" alt="Deploy Manufacturing App to Kubernetes preview" width="716" height="439" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>K8s Manufacturing Deployment</h3>
+                <span class="badge">DevOps</span>
+              </div>
+              <p class="project-desc">
+                End-to-end CI/CD pipeline containerizing and deploying a multi-agent system to Kubernetes with GitHub Actions and rolling updates.
+              </p>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Docker</span>
+                  <span class="pill">Kubernetes</span>
+                  <span class="pill">CI/CD</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Capabilities (2x2 Hairline Spec Matrix) -->
+      <section class="section reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">02 / Capabilities</span>
+            <h2>Core Stack</h2>
+          </div>
+        </div>
+
+        <div class="spec-matrix">
+          <div class="spec-cell">
+            <span class="eyebrow">Backend &amp; Mobile</span>
+            <h3>APIs &amp; Cross-Platform Apps</h3>
+            <div class="tags">
+              <span class="pill">Python</span>
+              <span class="pill">Django REST</span>
+              <span class="pill">Flutter</span>
+              <span class="pill">Capacitor</span>
+              <span class="pill">C / C++</span>
+            </div>
+          </div>
+
+          <div class="spec-cell">
+            <span class="eyebrow">Infrastructure</span>
+            <h3>Cloud &amp; Platform Services</h3>
+            <div class="tags">
+              <span class="pill">AWS EC2</span>
+              <span class="pill">AWS S3</span>
+              <span class="pill">AWS IAM</span>
+              <span class="pill">VPC</span>
+              <span class="pill">Firebase</span>
+            </div>
+          </div>
+
+          <div class="spec-cell">
+            <span class="eyebrow">Data</span>
+            <h3>Databases &amp; Storage</h3>
+            <div class="tags">
+              <span class="pill">PostgreSQL</span>
+              <span class="pill">MySQL</span>
+              <span class="pill">SQLite</span>
+              <span class="pill">SQL</span>
+            </div>
+          </div>
+
+          <div class="spec-cell">
+            <span class="eyebrow">Delivery</span>
+            <h3>DevOps &amp; Automation</h3>
+            <div class="tags">
+              <span class="pill">Docker</span>
+              <span class="pill">Kubernetes</span>
+              <span class="pill">GitHub Actions</span>
+              <span class="pill">Scheduled Jobs</span>
+              <span class="pill">Git</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience (Changelog Style) -->
+      <section class="section reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">03 / Experience</span>
+            <h2>Work History</h2>
+          </div>
+          <a class="accent-link" href="resume">Full resume &rarr;</a>
+        </div>
+
+        <div class="changelog">
+          <article class="changelog-item">
+            <div class="changelog-date">
+              <div>Jul 2026 - Present</div>
+              <div>Indore, India</div>
+            </div>
+            <div class="changelog-content">
+              <h3>Engineer Philosophy Web Services Pvt. Ltd.</h3>
+              <div class="role-history">
+                <div class="role-row current">
+                  <span class="role-title">Associate Software Engineer</span>
+                  <span class="role-date">Nov 2026 - Present</span>
+                </div>
+                <div class="role-row">
+                  <span class="role-title">Professional Trainee</span>
+                  <span class="role-date">Jul 2026 - Oct 2026</span>
+                </div>
+              </div>
+              <ul class="bullet-list">
+                <li>Develop and maintain two cross-platform applications: a Flutter-based Personal CRM and a Capacitor-based postpartum coaching platform, both powered by Django REST APIs.</li>
+                <li>Develop key features including CRM reminders, relationship tracking, and coaching challenges.</li>
+                <li>Manage infrastructure using PostgreSQL, Docker, scheduled jobs, and Firebase push notifications across iOS, Android, and web.</li>
+              </ul>
+              <div class="tags" style="margin-top: 14px;">
+                <span class="pill">Django REST</span>
+                <span class="pill">Flutter</span>
+                <span class="pill">Capacitor</span>
+                <span class="pill">PostgreSQL</span>
+                <span class="pill">Docker</span>
+                <span class="pill">Firebase</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="changelog-item">
+            <div class="changelog-date">
+              <div>Jun 2025 - Jul 2025</div>
+              <div>AWS Academy</div>
+            </div>
+            <div class="changelog-content">
+              <h3>AWS Cloud Architecture Trainee &middot; Credly</h3>
+              <ul class="bullet-list" style="margin-top: 10px;">
+                <li>Designed and provisioned resilient cloud infrastructure hands-on across AWS EC2, S3, IAM, and VPC.</li>
+                <li>Applied AWS Well-Architected Framework principles to construct high-availability, cost-optimized environments.</li>
+              </ul>
+              <div class="tags" style="margin-top: 14px;">
+                <span class="pill">AWS EC2</span>
+                <span class="pill">AWS S3</span>
+                <span class="pill">AWS IAM</span>
+                <span class="pill">VPC</span>
+              </div>
+              <img class="changelog-badge" src="assets/img/aws-badge.webp" alt="AWS Badge" width="600" height="600" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <section class="section reveal">
+        <div class="surface-card cta-band">
+          <div>
+            <h2>Interested in working together?</h2>
+            <p>Browse all production and open-source projects, or send a direct message via the contact form.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn" href="projects">Explore Projects</a>
+            <a class="btn outline" href="contact">Get in Touch</a>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
-    <!-- Footer -->
     <footer class="site-footer">
-      <p>© <span id="year"></span> Om Tiwari · All rights reserved. <button class="shortcut-badge-btn" id="shortcutHelpBtn" type="button">Press <kbd>?</kbd> for shortcuts</button></p>
-      <div class="footer-icons icons">
-        <a
-          class="icon"
-          href="https://github.com/omtiwari17"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z" />
-          </svg>
-        </a>
-        <a
-          class="icon"
-          href="https://www.linkedin.com/in/tiwariom/"
-          target="_blank"
-          rel="noopener"
-          aria-label="LinkedIn"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-.9 1.8-2.2 3.7-2.2C20.3 8 24 10.6 24 16v8h-4v-7c0-1.7-.03-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V24h-4V8z" />
-          </svg>
-        </a>
-        <a class="icon" href="contact" aria-label="Contact">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.01L12 13 22 6.01V6H2zm0 12h20V8l-10 7L2 8v10z" />
-          </svg>
-        </a>
+      <div class="footer-inner">
+        <div class="footer-meta">
+          <span>&copy; <span id="year"></span> Om Tiwari</span>
+          <button class="footer-shortcut" id="shortcutHelpBtn" type="button">
+            <kbd>Ctrl K</kbd>
+            <span>Command Palette</span>
+          </button>
+        </div>
+        <div class="footer-links">
+          <a class="social-icon" href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="social-icon" href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-.9 1.8-2.2 3.7-2.2C20.3 8 24 10.6 24 16v8h-4v-7c0-1.7-.03-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V24h-4V8z"/></svg>
+          </a>
+          <a class="social-icon" href="contact" aria-label="Contact">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
       </div>
     </footer>
   </body>

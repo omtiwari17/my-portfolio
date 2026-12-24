@@ -3,14 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Explore production apps like FitMom Belly and 8 open-source builds including Memora, WinPulse, Kubernetes CI/CD, and multi-agent AI systems by Om Tiwari."
-    />
+    <meta name="description" content="Explore production apps like FitMom Belly and 8 open-source builds including Memora, WinPulse, Kubernetes CI/CD, and multi-agent AI systems by Om Tiwari." />
     <meta name="author" content="Om Tiwari" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#38bdf8" />
+    <meta name="theme-color" content="#09090b" />
     <title>Projects &amp; Production Systems | Om Tiwari Portfolio</title>
+
     <link rel="canonical" href="https://omtiwari.dev/projects" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://omtiwari.dev/projects" />
@@ -19,11 +17,13 @@
     <meta property="og:image" content="https://omtiwari.dev/assets/img/og-banner.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://omtiwari.dev/projects" />
     <meta name="twitter:title" content="Projects &amp; Production Systems | Om Tiwari Portfolio" />
     <meta name="twitter:description" content="Explore production apps like FitMom Belly and 8 open-source builds including Memora, WinPulse, Kubernetes CI/CD, and multi-agent AI systems by Om Tiwari." />
     <meta name="twitter:image" content="https://omtiwari.dev/assets/img/og-banner.png" />
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -70,538 +70,401 @@
       ]
     }
     </script>
+
+    <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light');}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Shadows+Into+Light&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <script defer src="assets/js/main.js"></script>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png" />
   </head>
-  <body class="theme-auto">
-    <!-- Preloader -->
-    <div class="preloader" id="preloader"><div class="preloader-logo">OM</div></div>
-    
-    <!-- Scroll Progress Bar -->
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="scroll-progress" id="scrollProgress"></div>
-    
-    <!-- Background Particle Canvas -->
-    <canvas id="bgParticles" aria-hidden="true"></canvas>
 
-    <!-- Header Navigation -->
-    <header class="site-header reveal-down">
-      <a class="brand" href="/">
-        <span class="logo glow">OM</span> <strong>Om Tiwari</strong>
-      </a>
-      <nav class="nav" id="nav">
-        <a href="/">Home</a>
-        <a href="about">About</a>
-        <a href="projects">Projects</a>
-        <a href="resume">Resume</a>
-        <a href="contact">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <button
-          class="btn small outline"
-          id="themeToggle"
-          aria-label="Toggle theme"
-        >
-          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-        <button class="btn small" id="menuToggle" aria-label="Open menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z" />
-          </svg>
-        </button>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="monogram" aria-hidden="true">OM</span>
+          <span>Om Tiwari</span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="projects">Projects</a>
+          <a href="about">About</a>
+          <a href="resume">Resume</a>
+          <a href="contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open command palette">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Search</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="icon-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="container">
-      <section class="section alt reveal" style="padding: 2.5rem 1.5rem;">
-        <h1 class="gradient-text">Projects &amp; Production Systems</h1>
-        <p class="muted" style="font-size: 1.02rem; margin-top: 0.35rem;">
-          Production applications built professionally alongside open-source backend, cloud infrastructure, and AI projects.
-        </p>
+    <main class="container" id="main">
+      <section class="page-intro">
+        <span class="eyebrow">Work Index</span>
+        <h1>Projects &amp; Production Systems</h1>
+        <p>Production applications built professionally alongside open-source backend, cloud infrastructure, and AI projects.</p>
       </section>
 
-      <!-- Production Systems (Professional Work) -->
-      <section class="section alt reveal" id="production-work">
-        <h2 class="section-title">Production Systems</h2>
-        <p class="muted" style="margin: -0.75rem 0 1.5rem; font-size: 0.96rem;">
-          Commercial applications developed and maintained at <strong>Engineer Philosophy Web Services Pvt. Ltd.</strong>
-        </p>
+      <!-- Production Systems -->
+      <section class="section reveal" id="production-work">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">01 / Commercial</span>
+            <h2>Production Systems</h2>
+          </div>
+          <span class="mono muted" style="font-size: 0.78rem;">Engineer Philosophy Web Services Pvt. Ltd.</span>
+        </div>
 
-        <div class="grid skills-grid work-grid">
-          <!-- Work App 1: FitMom Belly (Live) -->
-          <article class="card hover glow tilt" id="fitmombelly">
+        <div class="work-grid">
+          <article class="surface-card work-card" id="fitmombelly">
             <div class="project-header-row">
               <h3>FitMom Belly - Postpartum Coaching</h3>
-              <span class="project-badge live">Live</span>
+              <span class="badge live"><span class="badge-dot" aria-hidden="true"></span>Live</span>
             </div>
-            <p class="work-card-meta">Engineer Philosophy Web Services Pvt. Ltd. · iOS, Android &amp; Web</p>
-            <p>
-              Cross-platform postpartum coaching platform built with Capacitor and Django REST APIs.
-            </p>
-            <ul class="bullets">
+            <p class="work-meta">iOS, Android &amp; Web &middot; Capacitor + Django REST</p>
+            <p class="project-desc">Cross-platform postpartum coaching platform built with Capacitor and Django REST APIs.</p>
+            <ul class="bullet-list">
               <li>Developed guided coaching challenge workflows and member progress features</li>
               <li>Managed PostgreSQL data models, Dockerized services, and scheduled background jobs</li>
               <li>Integrated Firebase push notifications across iOS, Android, and web clients</li>
             </ul>
-            <div class="tags" style="margin-bottom: 1rem;">
-              <span class="pill">Capacitor</span><span class="pill">Django REST</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span><span class="pill">Firebase</span>
-            </div>
-            <div class="work-card-actions">
-              <a
-                class="btn small"
-                href="https://fitmombelly.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Site ↗</a
-              >
+            <div class="card-foot">
+              <div class="tags">
+                <span class="pill">Capacitor</span>
+                <span class="pill">Django REST</span>
+                <span class="pill">PostgreSQL</span>
+                <span class="pill">Docker</span>
+                <span class="pill">Firebase</span>
+              </div>
+              <div class="card-actions">
+                <a class="btn small" href="https://fitmombelly.com" target="_blank" rel="noopener noreferrer">Live Site &nearr;</a>
+              </div>
             </div>
           </article>
 
-          <!-- Work App 2: Cross-Platform Personal CRM (Anonymized) -->
-          <article class="card hover glow tilt" id="personal-crm">
+          <article class="surface-card work-card" id="personal-crm">
             <div class="project-header-row">
               <h3>Cross-Platform Personal CRM</h3>
-              <span class="project-badge devops">Cross-Platform</span>
+              <span class="badge accent">Cross-Platform</span>
             </div>
-            <p class="work-card-meta">Engineer Philosophy Web Services Pvt. Ltd. · iOS &amp; Android</p>
-            <p>
-              Cross-platform Personal CRM application powered by Flutter and Django REST APIs.
-            </p>
-            <ul class="bullets">
+            <p class="work-meta">iOS &amp; Android &middot; Flutter + Django REST</p>
+            <p class="project-desc">Cross-platform Personal CRM application powered by Flutter and Django REST APIs.</p>
+            <ul class="bullet-list">
               <li>Developed cross-platform mobile interfaces in Flutter for iOS and Android</li>
               <li>Built CRM reminders and structured relationship tracking workflows</li>
               <li>Engineered Django REST APIs backed by PostgreSQL and Dockerized services</li>
               <li>Managed scheduled background jobs and Firebase push notifications for timely alerts</li>
             </ul>
-            <div class="tags">
-              <span class="pill">Flutter</span><span class="pill">Django REST</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span><span class="pill">Firebase</span>
+            <div class="card-foot">
+              <div class="tags">
+                <span class="pill">Flutter</span>
+                <span class="pill">Django REST</span>
+                <span class="pill">PostgreSQL</span>
+                <span class="pill">Docker</span>
+                <span class="pill">Firebase</span>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="section alt reveal">
-        <h2 class="section-title">Featured Open-Source Projects</h2>
-
-        <!-- Project Controls & Filters -->
-        <div class="projects-controls">
-          <div class="search-wrapper">
-            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="projectSearch" class="search-input" placeholder="Search projects by title, stack, or keyword... (Press /)" aria-label="Search projects" />
+      <!-- Open-Source & Personal Builds (4x2 uniform grid) -->
+      <section class="section reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">02 / Open Source</span>
+            <h2>Personal &amp; Engineering Builds</h2>
           </div>
-          <div class="filters">
-            <button class="btn small active ripple" data-filter="all">All</button>
-            <button class="btn small outline ripple" data-filter="python">Python</button>
-            <button class="btn small outline ripple" data-filter="web">Web</button>
-            <button class="btn small outline ripple" data-filter="ai">AI</button>
-            <button class="btn small outline ripple" data-filter="devops">DevOps</button>
-            <button class="btn small outline ripple" data-filter="cloud">Cloud</button>
-          </div>
-          <div class="project-count" id="projectCount">Showing 8 of 8 Projects</div>
+          <span class="project-count" id="projectCount">Showing 8 of 8 projects</span>
         </div>
 
-        <!-- Project Grid -->
-        <div class="grid cards-3 project-grid">
-          <!-- Project 1: Memora -->
-          <article
-            class="card project hover glow tilt"
-            data-tags="web python django"
-            id="memora-vault"
-          >
-            <img
-              class="project-img"
-              src="assets/img/memora.webp"
-              alt="Memora Personal External Memory System preview"
-              width="960"
-              height="586"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Memora - Personal Memory Vault</h3>
-              <span class="project-badge flagship">Flagship</span>
+        <div class="projects-toolbar">
+          <div class="toolbar-row">
+            <div class="search-wrapper">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="projectSearch" class="search-input" placeholder="Filter by title, stack, or keyword..." aria-label="Search projects" />
+              <span class="search-hint"><kbd>/</kbd></span>
             </div>
-            <p>
-              Cross-device external memory system engineered for zero-friction capture of ideas, quotes, links, tasks, and snippets into a private glassmorphic vault.
-            </p>
-            <ul class="bullets">
-              <li>Universal capture with sub-200ms algorithmic auto-categorization into 8+ smart vaults</li>
-              <li>Type-aware visual card layouts for quotes, code syntax blocks, cinema ratings, and tasks</li>
-              <li>Zero-friction authentication with unique handles and encrypted 6-digit PIN vault security</li>
-              <li>Engineered with Python 3.11, Django 5, and HTMX for zero-latency reactive DOM updates</li>
-            </ul>
-            <div class="tags" style="margin-bottom: 1rem;">
-              <span class="pill">Django 5</span><span class="pill">Python</span><span class="pill">HTMX</span><span class="pill">Tailwind</span><span class="pill">PostgreSQL</span>
+            <div class="filters" role="group" aria-label="Filter projects by category">
+              <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python</button>
+              <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+              <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI</button>
+              <button class="filter-btn" type="button" data-filter="devops" aria-pressed="false">DevOps</button>
+              <button class="filter-btn" type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
             </div>
-            <div style="display: flex; gap: 0.5rem;">
-              <a
-                class="btn small"
-                href="https://github.com/omtiwari17/Memora"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
-              <a
-                class="btn small outline"
-                href="https://memora.omtiwari.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo ↗</a
-              >
+          </div>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project" data-tags="web python django" id="memora-vault">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/memora.webp" alt="Memora Personal External Memory System preview" width="960" height="586" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Memora - Personal Memory Vault</h3>
+                <span class="badge live"><span class="badge-dot" aria-hidden="true"></span>Live</span>
+              </div>
+              <p class="project-desc">Cross-device external memory system for zero-friction capture of ideas, quotes, links, tasks, and snippets into a private vault.</p>
+              <ul class="bullet-list">
+                <li>Universal capture with sub-200ms auto-categorization into 8+ smart vaults</li>
+                <li>Type-aware card layouts for quotes, code syntax blocks, cinema ratings, and tasks</li>
+                <li>Unique handle auth with encrypted 6-digit PIN vault protection</li>
+                <li>Python 3.11, Django 5, and HTMX for low-latency DOM updates</li>
+              </ul>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Django 5</span><span class="pill">Python</span><span class="pill">HTMX</span><span class="pill">PostgreSQL</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn small" href="https://github.com/omtiwari17/Memora" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a class="btn small outline" href="https://memora.omtiwari.dev" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Project 2 -->
-          <article
-            class="card project hover glow tilt"
-            data-tags="web python django cloud"
-            id="live-cricket-winpulse"
-          >
-            <img
-              class="project-img"
-              src="assets/img/winpulse.webp"
-              alt="Live Cricket WinPulse preview"
-              width="716"
-              height="439"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Live Cricket WinPulse</h3>
-              <span class="project-badge flagship">Flagship</span>
+          <article class="project-card project" data-tags="web python django cloud" id="live-cricket-winpulse">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/winpulse.webp" alt="Live Cricket WinPulse preview" width="716" height="439" loading="lazy" />
             </div>
-            <p>
-              Real-time cricket dashboard integrating live sports API to display scores and calculate dynamic ball-by-ball win probabilities using WASP algorithms.
-            </p>
-            <ul class="bullets">
-              <li>Displays live IPL & international match scores with auto-refresh</li>
-              <li>Calculates dynamic win probability based on live match conditions</li>
-              <li>Implements smart API polling with automatic key rotation</li>
-              <li>Built with Django and Tailwind CSS, deployed on Render</li>
-            </ul>
-            <div class="tags" style="margin-bottom: 1rem;">
-              <span class="pill">Django</span><span class="pill">Python</span><span class="pill">REST API</span><span class="pill">Tailwind</span>
-            </div>
-            <div style="display: flex; gap: 0.5rem;">
-              <a
-                class="btn small"
-                href="https://github.com/omtiwari17/live-cricket-winpulse"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
-              <a
-                class="btn small outline"
-                href="https://live-cricket-winpulse.onrender.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo ↗</a
-              >
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Live Cricket WinPulse</h3>
+                <span class="badge accent">Flagship</span>
+              </div>
+              <p class="project-desc">Real-time cricket dashboard integrating live sports APIs to display scores and ball-by-ball win probabilities via WASP algorithms.</p>
+              <ul class="bullet-list">
+                <li>Displays live IPL and international match scores with auto-refresh</li>
+                <li>Calculates dynamic win probability based on live match conditions</li>
+                <li>Implements smart API polling with automatic key rotation</li>
+                <li>Built with Django and Tailwind CSS, deployed on Render</li>
+              </ul>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Django</span><span class="pill">Python</span><span class="pill">REST API</span><span class="pill">Tailwind</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn small" href="https://github.com/omtiwari17/live-cricket-winpulse" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a class="btn small outline" href="https://live-cricket-winpulse.onrender.com" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Project 2 -->
-          <article
-            class="card project hover glow tilt"
-            data-tags="devops cloud"
-            id="deploy-manufacturing-k8s"
-          >
-            <img
-              class="project-img"
-              src="assets/img/k8s-deploy.webp"
-              alt="Deploy Manufacturing App to Kubernetes preview"
-              width="716"
-              height="439"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Deploy Manufacturing App to Kubernetes</h3>
-              <span class="project-badge devops">DevOps</span>
+          <article class="project-card project" data-tags="devops cloud" id="deploy-manufacturing-k8s">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/k8s-deploy.webp" alt="Deploy Manufacturing App to Kubernetes preview" width="716" height="439" loading="lazy" />
             </div>
-            <p>
-              Full DevOps automation pipeline containerizing and deploying a Multi-Agent system to Kubernetes with zero-downtime rolling updates.
-            </p>
-            <ul class="bullets">
-              <li>Dockerized app with multi-stage build optimization</li>
-              <li>GitHub Actions CI/CD pipeline triggered on every git push</li>
-              <li>Zero-downtime rolling deployment strategies on Kubernetes</li>
-              <li>AWS Load Balancer provisioning for external ingress</li>
-            </ul>
-            <div class="tags" style="margin-bottom: 1rem;">
-              <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">CI/CD</span>
-            </div>
-            <div>
-              <a
-                class="btn small"
-                href="https://github.com/omtiwari17/Deploy-Manufacturing-App-to-Kubernetes"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Deploy Manufacturing App to Kubernetes</h3>
+                <span class="badge">DevOps</span>
+              </div>
+              <p class="project-desc">CI/CD automation pipeline containerizing and deploying a multi-agent system to Kubernetes with zero-downtime rolling updates.</p>
+              <ul class="bullet-list">
+                <li>Dockerized app with multi-stage build optimization</li>
+                <li>GitHub Actions CI/CD pipeline triggered on every git push</li>
+                <li>Zero-downtime rolling deployment strategies on Kubernetes</li>
+                <li>AWS Load Balancer provisioning for external ingress</li>
+              </ul>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">CI/CD</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn small" href="https://github.com/omtiwari17/Deploy-Manufacturing-App-to-Kubernetes" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Project 3 -->
-          <article
-            class="card project hover glow tilt"
-            data-tags="python ai"
-            id="multi-agent-system"
-          >
-            <img
-              class="project-img"
-              src="assets/img/multi-agent.webp"
-              alt="Multi-Agent Manufacturing System preview"
-              width="716"
-              height="439"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Multi-Agent Manufacturing System</h3>
-              <span class="project-badge ai">AI Agents</span>
+          <article class="project-card project" data-tags="python ai" id="multi-agent-system">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/multi-agent.webp" alt="Multi-Agent Manufacturing System preview" width="716" height="439" loading="lazy" />
             </div>
-            <p>
-              Automates supplier sourcing and generates structured comparison reports using collaborative multi-agent AI workflows.
-            </p>
-            <ul class="bullets">
-              <li>Researcher Agent sources supplier metrics via LLMs</li>
-              <li>Writer Agent synthesizes structured comparison reports</li>
-              <li>Orchestrator manages multi-agent hand-offs and state</li>
-              <li>Interactive Streamlit interface with runtime API keys</li>
-            </ul>
-            <div class="tags" style="margin-bottom: 1rem;">
-              <span class="pill">Python</span><span class="pill">CrewAI</span><span class="pill">Streamlit</span><span class="pill">Gemini LLM</span>
-            </div>
-            <div style="display: flex; gap: 0.5rem;">
-              <a
-                class="btn small"
-                href="https://github.com/omtiwari17/Multi-agent-system"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
-              <a
-                class="btn small outline"
-                href="https://om-tiwari-multi-agent-system.streamlit.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo ↗</a
-              >
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Multi-Agent Manufacturing System</h3>
+                <span class="badge accent">AI Agents</span>
+              </div>
+              <p class="project-desc">Automates supplier sourcing and generates structured comparison reports using collaborative multi-agent AI workflows.</p>
+              <ul class="bullet-list">
+                <li>Researcher Agent sources supplier metrics via LLMs</li>
+                <li>Writer Agent synthesizes structured comparison reports</li>
+                <li>Orchestrator manages multi-agent hand-offs and state</li>
+                <li>Interactive Streamlit interface with runtime API keys</li>
+              </ul>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Python</span><span class="pill">CrewAI</span><span class="pill">Streamlit</span><span class="pill">Gemini LLM</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn small" href="https://github.com/omtiwari17/Multi-agent-system" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a class="btn small outline" href="https://om-tiwari-multi-agent-system.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Project 4 -->
-          <article
-            class="card project hover glow tilt"
-            data-tags="python web"
-            id="patient-depict-system"
-          >
-            <img
-              class="project-img"
-              src="assets/img/pds.webp"
-              alt="Patient Depict System preview"
-              width="970"
-              height="578"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Patient Depict System</h3>
-              <span class="project-badge flagship">Fullstack</span>
+          <article class="project-card project" data-tags="python web" id="patient-depict-system">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/pds.webp" alt="Patient Depict System preview" width="970" height="578" loading="lazy" />
             </div>
-            <p>
-              Django web platform managing patient medical data with secure authentication and token-based status sharing.
-            </p>
-            <ul class="bullets">
-              <li>Built with Django, Python, and relational database</li>
-              <li>Token-based, read-only public status sharing links</li>
-              <li>Role-based access control for medical staff and patients</li>
-              <li>Expiring, privacy-safe shareable links</li>
-            </ul>
-            <div class="tags" style="margin-bottom: 1rem;">
-              <span class="pill">Django</span><span class="pill">Python</span><span class="pill">SQLite</span><span class="pill">Auth</span>
-            </div>
-            <div>
-              <a
-                class="btn small"
-                href="https://github.com/omtiwari17/Patient-Depict-System"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Patient Depict System</h3>
+                <span class="badge">Fullstack</span>
+              </div>
+              <p class="project-desc">Django web platform managing patient medical data with secure authentication and token-based status sharing.</p>
+              <ul class="bullet-list">
+                <li>Built with Django, Python, and relational database</li>
+                <li>Token-based, read-only public status sharing links</li>
+                <li>Role-based access control for medical staff and patients</li>
+                <li>Expiring, privacy-safe shareable links</li>
+              </ul>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Django</span><span class="pill">Python</span><span class="pill">SQLite</span><span class="pill">Auth</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn small" href="https://github.com/omtiwari17/Patient-Depict-System" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Project 5 -->
-          <article
-            class="card project hover glow tilt"
-            data-tags="python"
-            id="ocr-book-finder"
-          >
-            <img
-              class="project-img"
-              src="assets/img/find-my-book.webp"
-              alt="OCR Book Finder preview"
-              width="970"
-              height="578"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Find My Book (OCR)</h3>
-              <span class="project-badge devops">Tools</span>
+          <article class="project-card project" data-tags="python" id="ocr-book-finder">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/find-my-book.webp" alt="OCR Book Finder preview" width="970" height="578" loading="lazy" />
             </div>
-            <p>
-              Desktop tool to look up detailed book information by capturing cover images using OCR text extraction and Open Library API.
-            </p>
-            <ul class="bullets">
-              <li>Tkinter desktop GUI with Tesseract OCR integration</li>
-              <li>Fuzzy string matching for enhanced title search recall</li>
-              <li>MySQL database caching for offline retrieval</li>
-              <li>Integrates with Open Library REST API</li>
-            </ul>
-            <div class="tags" style="margin-bottom: 1rem;">
-              <span class="pill">Python</span><span class="pill">OCR</span><span class="pill">API</span><span class="pill">MySQL</span>
-            </div>
-            <div>
-              <a
-                class="btn small"
-                href="https://github.com/omtiwari17/Find_My_Book"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Find My Book (OCR)</h3>
+                <span class="badge">Tools</span>
+              </div>
+              <p class="project-desc">Desktop tool to look up detailed book information from cover images using OCR text extraction and the Open Library API.</p>
+              <ul class="bullet-list">
+                <li>Tkinter desktop GUI with Tesseract OCR integration</li>
+                <li>Fuzzy string matching for enhanced title search recall</li>
+                <li>MySQL database caching for offline retrieval</li>
+                <li>Integrates with Open Library REST API</li>
+              </ul>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Python</span><span class="pill">OCR</span><span class="pill">API</span><span class="pill">MySQL</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn small" href="https://github.com/omtiwari17/Find_My_Book" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Project 6 -->
-          <article
-            class="card project hover glow tilt"
-            data-tags="web"
-            id="osts"
-          >
-            <img
-              class="project-img"
-              src="assets/img/osts.webp"
-              alt="Automated E-Challan Generator preview"
-              width="716"
-              height="439"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Smart Traffic System</h3>
-              <span class="project-badge flagship">Web</span>
+          <article class="project-card project" data-tags="web" id="osts">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/osts.webp" alt="Automated E-Challan Generator preview" width="716" height="439" loading="lazy" />
             </div>
-            <p>
-              Traffic enforcement system detecting violations in real time and automatically generating e-challans sent via email.
-            </p>
-            <ul class="bullets">
-              <li>Java Servlets backend handling violation logic</li>
-              <li>Automated e-challan generation with PDF generation</li>
-              <li>Automated email distribution using JavaMail SMTP</li>
-              <li>Relational database storage for record tracking</li>
-            </ul>
-            <div class="tags" style="margin-bottom: 1rem;">
-              <span class="pill">Java</span><span class="pill">Servlets</span><span class="pill">SMTP</span><span class="pill">DBMS</span>
-            </div>
-            <div>
-              <a
-                class="btn small"
-                href="https://github.com/omtiwari17/Smart_Traffic_System"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Smart Traffic System</h3>
+                <span class="badge">Web</span>
+              </div>
+              <p class="project-desc">Traffic enforcement system detecting violations in real time and automatically generating e-challans sent via email.</p>
+              <ul class="bullet-list">
+                <li>Java Servlets backend handling violation logic</li>
+                <li>Automated e-challan generation with PDF generation</li>
+                <li>Automated email distribution using JavaMail SMTP</li>
+                <li>Relational database storage for record tracking</li>
+              </ul>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Java</span><span class="pill">Servlets</span><span class="pill">SMTP</span><span class="pill">DBMS</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn small" href="https://github.com/omtiwari17/Smart_Traffic_System" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Project 7 -->
-          <article
-            class="card project hover glow tilt"
-            data-tags="python"
-            id="banking-system"
-          >
-            <img
-              class="project-img"
-              src="assets/img/banking-system.webp"
-              alt="Banking System preview"
-              width="974"
-              height="592"
-              loading="lazy"
-            />
-            <div class="project-header-row">
-              <h3>Desktop Banking System</h3>
-              <span class="project-badge devops">Desktop</span>
+          <article class="project-card project" data-tags="python" id="banking-system">
+            <div class="media-frame">
+              <img class="project-img" src="assets/img/banking-system.webp" alt="Banking System preview" width="974" height="592" loading="lazy" />
             </div>
-            <p>
-              Desktop management application for executing bank account operations, secure transactions, and customer management.
-            </p>
-            <ul class="bullets">
-              <li>Python GUI built with Tkinter widget suite</li>
-              <li>Relational database storage for financial records</li>
-              <li>Account opening, updating, closing, and statement generation</li>
-              <li>Transaction validation for deposits and withdrawals</li>
-            </ul>
-            <div class="tags" style="margin-bottom: 1rem;">
-              <span class="pill">Python</span><span class="pill">Tkinter</span><span class="pill">SQL</span>
-            </div>
-            <div>
-              <a
-                class="btn small"
-                href="https://github.com/omtiwari17/BANKING_SYSTEM"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3>Desktop Banking System</h3>
+                <span class="badge">Desktop</span>
+              </div>
+              <p class="project-desc">Desktop management application for executing bank account operations, validated transactions, and customer records.</p>
+              <ul class="bullet-list">
+                <li>Python GUI built with Tkinter widget suite</li>
+                <li>Relational database storage for financial records</li>
+                <li>Account opening, updating, closing, and statement generation</li>
+                <li>Transaction validation for deposits and withdrawals</li>
+              </ul>
+              <div class="card-foot">
+                <div class="tags">
+                  <span class="pill">Python</span><span class="pill">Tkinter</span><span class="pill">SQL</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn small" href="https://github.com/omtiwari17/BANKING_SYSTEM" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
             </div>
           </article>
         </div>
 
-        <div class="card empty-state" id="projectEmptyState" hidden>
+        <div class="surface-card empty-state" id="projectEmptyState" hidden>
           <h3>No matching projects found</h3>
-          <p class="muted">Try another keyword or clear your active category filter to view all 8 projects.</p>
-          <button class="btn small outline ripple" id="resetProjectFilters" type="button">Reset Filters</button>
+          <p>Try another keyword or clear your active filter to view all 8 open-source projects.</p>
+          <button class="btn small outline" id="resetProjectFilters" type="button">Reset Filters</button>
         </div>
       </section>
     </main>
 
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
-    <!-- Footer -->
     <footer class="site-footer">
-      <p>© <span id="year"></span> Om Tiwari · All rights reserved. <button class="shortcut-badge-btn" id="shortcutHelpBtn" type="button">Press <kbd>?</kbd> for shortcuts</button></p>
-      <div class="footer-icons icons">
-        <a
-          class="icon"
-          href="https://github.com/omtiwari17"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z" />
-          </svg>
-        </a>
-        <a
-          class="icon"
-          href="https://www.linkedin.com/in/tiwariom/"
-          target="_blank"
-          rel="noopener"
-          aria-label="LinkedIn"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-.9 1.8-2.2 3.7-2.2C20.3 8 24 10.6 24 16v8h-4v-7c0-1.7-.03-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V24h-4V8z" />
-          </svg>
-        </a>
-        <a class="icon" href="contact" aria-label="Contact">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.01L12 13 22 6.01V6H2zm0 12h20V8l-10 7L2 8v10z" />
-          </svg>
-        </a>
+      <div class="footer-inner">
+        <div class="footer-meta">
+          <span>&copy; <span id="year"></span> Om Tiwari</span>
+          <button class="footer-shortcut" id="shortcutHelpBtn" type="button">
+            <kbd>Ctrl K</kbd>
+            <span>Command Palette</span>
+          </button>
+        </div>
+        <div class="footer-links">
+          <a class="social-icon" href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.8.42-1.33.77-1.63-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.39 1.25-3.23-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.69.25 2.94.12 3.25.78.84 1.25 1.92 1.25 3.23 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="social-icon" href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-.9 1.8-2.2 3.7-2.2C20.3 8 24 10.6 24 16v8h-4v-7c0-1.7-.03-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V24h-4V8z"/></svg>
+          </a>
+          <a class="social-icon" href="contact" aria-label="Contact">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
       </div>
     </footer>
   </body>
