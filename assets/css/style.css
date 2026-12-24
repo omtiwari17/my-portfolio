@@ -931,25 +931,7 @@ kbd {
   margin-top: auto;
 }
 
-/* ===== COPY EMAIL BOX & TOAST ===== */
-.copy-email-box {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  background: rgba(3, 7, 18, 0.6);
-  padding: 0.65rem 1.1rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  margin: 1rem 0;
-  width: fit-content;
-}
-
-.copy-email-box code {
-  font-family: var(--font-code);
-  font-size: 0.88rem;
-  color: var(--accent);
-}
-
+/* ===== TOAST ===== */
 .toast {
   position: fixed;
   bottom: 2rem;
@@ -1739,11 +1721,6 @@ input::placeholder, textarea::placeholder {
   color: var(--accent);
 }
 
-.light .copy-email-box {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-}
-
 .light .toast {
   background: #ffffff;
   color: var(--heading);
@@ -2042,17 +2019,6 @@ input::placeholder, textarea::placeholder {
     font-size: 0.78rem;
   }
 
-  .copy-email-box {
-    width: 100%;
-    justify-content: space-between;
-    padding: 0.6rem 0.85rem;
-  }
-
-  .copy-email-box code {
-    font-size: 0.78rem;
-    overflow-x: auto;
-  }
-
   .toast {
     left: 1rem;
     right: 1rem;
@@ -2092,6 +2058,27 @@ input::placeholder, textarea::placeholder {
 
   .bullets.two-col {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal, .reveal-up, .reveal-down {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card.hover:hover,
+  .card.hover:hover .project-img,
+  .btn:hover {
+    transform: none !important;
   }
 }
 

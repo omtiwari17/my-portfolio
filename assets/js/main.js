@@ -1,6 +1,7 @@
 // ===== UTILITIES =====
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => Array.from(root.querySelectorAll(q));
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ===== YEAR =====
 const yearEl = $('#year');
@@ -373,7 +374,7 @@ window.addEventListener('mousemove', (e) => {
 
 // ===== TYPING ANIMATION (profile.py) =====
 const codeTarget = $('.code-block code');
-if (codeTarget) {
+if (codeTarget && !prefersReducedMotion) {
   const lines = [
     { text: 'hello world!', delay: 200 },
     { text: 'profile = {', delay: 700 },
@@ -485,7 +486,7 @@ if (canvas) {
   const MOUSE_DIST = 145;
   const MOUSE_DIST2 = MOUSE_DIST * MOUSE_DIST;
 
-  function step() {
+  function drawParticles() {
     ctx.clearRect(0, 0, width, height);
 
     for (let i = 0; i < particles.length; i++) {
@@ -539,9 +540,38 @@ if (canvas) {
         }
       }
     }
-    requestAnimationFrame(step);
   }
-  requestAnimationFrame(step);
+
+  let particleRafId = null;
+  function step() {
+    drawParticles();
+    if (!document.hidden && !prefersReducedMotion) {
+      particleRafId = requestAnimationFrame(step);
+    } else {
+      particleRafId = null;
+    }
+  }
+
+  function startParticles() {
+    if (prefersReducedMotion) {
+      drawParticles();
+      return;
+    }
+    if (!particleRafId && !document.hidden) {
+      particleRafId = requestAnimationFrame(step);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && particleRafId) {
+      cancelAnimationFrame(particleRafId);
+      particleRafId = null;
+    } else if (!document.hidden) {
+      startParticles();
+    }
+  });
+
+  startParticles();
 }
 
 // ===== PRELOADER & SCROLL PROGRESS & BACK TO TOP =====
@@ -569,7 +599,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 backToTop?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 });
 
 // ===== STAT COUNTERS =====
@@ -629,14 +659,35 @@ if (window.matchMedia('(pointer: fine)').matches) {
     dot.style.top = `${my}px`;
   }, { passive: true });
 
+  let cursorRafId = null;
   function followCursor() {
     rx += (mx - rx) * 0.18;
     ry += (my - ry) * 0.18;
     ring.style.left = `${rx}px`;
     ring.style.top = `${ry}px`;
-    requestAnimationFrame(followCursor);
+    if (!document.hidden) {
+      cursorRafId = requestAnimationFrame(followCursor);
+    } else {
+      cursorRafId = null;
+    }
   }
-  requestAnimationFrame(followCursor);
+
+  if (prefersReducedMotion) {
+    window.addEventListener('mousemove', (e) => {
+      ring.style.left = `${e.clientX}px`;
+      ring.style.top = `${e.clientY}px`;
+    }, { passive: true });
+  } else {
+    cursorRafId = requestAnimationFrame(followCursor);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && cursorRafId) {
+        cancelAnimationFrame(cursorRafId);
+        cursorRafId = null;
+      } else if (!document.hidden && !cursorRafId) {
+        cursorRafId = requestAnimationFrame(followCursor);
+      }
+    });
+  }
 
   const hoverTargets = 'a, button, input, textarea, select, .btn, .icon, .card, .nav a, .pill, [data-filter]';
   document.addEventListener('mouseover', (e) => {
