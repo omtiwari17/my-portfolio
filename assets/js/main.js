@@ -93,7 +93,14 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
       }
     });
   }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' });
-  revealEls.forEach(el => io.observe(el));
+  revealEls.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 1.1) {
+      el.classList.add('is-visible');
+    } else {
+      io.observe(el);
+    }
+  });
 }
 
 // ===== PROJECT SEARCH & FILTER =====
@@ -518,3 +525,73 @@ window.addEventListener('scroll', () => {
 backToTop?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 });
+
+// ===== HERO SYSTEM CONSOLE TABS =====
+const consoleTabs = $$('.console-tab');
+const consolePanels = $$('.console-panel');
+
+consoleTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const targetId = tab.getAttribute('aria-controls');
+    consoleTabs.forEach(t => {
+      const active = t === tab;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    consolePanels.forEach(panel => {
+      panel.hidden = panel.id !== targetId;
+    });
+  });
+});
+
+// ===== CURSOR-REACTIVE SPOTLIGHT (Fine Pointers Only, rAF-Throttled) =====
+const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (isFinePointer && !prefersReducedMotion) {
+  let activeCard = null;
+  let pointerX = 0;
+  let pointerY = 0;
+  let rafId = null;
+
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest('.spotlight-card');
+    if (!card) return;
+    activeCard = card;
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    if (!rafId) {
+      rafId = requestAnimationFrame(() => {
+        if (activeCard) {
+          const rect = activeCard.getBoundingClientRect();
+          activeCard.style.setProperty('--mx', `${pointerX - rect.left}px`);
+          activeCard.style.setProperty('--my', `${pointerY - rect.top}px`);
+        }
+        rafId = null;
+      });
+    }
+  }, { passive: true });
+}
+
+// ===== SUBTLE PROOF COUNT-UP =====
+const countEls = $$('[data-count]');
+if (countEls.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      if (Number.isNaN(target)) return;
+      const duration = 680;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  countEls.forEach(el => countObserver.observe(el));
+}
