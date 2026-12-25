@@ -2693,7 +2693,7 @@ a:hover {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm 14mm;
+    margin: 0;
     background: #FFFFFF;
   }
 
@@ -2717,6 +2717,10 @@ a:hover {
     overflow: visible !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  body {
+    padding: 12mm 14mm !important;
   }
 
   main,
