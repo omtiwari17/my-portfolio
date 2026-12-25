@@ -154,30 +154,30 @@
                 <div class="panel-actions">
                   <a class="btn btn-panel-solid btn-sm" href="https://fitmombelly.com" target="_blank" rel="noopener noreferrer">Open live site</a>
                 </div>
-                <details class="arch-notes">
-                  <summary>
-                    <span>Architecture notes</span>
-                    <svg class="arch-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  </summary>
-                  <dl class="arch-grid">
-                    <div>
-                      <dt>Request flow</dt>
-                      <dd>Capacitor clients (iOS, Android, web) &rarr; Django REST APIs &rarr; PostgreSQL &amp; scheduled jobs &rarr; Firebase push notifications.</dd>
-                    </div>
-                    <div>
-                      <dt>Challenge solved</dt>
-                      <dd>Keeping guided coaching challenges, member progress, and timely reminders consistent across mobile and web clients.</dd>
-                    </div>
-                    <div>
-                      <dt>Backend decision</dt>
-                      <dd>Centralized business rules, data models, and background jobs inside Dockerized Django REST services as one source of truth.</dd>
-                    </div>
-                  </dl>
-                </details>
               </div>
               <a class="panel-media" href="https://fitmombelly.com" target="_blank" rel="noopener noreferrer" aria-label="Open FitMom Belly live site">
                 <img src="assets/img/fitmombelly-clean.webp" alt="FitMom Belly postpartum coaching platform homepage screenshot" width="1280" height="800" />
               </a>
+              <details class="arch-notes arch-notes-drawer">
+                <summary>
+                  <span>Architecture notes</span>
+                  <svg class="arch-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </summary>
+                <dl class="arch-grid arch-grid-wide">
+                  <div>
+                    <dt>Request flow</dt>
+                    <dd>Capacitor clients (iOS, Android, web) &rarr; Django REST APIs &rarr; PostgreSQL &amp; scheduled jobs &rarr; Firebase push notifications.</dd>
+                  </div>
+                  <div>
+                    <dt>Challenge solved</dt>
+                    <dd>Keeping guided coaching challenges, member progress, and timely reminders consistent across mobile and web clients.</dd>
+                  </div>
+                  <div>
+                    <dt>Backend decision</dt>
+                    <dd>Centralized business rules, data models, and background jobs inside Dockerized Django REST services as one source of truth.</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <article class="panel panel-crm panel-crm-wide project-item" id="personal-crm" data-tags="python django devops">
@@ -257,30 +257,30 @@
                   <a class="btn btn-panel-solid btn-sm" href="https://memora.omtiwari.dev" target="_blank" rel="noopener noreferrer">Live demo</a>
                   <a class="btn btn-panel btn-sm" href="https://github.com/omtiwari17/Memora" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
-                <details class="arch-notes">
-                  <summary>
-                    <span>Architecture notes</span>
-                    <svg class="arch-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  </summary>
-                  <dl class="arch-grid">
-                    <div>
-                      <dt>Request flow</dt>
-                      <dd>Universal capture input (HTMX) &rarr; Django 5 view &rarr; auto-categorizer (8+ smart vaults) &rarr; PostgreSQL &rarr; type-aware card partial.</dd>
-                    </div>
-                    <div>
-                      <dt>Challenge solved</dt>
-                      <dd>Supporting fast cross-device capture without email sign-up friction while keeping private notes locked down.</dd>
-                    </div>
-                    <div>
-                      <dt>Backend decision</dt>
-                      <dd>Paired unique-handle auth with encrypted 6-digit PIN protection and server-rendered HTMX swaps instead of a heavy client SPA.</dd>
-                    </div>
-                  </dl>
-                </details>
               </div>
               <a class="panel-media" href="https://memora.omtiwari.dev" target="_blank" rel="noopener noreferrer" aria-label="Open Memora live demo">
                 <img src="assets/img/memora-clean.webp" alt="Memora personal memory vault preview" width="960" height="586" />
               </a>
+              <details class="arch-notes arch-notes-drawer">
+                <summary>
+                  <span>Architecture notes</span>
+                  <svg class="arch-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </summary>
+                <dl class="arch-grid arch-grid-wide">
+                  <div>
+                    <dt>Request flow</dt>
+                    <dd>Universal capture input (HTMX) &rarr; Django 5 view &rarr; auto-categorizer (8+ smart vaults) &rarr; PostgreSQL &rarr; type-aware card partial.</dd>
+                  </div>
+                  <div>
+                    <dt>Challenge solved</dt>
+                    <dd>Supporting fast cross-device capture without email sign-up friction while keeping private notes locked down.</dd>
+                  </div>
+                  <div>
+                    <dt>Backend decision</dt>
+                    <dd>Paired unique-handle auth with encrypted 6-digit PIN protection and server-rendered HTMX swaps instead of a heavy client SPA.</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <div class="panel-pair" style="margin-top:0;">

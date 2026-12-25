@@ -1177,11 +1177,22 @@ a:hover {
     align-items: center;
   }
 
-  .panel-fitmom.panel-feature .panel-media {
-    margin: 2rem 0 0 0;
-    align-self: end;
+  .panel-feature:has(> .arch-notes-drawer) {
+    grid-template-columns: minmax(0, 0.80fr) minmax(0, 1.20fr);
+    align-items: center;
+  }
+
+  .panel-feature:has(> .arch-notes-drawer) .panel-media {
+    margin: clamp(1.75rem, 3vw, 2.5rem) 0 0 0;
+    align-self: center;
     aspect-ratio: 16 / 10;
     min-height: 280px;
+    border-bottom-left-radius: 14px;
+    border-bottom: 1px solid rgba(234, 242, 240, 0.14);
+  }
+
+  .panel-memora.panel-feature:has(> .arch-notes-drawer) .panel-media {
+    aspect-ratio: 960 / 586;
   }
 
   .panel-crm-grid {
@@ -1483,6 +1494,17 @@ a:hover {
 
 .arch-notes-wide {
   margin-top: 1.25rem;
+}
+
+.arch-notes-drawer {
+  grid-column: 1 / -1;
+  margin: 1.25rem clamp(1.25rem, 3vw, 3.25rem) clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+@media (min-width: 900px) {
+  .arch-notes-drawer {
+    margin: 1.5rem clamp(1.75rem, 3.5vw, 3.25rem) clamp(1.75rem, 2.5vw, 2.5rem);
+  }
 }
 
 .arch-notes > summary {
