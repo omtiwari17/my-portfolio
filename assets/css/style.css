@@ -1184,11 +1184,12 @@ a:hover {
 
   .panel-feature:has(> .arch-notes-drawer) .panel-media {
     margin: clamp(1.75rem, 3vw, 2.5rem) 0 0 0;
-    align-self: center;
+    align-self: end;
     aspect-ratio: 16 / 10;
     min-height: 280px;
-    border-bottom-left-radius: 14px;
-    border-bottom: 1px solid rgba(234, 242, 240, 0.14);
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 0;
+    border-bottom: 0;
   }
 
   .panel-memora.panel-feature:has(> .arch-notes-drawer) .panel-media {
@@ -1498,13 +1499,19 @@ a:hover {
 
 .arch-notes-drawer {
   grid-column: 1 / -1;
-  margin: 1.25rem clamp(1.25rem, 3vw, 3.25rem) clamp(1.5rem, 2.5vw, 2.25rem);
+  margin: 0;
+  border: 0;
+  border-top: 1px solid rgba(234, 242, 240, 0.16);
+  border-radius: 0;
+  background-color: rgba(11, 21, 23, 0.28);
 }
 
-@media (min-width: 900px) {
-  .arch-notes-drawer {
-    margin: 1.5rem clamp(1.75rem, 3.5vw, 3.25rem) clamp(1.75rem, 2.5vw, 2.5rem);
-  }
+.arch-notes-drawer > summary {
+  padding: 0.75rem clamp(1.5rem, 3.5vw, 3.25rem);
+}
+
+.arch-notes-drawer .arch-grid {
+  padding: 1rem clamp(1.5rem, 3.5vw, 3.25rem) 1.375rem;
 }
 
 .arch-notes > summary {
