@@ -97,18 +97,37 @@
     const totalCountEl = $('#homeProjectCount');
     const SVG_NS = 'http://www.w3.org/2000/svg';
 
-    function normalizeTech(token) {
-      const t = token.trim().toLowerCase();
-      if (t.startsWith('django')) return 'django';
-      return t;
+    // Parse tech stacks directly from the project DOM elements.
+    // Maps related technologies truthfully:
+    // - Django 5 & Django REST count as Django (and Python)
+    // - PostgreSQL, MySQL, SQLite, SQL & DBMS count as SQL / DBMS
+    const SQL_TOKENS = new Set(['postgresql', 'mysql', 'sqlite', 'sql', 'dbms']);
+
+    function expandTechKeys(rawTokens) {
+      const keys = new Set();
+      rawTokens.forEach((raw) => {
+        const t = raw.trim().toLowerCase();
+        if (!t) return;
+        keys.add(t);
+        if (t.startsWith('django')) {
+          keys.add('django');
+          keys.add('python');
+        }
+        if (SQL_TOKENS.has(t)) {
+          keys.add('sql');
+        }
+      });
+      return keys;
     }
 
-    // Parse tech stacks directly from the project DOM elements
+    function normalizeTech(token) {
+      return token.trim().toLowerCase();
+    }
+
     const nodeTechMap = new Map();
     nodeLinks.forEach((node) => {
       const raw = (node.dataset.tech || '').split(',');
-      const set = new Set(raw.map(normalizeTech).filter(Boolean));
-      nodeTechMap.set(node, set);
+      nodeTechMap.set(node, expandTechKeys(raw));
     });
 
     if (totalCountEl) {
@@ -318,6 +337,7 @@
   const emptyEl = $('#projectEmpty');
   const resetBtn = $('#resetFilters');
   const groupSections = $$('[data-project-group]');
+  const panelPairs = $$('.panel-pair');
 
   if (projectItems.length) {
     let activeFilter = 'all';
@@ -334,6 +354,13 @@
         const show = matchTag && matchQuery;
         item.hidden = !show;
         if (show) visibleTotal += 1;
+      });
+
+      // Collapse empty pairs and expand solo pairs to full width so no half-width gap appears
+      panelPairs.forEach((pair) => {
+        const visibleInPair = $$('.project-item', pair).filter((el) => !el.hidden).length;
+        pair.hidden = visibleInPair === 0;
+        pair.classList.toggle('is-solo', visibleInPair === 1);
       });
 
       groupSections.forEach((section) => {

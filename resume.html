@@ -97,23 +97,33 @@
 
     <main id="main">
       <section class="page-head">
-        <div class="container page-head-row">
-          <div>
-            <span class="eyebrow">Om Tiwari &middot; Indore, India</span>
-            <h1>Resume</h1>
-            <p class="lead">Associate Software Engineer &middot; Python, Django REST, PostgreSQL, Docker, Flutter, and AWS.</p>
+        <div class="container">
+          <div class="page-head-row">
+            <div>
+              <span class="eyebrow">Curriculum vitae</span>
+              <h1>Om Tiwari</h1>
+              <p class="lead">Associate Software Engineer &middot; Python, Django REST, PostgreSQL, Docker, Flutter, and AWS.</p>
+            </div>
+            <div class="hero-actions page-head-actions">
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/1TSF3Wf_30CzVi_2ymFzF89lOqwu2uoW4/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download PDF</a>
+              <button class="btn btn-secondary" id="printResumeBtn" type="button">Print A4</button>
+            </div>
           </div>
-          <div class="hero-actions page-head-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/file/d/1TSF3Wf_30CzVi_2ymFzF89lOqwu2uoW4/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download PDF</a>
-            <button class="btn btn-secondary" id="printResumeBtn" type="button">Print A4</button>
-          </div>
+
+          <ul class="cv-meta-bar" aria-label="Contact and links">
+            <li>Indore, India</li>
+            <li><a href="https://omtiwari.dev">omtiwari.dev</a></li>
+            <li><a href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer">github.com/omtiwari17</a></li>
+            <li><a href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer">linkedin.com/in/tiwariom</a></li>
+            <li><a href="contact">Contact form</a></li>
+          </ul>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section cv-section">
         <div class="container">
           <div class="resume-layout">
-            <div>
+            <div class="cv-main">
               <div class="resume-section">
                 <h2>Experience</h2>
 
@@ -122,16 +132,25 @@
                     <h3>Engineer Philosophy Web Services Pvt. Ltd.</h3>
                     <span class="resume-date">Jul 2026 &ndash; Present</span>
                   </div>
-                  <div class="resume-roles">
-                    <div class="resume-role">
-                      <strong>Associate Software Engineer</strong>
-                      <span>Nov 2026 &ndash; Present</span>
-                    </div>
-                    <div class="resume-role">
-                      <strong>Professional Trainee</strong>
-                      <span>Jul 2026 &ndash; Oct 2026</span>
-                    </div>
-                  </div>
+                  <p class="cv-entry-sub">Indore, India</p>
+
+                  <ol class="exp-progression cv-progression" aria-label="Role progression">
+                    <li class="exp-step is-current">
+                      <span class="exp-node" aria-hidden="true"></span>
+                      <div class="cv-role-line">
+                        <strong>Associate Software Engineer</strong>
+                        <span>Oct 2026 &ndash; Present</span>
+                      </div>
+                    </li>
+                    <li class="exp-step">
+                      <span class="exp-node" aria-hidden="true"></span>
+                      <div class="cv-role-line">
+                        <strong>Professional Trainee</strong>
+                        <span>Jul 2026 &ndash; Sep 2026</span>
+                      </div>
+                    </li>
+                  </ol>
+
                   <ul class="resume-bullets">
                     <li>Develop and maintain two cross-platform applications: a Flutter-based Personal CRM and a Capacitor-based postpartum coaching platform, both powered by Django REST APIs.</li>
                     <li>Develop key features including CRM reminders, relationship tracking, and coaching challenges.</li>
@@ -139,107 +158,173 @@
                   </ul>
                 </article>
 
-                <article class="resume-entry">
-                  <div class="resume-entry-head">
-                    <h3>AWS Academy &middot; Cloud Architecture Trainee</h3>
-                    <span class="resume-date">Jun 2025 &ndash; Jul 2025</span>
+                <article class="resume-entry cv-entry-aws">
+                  <div class="cv-entry-aws-body">
+                    <div class="resume-entry-head">
+                      <h3>AWS Academy &middot; Cloud Architecture Trainee</h3>
+                      <span class="resume-date">Jun 2025 &ndash; Jul 2025</span>
+                    </div>
+                    <ul class="resume-bullets">
+                      <li>Executed hands-on cloud labs to design and deploy scalable, secure AWS infrastructure.</li>
+                      <li>Gained practical experience with EC2, S3, IAM, and VPC following AWS Well-Architected Framework.</li>
+                      <li>Built high-availability, fault-tolerant, and cost-optimized environments.</li>
+                    </ul>
                   </div>
-                  <ul class="resume-bullets">
-                    <li>Executed hands-on cloud labs to design and deploy scalable, secure AWS infrastructure.</li>
-                    <li>Gained practical experience with EC2, S3, IAM, and VPC following AWS Well-Architected Framework.</li>
-                    <li>Built high-availability, fault-tolerant, and cost-optimized environments.</li>
-                  </ul>
+                  <img class="cv-aws-badge" src="assets/img/aws-badge-clean.webp" alt="AWS Academy Cloud Architecting badge" width="461" height="488" />
                 </article>
               </div>
 
               <div class="resume-section">
                 <h2>Education</h2>
 
-                <article class="resume-entry">
-                  <div class="resume-entry-head">
-                    <h3>B.Tech in Computer Science &amp; Engineering</h3>
-                    <span class="resume-date">2022 &ndash; 2026</span>
-                  </div>
-                  <p class="eyebrow" style="margin:0.25rem 0 0;">Medi-Caps University, Indore</p>
-                </article>
+                <div class="cv-edu-list">
+                  <article class="cv-edu-item">
+                    <div class="resume-entry-head">
+                      <h3>B.Tech in Computer Science &amp; Engineering</h3>
+                      <span class="resume-date">2022 &ndash; 2026</span>
+                    </div>
+                    <p class="cv-entry-sub">Medi-Caps University, Indore</p>
+                  </article>
 
-                <article class="resume-entry">
-                  <div class="resume-entry-head">
-                    <h3>12th (CBSE) PCM + Computer Science</h3>
-                    <span class="resume-date">2021 &ndash; 2022</span>
-                  </div>
-                  <p class="eyebrow" style="margin:0.25rem 0 0;">Carmel Convent H.S School, Indore</p>
-                </article>
+                  <article class="cv-edu-item">
+                    <div class="resume-entry-head">
+                      <h3>12th (CBSE) PCM + Computer Science</h3>
+                      <span class="resume-date">2021 &ndash; 2022</span>
+                    </div>
+                    <p class="cv-entry-sub">Carmel Convent H.S School, Indore</p>
+                  </article>
+                </div>
               </div>
             </div>
 
-            <aside>
+            <aside class="cv-side">
               <div class="resume-section">
                 <h2>Core technologies</h2>
-                <p style="color:var(--muted);line-height:1.8;">Python, Django REST, Flutter, Capacitor, AWS Cloud, Docker &amp; Kubernetes, GitHub Actions, Firebase, AI Agents, CrewAI, PostgreSQL, MySQL, SQLite, Git &amp; Linux.</p>
+                <div class="cv-skills">
+                  <div class="cv-skill-group">
+                    <span class="cv-skill-label">Backend &amp; databases</span>
+                    <ul class="cv-skill-tags">
+                      <li>Python</li>
+                      <li>Django REST</li>
+                      <li>PostgreSQL</li>
+                      <li>MySQL</li>
+                      <li>SQLite</li>
+                    </ul>
+                  </div>
+                  <div class="cv-skill-group">
+                    <span class="cv-skill-label">Cloud &amp; DevOps</span>
+                    <ul class="cv-skill-tags">
+                      <li>AWS Cloud</li>
+                      <li>Docker</li>
+                      <li>Kubernetes</li>
+                      <li>GitHub Actions</li>
+                      <li>Git &amp; Linux</li>
+                    </ul>
+                  </div>
+                  <div class="cv-skill-group">
+                    <span class="cv-skill-label">Mobile, web &amp; AI</span>
+                    <ul class="cv-skill-tags">
+                      <li>Flutter</li>
+                      <li>Capacitor</li>
+                      <li>Firebase</li>
+                      <li>CrewAI</li>
+                      <li>AI Agents</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
 
               <div class="resume-section">
                 <h2>Projects index</h2>
                 <ul class="resume-index">
                   <li>
-                    <span>FitMom Belly</span>
+                    <div class="cv-proj-info">
+                      <strong>FitMom Belly</strong>
+                      <span>Capacitor &middot; Django REST &middot; Firebase</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="https://fitmombelly.com" target="_blank" rel="noopener noreferrer">Live</a>
                     </span>
                   </li>
                   <li>
-                    <span>Personal CRM</span>
+                    <div class="cv-proj-info">
+                      <strong>Personal CRM</strong>
+                      <span>Flutter &middot; Django REST &middot; PostgreSQL</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="projects#personal-crm">Details</a>
                     </span>
                   </li>
                   <li>
-                    <span>Memora</span>
+                    <div class="cv-proj-info">
+                      <strong>Memora</strong>
+                      <span>Django 5 &middot; HTMX &middot; PostgreSQL</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Memora" target="_blank" rel="noopener noreferrer">Code</a>
                       <a href="https://memora.omtiwari.dev" target="_blank" rel="noopener noreferrer">Live</a>
                     </span>
                   </li>
                   <li>
-                    <span>K8s Manufacturing Deploy</span>
+                    <div class="cv-proj-info">
+                      <strong>K8s Manufacturing Deploy</strong>
+                      <span>Docker &middot; Kubernetes &middot; CI/CD</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Deploy-Manufacturing-App-to-Kubernetes" target="_blank" rel="noopener noreferrer">Code</a>
                     </span>
                   </li>
                   <li>
-                    <span>Live Cricket WinPulse</span>
+                    <div class="cv-proj-info">
+                      <strong>Live Cricket WinPulse</strong>
+                      <span>Django &middot; Python &middot; REST API</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/live-cricket-winpulse" target="_blank" rel="noopener noreferrer">Code</a>
                       <a href="https://live-cricket-winpulse.onrender.com" target="_blank" rel="noopener noreferrer">Live</a>
                     </span>
                   </li>
                   <li>
-                    <span>Multi-Agent System</span>
+                    <div class="cv-proj-info">
+                      <strong>Multi-Agent System</strong>
+                      <span>Python &middot; CrewAI &middot; Gemini</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Multi-agent-system" target="_blank" rel="noopener noreferrer">Code</a>
                     </span>
                   </li>
                   <li>
-                    <span>Patient Depict System</span>
+                    <div class="cv-proj-info">
+                      <strong>Patient Depict System</strong>
+                      <span>Django &middot; SQLite &middot; Auth</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Patient-Depict-System" target="_blank" rel="noopener noreferrer">Code</a>
                     </span>
                   </li>
                   <li>
-                    <span>Find My Book (OCR)</span>
+                    <div class="cv-proj-info">
+                      <strong>Find My Book (OCR)</strong>
+                      <span>Python &middot; OCR &middot; MySQL</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Find_My_Book" target="_blank" rel="noopener noreferrer">Code</a>
                     </span>
                   </li>
                   <li>
-                    <span>Smart Traffic System</span>
+                    <div class="cv-proj-info">
+                      <strong>Smart Traffic System</strong>
+                      <span>Java &middot; Servlets &middot; DBMS</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Smart_Traffic_System" target="_blank" rel="noopener noreferrer">Code</a>
                     </span>
                   </li>
                   <li>
-                    <span>Banking System</span>
+                    <div class="cv-proj-info">
+                      <strong>Banking System</strong>
+                      <span>Python &middot; Tkinter &middot; SQL</span>
+                    </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/BANKING_SYSTEM" target="_blank" rel="noopener noreferrer">Code</a>
                     </span>
@@ -250,7 +335,10 @@
           </div>
 
           <div class="certs-section" id="certs">
-            <h2>Certifications &amp; credentials</h2>
+            <div class="cv-certs-head">
+              <h2>Certifications &amp; credentials</h2>
+              <span class="cv-certs-count">6 credentials</span>
+            </div>
             <div class="certs-grid">
               <article class="cert-item">
                 <span class="cert-item-issuer">AWS Academy &middot; 20 hrs</span>
@@ -258,7 +346,7 @@
                 <p>AWS Academy Graduate certificate covering core AWS services and cloud concepts.</p>
                 <div class="cert-item-foot">
                   <span>Jun 17, 2025</span>
-                  <a href="https://drive.google.com/file/d/1RoXQzyyL8TqMRHVOw1PTv3wtq8leyox_/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify badge</a>
+                  <a href="https://drive.google.com/file/d/1RoXQzyyL8TqMRHVOw1PTv3wtq8leyox_/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify badge<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
                 </div>
               </article>
 
@@ -268,17 +356,17 @@
                 <p>AWS Academy Graduate certificate covering scalable, resilient cloud architectures.</p>
                 <div class="cert-item-foot">
                   <span>Jul 2, 2025</span>
-                  <a href="https://drive.google.com/file/d/1nzfnkCX_TEaOgcfilgIgcWcMB2fS5k6P/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify badge</a>
+                  <a href="https://drive.google.com/file/d/1nzfnkCX_TEaOgcfilgIgcWcMB2fS5k6P/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify badge<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
                 </div>
               </article>
 
               <article class="cert-item">
-                <span class="cert-item-issuer">nasscom / IBM &middot; 80 hrs</span>
+                <span class="cert-item-issuer">nasscom / IBM &middot; Datagami &middot; 80 hrs</span>
                 <h3>Generative AI Engineering</h3>
                 <p>Skill project covering foundation models, prompt engineering, and AI web apps.</p>
                 <div class="cert-item-foot">
                   <span>Apr &ndash; May 2026</span>
-                  <span>Datagami</span>
+                  <a href="https://drive.google.com/file/d/1NWmMbDUPWa6SZgWgfcSQrnFDcJZJ6stM/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify badge<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
                 </div>
               </article>
 
@@ -288,7 +376,7 @@
                 <p>Practical training in autonomous agent design and multi-agent coordination.</p>
                 <div class="cert-item-foot">
                   <span>Jan &ndash; Feb 2026</span>
-                  <a href="https://drive.google.com/file/d/1HOYkEgzWUkQny9Xchn0THtwkviwbcTcK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Verify cert</a>
+                  <a href="https://drive.google.com/file/d/1HOYkEgzWUkQny9Xchn0THtwkviwbcTcK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Verify cert<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
                 </div>
               </article>
 
@@ -298,7 +386,7 @@
                 <p>CI/CD pipelines, containerization, infrastructure automation, and cloud delivery.</p>
                 <div class="cert-item-foot">
                   <span>Feb &ndash; Mar 2026</span>
-                  <a href="https://drive.google.com/file/d/1YSG1NZkOxdCIYHRAJteghK8ok4z_el87/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Verify cert</a>
+                  <a href="https://drive.google.com/file/d/1YSG1NZkOxdCIYHRAJteghK8ok4z_el87/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Verify cert<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
                 </div>
               </article>
 
@@ -308,7 +396,7 @@
                 <p>Global Certificate recognized for competitive programming performance.</p>
                 <div class="cert-item-foot">
                   <span>Season 13</span>
-                  <a href="https://drive.google.com/file/d/1fe_fEjJS9PSmEtSFx6xbCK0qobQowI8m/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify cert</a>
+                  <a href="https://drive.google.com/file/d/1fe_fEjJS9PSmEtSFx6xbCK0qobQowI8m/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify cert<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
                 </div>
               </article>
             </div>
