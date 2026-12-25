@@ -101,31 +101,43 @@
 
     <main id="main">
       <section class="page-head">
-        <div class="container">
-          <span class="eyebrow">Profile</span>
-          <h1>About</h1>
+        <div class="container page-head-row">
+          <div>
+            <span class="eyebrow">Profile &middot; Indore, India</span>
+            <h1>About</h1>
+          </div>
+          <p class="about-status"><span class="live-dot" aria-hidden="true"></span>Associate Software Engineer at Engineer Philosophy</p>
         </div>
       </section>
 
-      <!-- Large Intro + Facts -->
+      <!-- Large Intro + Facts Card -->
       <section class="section">
         <div class="container about-split">
           <div>
             <p class="about-intro">I am an Associate Software Engineer and B.Tech Computer Science graduate focused on resilient backends, cloud infrastructure, and clean APIs.</p>
             <p class="about-body">Day to day at Engineer Philosophy Web Services in Indore, I work across Python, Django REST Framework, PostgreSQL, Docker, Flutter, Capacitor, and Firebase &mdash; taking features from database schema and REST endpoints through scheduled background jobs and push notifications across iOS, Android, and web.</p>
+            <div class="about-actions">
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/1TSF3Wf_30CzVi_2ymFzF89lOqwu2uoW4/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download resume</a>
+              <a class="btn btn-secondary" href="projects">View projects</a>
+            </div>
           </div>
-          <dl class="facts-list">
-            <div><dt>Location</dt><dd>Indore, India</dd></div>
-            <div><dt>Role</dt><dd>Associate Software Engineer</dd></div>
-            <div><dt>Degree</dt><dd>B.Tech CSE, 2026</dd></div>
-            <div><dt>University</dt><dd>Medi-Caps University</dd></div>
-            <div><dt>GitHub</dt><dd><a href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer">omtiwari17</a></dd></div>
-            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer">tiwariom</a></dd></div>
-          </dl>
+
+          <aside class="facts-card" aria-label="Quick profile facts">
+            <span class="facts-card-label">At a glance</span>
+            <dl class="facts-list">
+              <div><dt>Location</dt><dd>Indore, India</dd></div>
+              <div><dt>Role</dt><dd>Associate Software Engineer</dd></div>
+              <div><dt>Company</dt><dd>Engineer Philosophy</dd></div>
+              <div><dt>Degree</dt><dd>B.Tech CSE, 2026</dd></div>
+              <div><dt>University</dt><dd>Medi-Caps University</dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer">omtiwari17</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer">tiwariom</a></dd></div>
+            </dl>
+          </aside>
         </div>
       </section>
 
-      <!-- Grouped Skills -->
+      <!-- Grouped Skills (2x2 scannable pill cards, no percentages) -->
       <section class="section section-alt">
         <div class="container">
           <div class="section-header">
@@ -136,22 +148,69 @@
           </div>
 
           <div class="skills-grid">
-            <div class="skill-group">
-              <h3>Backend and databases</h3>
-              <p>Python, Django, Django REST Framework, PostgreSQL, MySQL, SQLite, REST API design, C++, Java Servlets.</p>
-            </div>
-            <div class="skill-group">
-              <h3>Cloud and DevOps</h3>
-              <p>AWS EC2, S3, IAM, VPC, Docker, Kubernetes, GitHub Actions CI/CD, Linux.</p>
-            </div>
-            <div class="skill-group">
-              <h3>Mobile and web</h3>
-              <p>Flutter, Capacitor, HTMX, Firebase push notifications, scheduled background jobs, Tailwind CSS.</p>
-            </div>
-            <div class="skill-group">
-              <h3>AI and tooling</h3>
-              <p>Agentic AI, CrewAI, Gemini LLM, Streamlit, Git.</p>
-            </div>
+            <article class="skill-group-card">
+              <div class="skill-group-head">
+                <span class="skill-group-num">01</span>
+                <h3>Backend &amp; databases</h3>
+              </div>
+              <ul class="skill-pills">
+                <li>Python</li>
+                <li>Django</li>
+                <li>Django REST Framework</li>
+                <li>PostgreSQL</li>
+                <li>MySQL</li>
+                <li>SQLite</li>
+                <li>REST API design</li>
+                <li>C++</li>
+                <li>Java Servlets</li>
+              </ul>
+            </article>
+
+            <article class="skill-group-card">
+              <div class="skill-group-head">
+                <span class="skill-group-num">02</span>
+                <h3>Cloud &amp; DevOps</h3>
+              </div>
+              <ul class="skill-pills">
+                <li>AWS EC2</li>
+                <li>S3</li>
+                <li>IAM</li>
+                <li>VPC</li>
+                <li>Docker</li>
+                <li>Kubernetes</li>
+                <li>GitHub Actions CI/CD</li>
+                <li>Linux</li>
+              </ul>
+            </article>
+
+            <article class="skill-group-card">
+              <div class="skill-group-head">
+                <span class="skill-group-num">03</span>
+                <h3>Mobile &amp; web</h3>
+              </div>
+              <ul class="skill-pills">
+                <li>Flutter</li>
+                <li>Capacitor</li>
+                <li>HTMX</li>
+                <li>Firebase push</li>
+                <li>Scheduled jobs</li>
+                <li>Tailwind CSS</li>
+              </ul>
+            </article>
+
+            <article class="skill-group-card">
+              <div class="skill-group-head">
+                <span class="skill-group-num">04</span>
+                <h3>AI &amp; tooling</h3>
+              </div>
+              <ul class="skill-pills">
+                <li>Agentic AI</li>
+                <li>CrewAI</li>
+                <li>Gemini LLM</li>
+                <li>Streamlit</li>
+                <li>Git</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>
@@ -217,66 +276,81 @@
         </div>
       </section>
 
-      <!-- Certifications -->
+      <!-- Certifications with direct verify links -->
       <section class="section">
         <div class="container">
           <div class="section-header">
-            <div>
-              <span class="eyebrow">Credentials</span>
-              <h2>Certifications</h2>
+            <div class="certs-head-with-badge">
+              <img class="about-aws-badge" src="assets/img/aws-badge-clean.webp" alt="AWS Academy Cloud Architecting badge" width="461" height="488" />
+              <div>
+                <span class="eyebrow">Credentials &middot; 6 verified</span>
+                <h2>Certifications</h2>
+              </div>
             </div>
-            <a class="text-link" href="resume#certs">Verify links</a>
+            <a class="text-link" href="resume#certs">View on resume</a>
           </div>
 
           <div class="ruled-list">
-            <div class="ruled-row">
+            <div class="ruled-row about-cert-row">
               <span class="ruled-date">Jun 2025</span>
               <div class="ruled-main">
                 <h3>Cloud Foundations</h3>
-                <p>Core AWS services, cloud architecture concepts, security, and support models.</p>
+                <p>AWS Academy &middot; 20 hrs &mdash; Core AWS services, cloud architecture concepts, security, and support models.</p>
               </div>
-              <span class="ruled-meta">AWS Academy &middot; 20 hrs</span>
+              <a class="cert-verify-link" href="https://drive.google.com/file/d/1RoXQzyyL8TqMRHVOw1PTv3wtq8leyox_/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify badge<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
             </div>
-            <div class="ruled-row">
+            <div class="ruled-row about-cert-row">
               <span class="ruled-date">Jul 2025</span>
               <div class="ruled-main">
                 <h3>Cloud Architecting</h3>
-                <p>Designing scalable, fault-tolerant, cost-optimized AWS cloud architectures.</p>
+                <p>AWS Academy &middot; 60 hrs &mdash; Designing scalable, fault-tolerant, cost-optimized AWS cloud architectures.</p>
               </div>
-              <span class="ruled-meta">AWS Academy &middot; 60 hrs</span>
+              <a class="cert-verify-link" href="https://drive.google.com/file/d/1nzfnkCX_TEaOgcfilgIgcWcMB2fS5k6P/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify badge<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
             </div>
-            <div class="ruled-row">
+            <div class="ruled-row about-cert-row">
               <span class="ruled-date">Jan &ndash; Feb 2026</span>
               <div class="ruled-main">
                 <h3>Agentic AI Specialization</h3>
-                <p>Autonomous agent design, multi-agent coordination, and LLM orchestration.</p>
+                <p>nasscom / IBM &middot; 80 hrs &mdash; Autonomous agent design, multi-agent coordination, and LLM orchestration.</p>
               </div>
-              <span class="ruled-meta">nasscom / IBM &middot; 80 hrs</span>
+              <a class="cert-verify-link" href="https://drive.google.com/file/d/1HOYkEgzWUkQny9Xchn0THtwkviwbcTcK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Verify cert<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
             </div>
-            <div class="ruled-row">
+            <div class="ruled-row about-cert-row">
               <span class="ruled-date">Feb &ndash; Mar 2026</span>
               <div class="ruled-main">
                 <h3>DevOps Foundation</h3>
-                <p>CI/CD automation pipelines, Docker, Kubernetes, and container security.</p>
+                <p>nasscom / IBM &middot; 80 hrs &mdash; CI/CD automation pipelines, Docker, Kubernetes, and container security.</p>
               </div>
-              <span class="ruled-meta">nasscom / IBM &middot; 80 hrs</span>
+              <a class="cert-verify-link" href="https://drive.google.com/file/d/1YSG1NZkOxdCIYHRAJteghK8ok4z_el87/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Verify cert<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
             </div>
-            <div class="ruled-row">
+            <div class="ruled-row about-cert-row">
               <span class="ruled-date">Apr &ndash; May 2026</span>
               <div class="ruled-main">
                 <h3>Generative AI Engineering</h3>
-                <p>Foundation models, prompt engineering, fine-tuning, and AI web applications.</p>
+                <p>nasscom / IBM &middot; Datagami &middot; 80 hrs &mdash; Foundation models, prompt engineering, fine-tuning, and AI web apps.</p>
               </div>
-              <span class="ruled-meta">nasscom / IBM &middot; 80 hrs</span>
+              <a class="cert-verify-link" href="https://drive.google.com/file/d/1NWmMbDUPWa6SZgWgfcSQrnFDcJZJ6stM/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify badge<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
             </div>
-            <div class="ruled-row">
+            <div class="ruled-row about-cert-row">
               <span class="ruled-date">Season 13</span>
               <div class="ruled-main">
                 <h3>CodeVita Season 13</h3>
-                <p>Competed in TCS's global competitive programming contest.</p>
+                <p>TCS &middot; Global Rank 13,840 &mdash; Competed in TCS's global competitive programming contest.</p>
               </div>
-              <span class="ruled-meta">TCS &middot; Global Rank 13,840</span>
+              <a class="cert-verify-link" href="https://drive.google.com/file/d/1fe_fEjJS9PSmEtSFx6xbCK0qobQowI8m/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify cert<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg></a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Band -->
+      <section class="section section-alt about-closing">
+        <div class="container">
+          <h2 class="closing-title">Want to work together?</h2>
+          <p class="closing-copy">Open to software engineering roles, backend and cloud work, and collaborations.</p>
+          <div class="closing-actions">
+            <a class="btn btn-primary" href="contact">Get in touch</a>
+            <a class="btn btn-secondary" href="resume">View resume</a>
           </div>
         </div>
       </section>

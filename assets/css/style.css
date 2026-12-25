@@ -1805,15 +1805,29 @@ a:hover {
    About Page
    ========================================================================== */
 
+.about-status {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.96875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--live);
+}
+
+.about-status .live-dot {
+  margin-top: 0.42em;
+}
+
 .about-split {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem 4rem;
+  gap: 2.5rem 3.5rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .about-split {
-    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+    grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
     align-items: start;
   }
 }
@@ -1822,17 +1836,39 @@ a:hover {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.24;
   letter-spacing: -0.02em;
   color: var(--text);
   max-width: 30ch;
 }
 
 .about-body {
-  margin-top: 1.5rem;
+  margin-top: 1.375rem;
   color: var(--muted);
   font-size: 1.0625rem;
   max-width: 60ch;
+}
+
+.about-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.facts-card {
+  padding: 1.5rem 1.5rem 0.5rem;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+}
+
+.facts-card-label {
+  display: block;
+  margin-bottom: 0.625rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--dim);
 }
 
 .facts-list {
@@ -1845,9 +1881,13 @@ a:hover {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  min-height: 50px;
+  min-height: 48px;
   padding-block: 0.25rem;
   border-bottom: 1px solid var(--border);
+}
+
+.facts-list div:last-child {
+  border-bottom: 0;
 }
 
 .facts-list dt {
@@ -1857,7 +1897,7 @@ a:hover {
 
 .facts-list dd {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.96875rem;
   font-weight: 500;
   color: var(--text);
   text-align: right;
@@ -1869,61 +1909,98 @@ a:hover {
   min-height: 44px;
 }
 
-/* Grouped Skills (2x2 editorial grid, NO percentages) */
+/* Grouped Skills (2x2 pill cards, NO percentages) */
 .skills-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.25rem 3.5rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 768px) {
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }
 
-.skill-group {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
+.skill-group-card {
+  padding: clamp(1.375rem, 2.5vw, 1.875rem);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
 }
 
-.skill-group h3 {
-  font-size: 1.375rem;
-  margin-bottom: 0.75rem;
+.skill-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
 }
 
-.skill-group p {
-  color: var(--muted);
-  font-size: 1.0625rem;
-  line-height: 1.7;
+.skill-group-num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.skill-group-card h3 {
+  font-size: 1.3125rem;
+  margin: 0;
+}
+
+.skill-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-pills li {
+  padding: 0.3125rem 0.75rem;
+  border-radius: 6px;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text);
 }
 
 /* Working Principles (3 typographic columns) */
 .principles-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 @media (min-width: 768px) {
   .principles-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem 3rem;
+    gap: 2rem 2.5rem;
   }
+}
+
+.principle {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
 }
 
 .principle-num {
   display: block;
   font-family: var(--font-display);
-  font-size: 2.25rem;
+  font-size: 2rem;
   font-weight: 600;
   line-height: 1;
-  color: var(--dim);
-  margin-bottom: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.875rem;
 }
 
 .principle h3 {
-  margin-bottom: 0.625rem;
+  margin-bottom: 0.5rem;
 }
 
 .principle p {
@@ -1946,8 +2023,8 @@ a:hover {
 
 @media (min-width: 768px) {
   .ruled-row {
-    grid-template-columns: minmax(160px, 0.35fr) minmax(0, 1.35fr) auto;
-    align-items: baseline;
+    grid-template-columns: minmax(150px, 0.32fr) minmax(0, 1.38fr) auto;
+    align-items: center;
   }
 }
 
@@ -1971,6 +2048,41 @@ a:hover {
   font-size: 0.9375rem;
   color: var(--dim);
   white-space: nowrap;
+}
+
+.certs-head-with-badge {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+}
+
+.about-aws-badge {
+  width: 58px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.cert-verify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  justify-self: start;
+}
+
+.cert-verify-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.about-closing {
+  border-bottom: 0;
 }
 
 /* ==========================================================================
