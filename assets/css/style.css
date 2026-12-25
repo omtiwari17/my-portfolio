@@ -1273,9 +1273,24 @@ a:hover {
 }
 
 .panel-head-full h3 {
-  font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  font-size: clamp(1.5rem, 1.15rem + 1.9vw, 2.75rem);
   line-height: 1.08;
   font-weight: 700;
+}
+
+.panel-head-full .title-sep {
+  display: none;
+}
+
+.panel-head-full .title-part {
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .panel-head-full .title-sep,
+  .panel-head-full .title-part {
+    display: inline;
+  }
 }
 
 .panel-copy {
