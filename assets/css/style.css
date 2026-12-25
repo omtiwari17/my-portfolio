@@ -1196,6 +1196,14 @@ a:hover {
     aspect-ratio: 960 / 586;
   }
 
+  .panel-feature:has(> .panel-head-full) .panel-copy {
+    padding-top: 1.5rem;
+  }
+
+  .panel-feature:has(> .panel-head-full) .panel-media {
+    margin-top: 1.25rem;
+  }
+
   .panel-crm-grid {
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     align-items: center;
@@ -1254,6 +1262,20 @@ a:hover {
 .panel-pair .panel-media.media-fit img {
   object-fit: cover;
   object-position: 62% top;
+}
+
+.panel-head-full {
+  grid-column: 1 / -1;
+  padding: clamp(1.75rem, 3.5vw, 3rem) clamp(1.75rem, 3.5vw, 3.25rem) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.panel-head-full h3 {
+  font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  line-height: 1.08;
+  font-weight: 700;
 }
 
 .panel-copy {
