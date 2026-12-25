@@ -636,6 +636,10 @@ a:hover {
   padding-top: clamp(1.5rem, 2.5vw, 2.25rem);
   padding-bottom: clamp(2.5rem, 4vw, 4rem);
   position: relative;
+  background:
+    radial-gradient(ellipse 64% 54% at 82% 62%, rgba(22, 54, 58, 0.92) 0%, rgba(11, 21, 23, 0) 68%),
+    radial-gradient(ellipse 52% 48% at 15% 18%, rgba(22, 54, 58, 0.65) 0%, rgba(11, 21, 23, 0) 70%),
+    var(--bg);
 }
 
 .hero-top {
@@ -778,26 +782,12 @@ a:hover {
   isolation: isolate;
 }
 
-/* One soft, static radial light behind the map */
-.map-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -48px -6%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 62% 58% at 50% 48%,
-    var(--map-glow) 0%,
-    rgba(22, 54, 58, 0.45) 45%,
-    rgba(11, 21, 23, 0) 76%
-  );
-}
-
+/* Subtle ambient wash sits on .hero itself so the card stays crisp and translucent */
 .map-card {
   position: relative;
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  background-color: rgba(14, 27, 30, 0.78);
+  background-color: rgba(11, 21, 23, 0.56);
   padding: 1rem 0.875rem 1.0625rem;
 }
 
@@ -1634,6 +1624,15 @@ a:hover {
 /* Closing Band */
 .closing {
   padding-block: clamp(4.5rem, 3.5rem + 5vw, 8.5rem);
+  background:
+    radial-gradient(ellipse 58% 62% at 84% 54%, rgba(22, 54, 58, 0.82) 0%, rgba(11, 21, 23, 0) 70%),
+    var(--bg);
+}
+
+.about-closing {
+  background:
+    radial-gradient(ellipse 58% 62% at 84% 54%, rgba(22, 54, 58, 0.78) 0%, rgba(14, 27, 30, 0) 70%),
+    var(--bg-alt);
 }
 
 .closing-title {
@@ -1666,6 +1665,18 @@ a:hover {
   padding-top: clamp(2.75rem, 5vw, 5rem);
   padding-bottom: clamp(2rem, 3.5vw, 3.5rem);
   border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 56% 110% at 14% 25%, rgba(22, 54, 58, 0.68) 0%, rgba(11, 21, 23, 0) 72%),
+    radial-gradient(ellipse 46% 95% at 88% 85%, rgba(22, 54, 58, 0.45) 0%, rgba(11, 21, 23, 0) 70%),
+    var(--bg);
+}
+
+main:has(.contact-layout),
+main:has(> .not-found) {
+  background:
+    radial-gradient(ellipse 64% 62% at 80% 76%, rgba(22, 54, 58, 0.82) 0%, rgba(11, 21, 23, 0) 70%),
+    radial-gradient(ellipse 52% 48% at 14% 18%, rgba(22, 54, 58, 0.58) 0%, rgba(11, 21, 23, 0) 72%),
+    var(--bg);
 }
 
 .page-head h1 {
@@ -3011,6 +3022,7 @@ a:hover {
     padding: 0 0 9pt 0 !important;
     border-bottom: 1.5pt solid #111827 !important;
     margin: 0 0 11pt 0 !important;
+    background: none !important;
   }
 
   .page-head-row {
