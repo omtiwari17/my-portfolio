@@ -2602,29 +2602,52 @@ a:hover {
 }
 
 /* ==========================================================================
-   Print Stylesheet (Clean White A4 Resume)
+   Print Stylesheet (Clean Single-Page White A4 Resume)
    ========================================================================== */
 
 @media print {
   @page {
-    size: A4;
+    size: A4 portrait;
     margin: 12mm 14mm;
+    background: #FFFFFF;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box !important;
   }
 
   html,
   body {
+    width: 100% !important;
     background: #FFFFFF !important;
     color: #111827 !important;
-    font-size: 9.25pt;
-    line-height: 1.38;
-    min-height: auto;
+    font-size: 8.5pt !important;
+    line-height: 1.32 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
     overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  main,
+  .section,
+  .cv-section {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   .skip-link,
   .site-header,
   .site-footer,
   .page-head-actions,
+  .page-head .eyebrow,
   .no-print {
     display: none !important;
   }
@@ -2637,34 +2660,41 @@ a:hover {
   }
 
   .page-head {
-    padding: 0 0 8pt 0 !important;
+    padding: 0 0 9pt 0 !important;
     border-bottom: 1.5pt solid #111827 !important;
-    margin-bottom: 10pt !important;
+    margin: 0 0 11pt 0 !important;
+  }
+
+  .page-head-row {
+    display: block !important;
   }
 
   .page-head h1 {
-    font-size: 19pt !important;
+    font-size: 22pt !important;
+    line-height: 1.05 !important;
     color: #111827 !important;
+    margin: 0 !important;
   }
 
-  .page-head .lead,
-  .eyebrow {
+  .page-head .lead {
     color: #374151 !important;
-    margin-top: 2pt !important;
-    font-size: 9pt !important;
+    margin: 3pt 0 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
     max-width: 100% !important;
   }
 
-  .section {
-    padding-block: 0 !important;
+  .cv-meta-bar {
+    margin: 7pt 0 0 !important;
+    padding: 5.5pt 0 0 !important;
+    gap: 0 13pt !important;
+    font-size: 8.25pt !important;
+    border-top: 0.5pt solid #D1D5DB !important;
   }
 
-  .cv-meta-bar {
-    margin-top: 6pt !important;
-    padding-top: 5pt !important;
-    gap: 2pt 12pt !important;
-    font-size: 8pt !important;
-    border-top-color: #D1D5DB !important;
+  .cv-meta-bar li {
+    min-height: auto !important;
+    color: #374151 !important;
   }
 
   .cv-meta-bar a {
@@ -2673,15 +2703,12 @@ a:hover {
     color: #0369A1 !important;
   }
 
-  .cv-section {
-    padding-top: 0 !important;
-  }
-
   .resume-layout {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.34fr) minmax(0, 0.96fr) !important;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
     gap: 14pt !important;
     width: 100% !important;
+    align-items: start !important;
   }
 
   .resume-layout > * {
@@ -2689,135 +2716,300 @@ a:hover {
   }
 
   .resume-section {
-    border-top-color: #D1D5DB !important;
-    padding-block: 8pt !important;
+    border-top: 0.75pt solid #D1D5DB !important;
+    padding-block: 10pt !important;
+  }
+
+  .resume-section:first-child {
+    border-top: 0 !important;
+    padding-top: 0 !important;
   }
 
   .resume-section h2 {
-    font-size: 11pt !important;
-    margin-bottom: 6pt !important;
+    font-size: 11.75pt !important;
+    line-height: 1.15 !important;
+    margin: 0 0 7pt 0 !important;
+    color: #111827 !important;
   }
 
   .resume-entry,
   .cv-edu-item,
   .cert-item {
-    break-inside: avoid;
-    page-break-inside: avoid;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .resume-entry {
-    padding-bottom: 8pt !important;
-    margin-bottom: 8pt !important;
-    border-bottom-color: #D1D5DB !important;
+    padding-bottom: 9pt !important;
+    margin-bottom: 9pt !important;
+    border-bottom: 0.5pt solid #E5E7EB !important;
   }
 
-  .cv-entry-sub,
-  .cv-skill-label,
-  .cv-proj-info span {
+  .resume-entry:last-child {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .resume-entry-head {
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 6pt !important;
+  }
+
+  .resume-entry-head h3 {
+    font-size: 9.25pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .resume-date {
+    font-size: 7.5pt !important;
+    white-space: nowrap !important;
+    color: #4B5563 !important;
+  }
+
+  .cv-entry-sub {
+    margin-top: 1pt !important;
     font-size: 7.5pt !important;
     color: #4B5563 !important;
   }
 
-  .cv-aws-badge {
-    width: 44pt !important;
+  .cv-progression {
+    margin-top: 4pt !important;
   }
 
-  .exp-step:not(:last-child)::before {
+  .cv-progression .exp-step {
+    padding-left: 13pt !important;
+    padding-bottom: 3.5pt !important;
+  }
+
+  .cv-progression .exp-step:last-child {
+    padding-bottom: 0 !important;
+  }
+
+  .cv-progression .exp-step:not(:last-child)::before {
+    left: 3.5pt !important;
+    top: 9pt !important;
     background-color: #9CA3AF !important;
   }
 
-  .exp-node {
+  .cv-progression .exp-node {
+    width: 8pt !important;
+    height: 8pt !important;
+    top: 2.5pt !important;
     background: #FFFFFF !important;
-    border-color: #6B7280 !important;
+    border: 1.25pt solid #6B7280 !important;
     box-shadow: none !important;
   }
 
-  .exp-step.is-current .exp-node {
+  .cv-progression .exp-step.is-current .exp-node {
     background: #059669 !important;
     border-color: #059669 !important;
   }
 
-  .cv-progression {
-    margin-top: 5pt !important;
-  }
-
-  .cv-progression .exp-step {
-    padding-bottom: 4pt !important;
+  .cv-role-line {
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 6pt !important;
   }
 
   .cv-role-line strong {
-    font-size: 8.75pt !important;
+    font-size: 8.25pt !important;
     color: #111827 !important;
   }
 
   .cv-role-line span {
-    font-size: 7.75pt !important;
+    font-size: 7.25pt !important;
     color: #374151 !important;
   }
 
-  .cv-skills {
-    gap: 6pt !important;
-  }
-
-  .cv-skill-tags li {
-    background: #F3F4F6 !important;
-    border: 0.5pt solid #D1D5DB !important;
-    color: #111827 !important;
-    font-size: 7.25pt !important;
-    padding: 1.5pt 4.5pt !important;
-  }
-
-  .resume-entry-head h3 {
-    font-size: 9.75pt !important;
-  }
-
-  .resume-date {
-    font-size: 8pt !important;
-    white-space: nowrap !important;
+  .cv-progression .exp-step.is-current .cv-role-line span {
+    color: #047857 !important;
   }
 
   .resume-bullets {
-    margin-top: 5pt !important;
-    font-size: 8.25pt !important;
-    gap: 2.5pt !important;
-    line-height: 1.35 !important;
+    margin: 6pt 0 0 !important;
+    padding-left: 12pt !important;
+    font-size: 8.5pt !important;
+    line-height: 1.42 !important;
+    gap: 3.5pt !important;
+    color: #374151 !important;
   }
 
   .resume-bullets li::marker {
     color: #0369A1 !important;
   }
 
-  .resume-index li {
-    padding-block: 3pt !important;
-    font-size: 8pt !important;
-    gap: 6pt !important;
+  .cv-entry-aws {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 10pt !important;
   }
 
-  .cv-proj-info strong {
-    font-size: 8pt !important;
-    color: #111827 !important;
-  }
-
-  .resume-index-links {
-    gap: 5pt !important;
+  .cv-aws-badge {
+    width: 46pt !important;
     flex-shrink: 0 !important;
   }
 
-  .resume-index-links a,
+  .cv-edu-list {
+    gap: 8pt !important;
+  }
+
+  .cv-edu-item {
+    padding-bottom: 7pt !important;
+    border-bottom: 0.5pt solid #E5E7EB !important;
+  }
+
+  /* Compact grouped skills — keeps each group on 1 clean line */
+  .cv-skills {
+    gap: 6.5pt !important;
+  }
+
+  .cv-skill-label {
+    margin-bottom: 2.5pt !important;
+    font-size: 7.5pt !important;
+    color: #4B5563 !important;
+  }
+
+  .cv-skill-tags {
+    gap: 3pt !important;
+  }
+
+  .cv-skill-tags li {
+    background: #F3F4F6 !important;
+    border: 0.5pt solid #D1D5DB !important;
+    color: #111827 !important;
+    font-size: 6.65pt !important;
+    line-height: 1.25 !important;
+    padding: 2pt 4pt !important;
+    border-radius: 3pt !important;
+    white-space: nowrap !important;
+  }
+
+  /* Projects index — crisp alignment with zero right-edge clipping */
+  .resume-index {
+    border-top: 0.5pt solid #D1D5DB !important;
+  }
+
+  .resume-index li {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6pt !important;
+    padding: 3.6pt 1pt !important;
+    border-bottom: 0.5pt solid #E5E7EB !important;
+  }
+
+  .cv-proj-info {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    gap: 1pt !important;
+  }
+
+  .cv-proj-info strong {
+    font-size: 8.1pt !important;
+    line-height: 1.2 !important;
+    color: #111827 !important;
+  }
+
+  .cv-proj-info span {
+    font-size: 6.9pt !important;
+    line-height: 1.22 !important;
+    color: #4B5563 !important;
+  }
+
+  .resume-index-links {
+    gap: 5.5pt !important;
+    flex: 0 0 auto !important;
+    padding-right: 1pt !important;
+  }
+
+  .resume-index-links a {
+    min-height: auto !important;
+    font-size: 7.4pt !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    color: #0369A1 !important;
+    text-decoration: none !important;
+  }
+
+  /* Certifications 3x2 grid — balanced, fills single A4 page evenly */
+  .certs-section {
+    margin-top: 12pt !important;
+    padding-top: 11pt !important;
+    border-top: 0.75pt solid #D1D5DB !important;
+  }
+
+  .cv-certs-head {
+    margin-bottom: 7pt !important;
+  }
+
+  .cv-certs-head h2 {
+    font-size: 11.75pt !important;
+    margin: 0 !important;
+    color: #111827 !important;
+  }
+
+  .cv-certs-count {
+    font-size: 7.75pt !important;
+    color: #4B5563 !important;
+  }
+
+  .certs-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7.5pt !important;
+    width: 100% !important;
+  }
+
+  .cert-item {
+    padding: 8pt 9pt 5.5pt !important;
+    gap: 3pt !important;
+    min-width: 0 !important;
+    background: #FFFFFF !important;
+    border: 0.6pt solid #D1D5DB !important;
+    border-radius: 5pt !important;
+  }
+
+  .cert-item-issuer {
+    font-size: 7.1pt !important;
+    line-height: 1.25 !important;
+    color: #4B5563 !important;
+  }
+
+  .cert-item h3 {
+    font-size: 9.1pt !important;
+    line-height: 1.22 !important;
+    color: #111827 !important;
+  }
+
+  .cert-item p {
+    font-size: 7.4pt !important;
+    line-height: 1.35 !important;
+    color: #374151 !important;
+  }
+
+  .cert-item-foot {
+    border-top: 0.5pt solid #E5E7EB !important;
+    min-height: auto !important;
+    padding-top: 4.5pt !important;
+    margin-top: auto !important;
+    font-size: 7.25pt !important;
+    color: #4B5563 !important;
+  }
+
   .cert-item-foot a {
     min-height: auto !important;
-    font-size: 7.75pt !important;
+    font-size: 7.25pt !important;
+    color: #0369A1 !important;
+    text-decoration: none !important;
     white-space: nowrap !important;
   }
 
   .cert-item-foot a svg {
     display: none !important;
-  }
-
-  .cert-item-foot {
-    border-top-color: #E5E7EB !important;
-    min-height: auto !important;
-    padding-top: 3pt !important;
   }
 
   h2,
@@ -2826,66 +3018,8 @@ a:hover {
     color: #111827 !important;
   }
 
-  p,
-  li,
-  span,
-  .resume-date,
-  .cert-item-issuer,
-  .cert-item-foot {
-    color: #374151 !important;
-  }
-
   a {
     color: #0369A1 !important;
     text-decoration: none !important;
-  }
-
-  .resume-role,
-  .cert-item {
-    background: #FFFFFF !important;
-    border: 0.75pt solid #D1D5DB !important;
-  }
-
-  .resume-index,
-  .resume-index li,
-  .certs-section {
-    border-color: #D1D5DB !important;
-  }
-
-  .certs-section {
-    margin-top: 10pt !important;
-    padding-top: 10pt !important;
-  }
-
-  .certs-section h2 {
-    font-size: 12pt !important;
-    margin-bottom: 8pt !important;
-  }
-
-  .certs-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 7pt !important;
-    width: 100% !important;
-  }
-
-  .cert-item {
-    padding: 7pt !important;
-    gap: 3pt !important;
-    min-width: 0 !important;
-  }
-
-  .cert-item h3 {
-    font-size: 9.5pt !important;
-  }
-
-  .cert-item p,
-  .cert-item-issuer,
-  .cert-item-foot {
-    font-size: 8pt !important;
-  }
-
-  .cert-item-foot {
-    padding-top: 4pt !important;
   }
 }
