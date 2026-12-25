@@ -1155,6 +1155,45 @@ a:hover {
   border: 1px solid var(--border);
 }
 
+.panel-crm-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 3rem;
+}
+
+.panel-crm-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-crm-list {
+  align-self: center;
+}
+
+@media (min-width: 900px) {
+  .panel-fitmom.panel-feature {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    align-items: center;
+  }
+
+  .panel-fitmom.panel-feature .panel-media {
+    margin: 2rem 0 0 0;
+    align-self: end;
+    aspect-ratio: 16 / 10;
+    min-height: 280px;
+  }
+
+  .panel-crm-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: center;
+  }
+
+  .panel-crm-wide .panel-typo-meta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* Full-width Featured Panel with Edge-to-Edge Screenshot */
 .panel-feature {
   display: grid;
@@ -1413,10 +1452,10 @@ a:hover {
 .panel-typo-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 1.75rem;
-  margin-top: auto;
+  gap: 1rem 1.75rem;
+  margin-top: 0.75rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(234, 242, 240, 0.16);
+  border-top: 1px solid rgba(234, 242, 240, 0.14);
 }
 
 .panel-typo-meta dt {
