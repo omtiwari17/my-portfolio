@@ -7,7 +7,7 @@
   font-family: "Bricolage Grotesque";
   font-style: normal;
   font-weight: 600 700;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
 }
 
@@ -15,8 +15,29 @@
   font-family: "Hanken Grotesk";
   font-style: normal;
   font-weight: 400 600;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/hanken-grotesk-latin.woff2") format("woff2");
+}
+
+/* Metric-matched fallbacks so even slow connections have zero size/line-wrap jump */
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial Bold"), local("Arial");
+  font-weight: 600 700;
+  size-adjust: 91.7%;
+  ascent-override: 101.6%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Hanken Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  font-weight: 400 600;
+  size-adjust: 100.5%;
+  ascent-override: 99.5%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -52,8 +73,8 @@
   --panel-agent: #4A3210;
 
   /* Typography */
-  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-  --font-body: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque", "Bricolage Fallback", system-ui, -apple-system, sans-serif;
+  --font-body: "Hanken Grotesk", "Hanken Fallback", system-ui, -apple-system, sans-serif;
 
   /* Scale & Layout */
   --container: 1200px;
@@ -93,6 +114,8 @@ html {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.65;
+  font-synthesis-weight: none;
+  font-synthesis-style: none;
   scroll-padding-top: calc(var(--header-h) + 24px);
   -webkit-text-size-adjust: 100%;
 }
@@ -942,6 +965,22 @@ a:hover {
 
 .map-node.is-dim .map-node-sub {
   color: #67807E;
+}
+
+/* Prevent bright -> dark -> bright flicker before initial JS map draw */
+.has-js .map-stage:not(.is-ready) .map-node.is-match {
+  color: var(--dim);
+  background-color: rgba(18, 32, 35, 0.72);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.has-js .map-stage:not(.is-ready) .map-node.is-match .map-node-sub {
+  color: #67807E;
+}
+
+.has-js .map-stage:not(.is-ready) .map-node.is-match .map-node-check {
+  opacity: 0;
 }
 
 /* Desktop Schematic Map (>= 768px) */

@@ -257,6 +257,7 @@
           node.classList.remove('is-match');
           node.classList.add('is-dim');
         });
+        mapStage.classList.add('is-ready');
 
         const totalLines = activeLines.length || 1;
         const maxStagger = Math.min(480, (totalLines - 1) * 110);
@@ -288,6 +289,7 @@
           node.classList.toggle('is-match', isMatch);
           node.classList.toggle('is-dim', !isMatch);
         });
+        mapStage.classList.add('is-ready');
       }
     }
 
