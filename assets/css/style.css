@@ -291,6 +291,18 @@ a:hover {
    Header & Navigation (Solid, Sticky, 72px desktop / 60px mobile)
    ========================================================================== */
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -298,6 +310,33 @@ a:hover {
   height: var(--header-h);
   background-color: var(--bg);
   border-bottom: 1px solid var(--border);
+  view-transition-name: site-header;
+}
+
+/* Pure-CSS hairline scroll progress indicator (zero JS listeners) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      opacity: 0.72;
+      pointer-events: none;
+      animation: header-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    @keyframes header-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
 }
 
 .header-inner {
@@ -549,6 +588,22 @@ a:hover {
   min-height: 44px;
   padding: 0 1.05rem;
   font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active,
+  .tech-btn:active,
+  .filter-btn:active,
+  .menu-toggle:active {
+    transform: scale(0.98);
+  }
+
+  .btn,
+  .tech-btn,
+  .filter-btn,
+  .menu-toggle {
+    transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform 110ms ease;
+  }
 }
 
 .btn:disabled {
@@ -863,7 +918,12 @@ a:hover {
   stroke: var(--border);
   stroke-width: 1;
   stroke-linecap: round;
-  transition: stroke 180ms ease;
+  transition: stroke 160ms ease, stroke-width 160ms ease, opacity 160ms ease;
+}
+
+.map-line.is-preview {
+  stroke: rgba(56, 189, 248, 0.58);
+  stroke-width: 1.65;
 }
 
 .map-line.is-active {
@@ -955,6 +1015,16 @@ a:hover {
 
 .map-node.is-match .map-node-check {
   opacity: 1;
+}
+
+.map-node.is-preview:not(.is-match) {
+  border-color: rgba(56, 189, 248, 0.55);
+  background-color: rgba(26, 44, 48, 0.85);
+  color: var(--text);
+}
+
+.map-node.is-preview:not(.is-match) .map-node-sub {
+  color: var(--muted);
 }
 
 .map-node.is-dim {
@@ -1169,11 +1239,37 @@ a:hover {
 }
 
 .live-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background-color: var(--live);
   flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid var(--live);
+    opacity: 0;
+    pointer-events: none;
+    animation: live-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  @keyframes live-ring {
+    0% {
+      transform: scale(0.7);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(1.65);
+      opacity: 0;
+    }
+  }
 }
 
 .panel-summary {
@@ -2509,6 +2605,18 @@ a:hover {
   font-weight: 500;
 }
 
+.cert-item-foot a svg,
+.cert-verify-link svg {
+  transition: transform 160ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cert-item-foot a:hover svg,
+  .cert-verify-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
 /* ==========================================================================
    Contact Page
    ========================================================================== */
@@ -2605,11 +2713,21 @@ a:hover {
 .channel-arrow {
   flex-shrink: 0;
   color: var(--dim);
-  transition: color var(--t-fast);
+  transition: color var(--t-fast), transform 160ms ease;
 }
 
 .channel-row:hover .channel-arrow {
   color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .channel-row:hover .channel-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .channel-row[href="resume"]:hover .channel-arrow {
+    transform: translateX(3px);
+  }
 }
 
 .channel-row strong {

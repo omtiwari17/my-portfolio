@@ -236,6 +236,8 @@
 
           const path = document.createElementNS(SVG_NS, 'path');
           path.setAttribute('d', d);
+          path.setAttribute('data-tech', techKey);
+          path.setAttribute('data-node', String(idx));
           path.setAttribute('class', isCurrent ? 'map-line is-active' : 'map-line');
 
           if (isCurrent) {
@@ -293,12 +295,53 @@
       }
     }
 
+    let previewTech = null;
+
+    function clearPreview() {
+      previewTech = null;
+      if (svg) {
+        $$('path.map-line.is-preview', svg).forEach((p) => p.classList.remove('is-preview'));
+      }
+      nodeLinks.forEach((node) => node.classList.remove('is-preview'));
+    }
+
+    function applyPreview(techKey) {
+      clearPreview();
+      if (!techKey || techKey === activeTech) return;
+      if (!window.matchMedia('(min-width: 768px)').matches) return;
+      previewTech = techKey;
+      if (svg) {
+        $$(`path.map-line[data-tech="${techKey}"]`, svg).forEach((p) => {
+          p.classList.add('is-preview');
+          svg.appendChild(p); // float preview line above inactive lines
+        });
+        // Keep active lines on top
+        $$('path.map-line.is-active', svg).forEach((p) => svg.appendChild(p));
+      }
+      nodeLinks.forEach((node) => {
+        const techSet = nodeTechMap.get(node);
+        if (techSet && techSet.has(techKey)) {
+          node.classList.add('is-preview');
+        }
+      });
+    }
+
     techButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const next = normalizeTech(btn.dataset.tech || '');
+        clearPreview();
         if (next === activeTech) return;
         activeTech = next;
         drawMap(!reducedMotion);
+      });
+
+      btn.addEventListener('pointerenter', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        if (!reducedMotion) applyPreview(normalizeTech(btn.dataset.tech || ''));
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        if (previewTech) clearPreview();
       });
     });
 
