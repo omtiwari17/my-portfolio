@@ -2377,32 +2377,44 @@ a:hover {
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3rem 4.5rem;
-  padding-block: clamp(2.5rem, 5vw, 5.5rem);
+  gap: 2.75rem 4rem;
+  padding-block: clamp(2.5rem, 5vw, 5rem);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .contact-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     align-items: start;
   }
 }
 
+.contact-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--live);
+}
+
 .contact-heading {
-  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
-  line-height: 1.02;
+  font-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+  line-height: 1.03;
   font-weight: 700;
+  max-width: 11ch;
 }
 
 .contact-lead {
-  margin-top: 1.25rem;
-  font-size: 1.1875rem;
+  margin-top: 1.125rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
   color: var(--muted);
   max-width: 44ch;
 }
 
 .channels {
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   border-top: 1px solid var(--border);
 }
 
@@ -2411,7 +2423,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 68px;
+  min-height: 76px;
   padding-block: 0.875rem;
   border-bottom: 1px solid var(--border);
   text-decoration: none;
@@ -2424,16 +2436,57 @@ a:hover {
   border-bottom-color: var(--accent);
 }
 
+.channel-row:hover .channel-icon {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--raised);
+}
+
+.channel-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.channel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--text);
+  flex-shrink: 0;
+  transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+}
+
+.channel-arrow {
+  flex-shrink: 0;
+  color: var(--dim);
+  transition: color var(--t-fast);
+}
+
+.channel-row:hover .channel-arrow {
+  color: var(--accent);
+}
+
 .channel-row strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: 600;
+  line-height: 1.25;
 }
 
-.channel-row span {
+.channel-main > div > span {
+  display: block;
   font-size: 0.9375rem;
   color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .contact-form-panel {
@@ -2441,6 +2494,35 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.form-head {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-head h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.form-head p {
+  margin-top: 0.25rem;
+  font-size: 0.96875rem;
+  color: var(--muted);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .field {
@@ -2470,7 +2552,7 @@ a:hover {
 }
 
 .field textarea {
-  min-height: 140px;
+  min-height: 164px;
   resize: vertical;
 }
 
@@ -2487,12 +2569,15 @@ a:hover {
 }
 
 .form-status {
-  min-height: 1.5rem;
-  margin-top: 1rem;
+  margin-top: 0;
   padding: 0;
   font-size: 0.96875rem;
   font-weight: 500;
   color: var(--muted);
+}
+
+.form-status:not(:empty) {
+  margin-top: 1rem;
 }
 
 .form-status.is-success {
