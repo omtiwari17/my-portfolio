@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Om Tiwari — Portfolio Design System
+   Om Tiwari - Portfolio Design System
    Static CSS · Zero build tools · Self-hosted Bricolage Grotesque & Hanken Grotesk
    ========================================================================== */
 
@@ -551,7 +551,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   HOME — Hero & First Screen (Headline + Intro/CTAs + Project Map)
+   HOME - Hero & First Screen (Headline + Intro/CTAs + Project Map)
    ========================================================================== */
 
 .hero {
@@ -1265,7 +1265,7 @@ a:hover {
   border-top: 1px solid rgba(234, 242, 240, 0.14);
 }
 
-/* Bold Typographic Panel Layout (FitMom Belly — no fake screenshot) */
+/* Bold Typographic Panel Layout (FitMom Belly - no fake screenshot) */
 .panel-typo .panel-copy {
   height: 100%;
 }
@@ -3051,7 +3051,7 @@ a:hover {
     border-bottom: 0.5pt solid #E5E7EB !important;
   }
 
-  /* Compact grouped skills — keeps each group on 1 clean line */
+  /* Compact grouped skills - keeps each group on 1 clean line */
   .cv-skills {
     gap: 6.5pt !important;
   }
@@ -3077,7 +3077,7 @@ a:hover {
     white-space: nowrap !important;
   }
 
-  /* Projects index — crisp alignment with zero right-edge clipping */
+  /* Projects index - crisp alignment with zero right-edge clipping */
   .resume-index {
     border-top: 0.5pt solid #D1D5DB !important;
   }
@@ -3124,7 +3124,7 @@ a:hover {
     text-decoration: none !important;
   }
 
-  /* Certifications 3x2 grid — balanced, fills single A4 page evenly */
+  /* Certifications 3x2 grid - balanced, fills single A4 page evenly */
   .certs-section {
     margin-top: 12pt !important;
     padding-top: 11pt !important;

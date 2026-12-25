@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Om Tiwari — Portfolio UI Script
+   Om Tiwari - Portfolio UI Script
    Pure vanilla ES6 · Zero dependencies · Works gracefully without JS
    ========================================================================== */
 
@@ -328,7 +328,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Projects Page — Real-Time Search & Filter (counts ALL projects)
+     Projects Page - Real-Time Search & Filter (counts ALL projects)
      ------------------------------------------------------------------------ */
   const projectItems = $$('.project-item');
   const filterBtns = $$('.filter-btn');
@@ -417,7 +417,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Contact Form — Cloudflare Worker API (submission code & fields unchanged)
+     Contact Form - Cloudflare Worker API (submission code & fields unchanged)
      ------------------------------------------------------------------------ */
   function validateContactEmail(email) {
     const trimmed = (email || '').trim().toLowerCase();
