@@ -19,37 +19,57 @@
   }
 
   /* ------------------------------------------------------------------------
-     Active Navigation State
+     Active Navigation State (preserves server aria-current on file:/// URLs)
      ------------------------------------------------------------------------ */
   const rawPath = window.location.pathname
     .replace(/\/index(\.html)?$/, '')
     .replace(/\/$/, '');
-  const slug = rawPath.split('/').pop() || '';
+  const slug = (rawPath.split('/').pop() || '').replace(/\.html$/, '');
+  const isFileProtocol = window.location.protocol === 'file:';
 
-  $$('.nav-list a').forEach((link) => {
-    const href = (link.getAttribute('href') || '')
-      .replace(/^\//, '')
-      .replace(/\.html$/, '');
-    const isHome = (slug === '' || slug === 'index') && (href === '' || href === 'index');
-    const isMatch = href && href === slug;
-    if (isHome || isMatch) {
-      link.setAttribute('aria-current', 'page');
-    } else {
-      link.removeAttribute('aria-current');
-    }
-  });
+  if (!isFileProtocol) {
+    $$('.nav-list > li:not(.mobile-nav-footer) a').forEach((link) => {
+      const href = (link.getAttribute('href') || '')
+        .replace(/^\//, '')
+        .replace(/\.html$/, '');
+      const isHome = (slug === '' || slug === 'index') && (href === '' || href === 'index');
+      const isMatch = href && href === slug;
+      if (isHome || isMatch) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
 
   /* ------------------------------------------------------------------------
      Accessible Mobile Menu Toggle (< 768px)
+     Full-screen editorial overlay, animated icon, Menu/Close label, footer CTA
      ------------------------------------------------------------------------ */
   const menuBtn = $('#menuToggle');
+  const menuLabel = menuBtn ? $('span', menuBtn) : null;
   const navList = $('#navList');
+
+  if (navList && !$('.mobile-nav-footer', navList)) {
+    const footerItem = document.createElement('li');
+    footerItem.className = 'mobile-nav-footer';
+    footerItem.innerHTML =
+      '<span class="mobile-nav-status"><span class="live-dot" aria-hidden="true"></span>Open to roles &amp; collaborations</span>' +
+      '<a class="btn btn-primary mobile-nav-cta" href="https://drive.google.com/file/d/1TSF3Wf_30CzVi_2ymFzF89lOqwu2uoW4/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download resume</a>' +
+      '<div class="mobile-nav-links">' +
+        '<a href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer">GitHub</a>' +
+        '<a href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer">LinkedIn</a>' +
+      '</div>';
+    navList.appendChild(footerItem);
+  }
 
   function setMenuOpen(open) {
     if (!menuBtn || !navList) return;
     navList.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
   }
 
   if (menuBtn && navList) {
