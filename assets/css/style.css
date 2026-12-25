@@ -2050,18 +2050,6 @@ a:hover {
   white-space: nowrap;
 }
 
-.certs-head-with-badge {
-  display: flex;
-  align-items: center;
-  gap: 1.125rem;
-}
-
-.about-aws-badge {
-  width: 58px;
-  height: auto;
-  flex-shrink: 0;
-}
-
 .cert-verify-link {
   display: inline-flex;
   align-items: center;
