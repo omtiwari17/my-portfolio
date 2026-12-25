@@ -1422,11 +1422,11 @@ a:hover {
 
 .panel-typo-meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1rem 1.5rem;
-  margin-top: 0.75rem;
-  padding-block: 1.25rem;
-  border-block: 1px solid rgba(234, 242, 240, 0.18);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.75rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(234, 242, 240, 0.16);
 }
 
 .panel-typo-meta dt {
@@ -1811,13 +1811,14 @@ a:hover {
      to a balanced horizontal feature card with zero blank half-width gap. */
   .panel-pair.is-solo .panel:not(.panel-agent):has(.panel-media) {
     display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-    align-items: stretch;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    align-items: center;
   }
 
   .panel-pair.is-solo .panel:not(.panel-agent):has(.panel-media) .panel-media {
     margin: 2rem 0 0 0;
-    aspect-ratio: auto;
+    align-self: end;
+    aspect-ratio: 16 / 10;
     min-height: 280px;
     border-top-left-radius: 14px;
     border-left: 1px solid rgba(234, 242, 240, 0.14);
@@ -1861,6 +1862,7 @@ a:hover {
   .panel-pair.is-solo .panel-typo .panel-list { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
   .panel-pair.is-solo .panel-typo .panel-stack { grid-column: 2; grid-row: 3; }
   .panel-pair.is-solo .panel-typo .panel-actions { grid-column: 1; grid-row: 4; margin-top: 0.25rem; padding-top: 0.5rem; }
+  .panel-pair.is-solo .panel-typo .panel-typo-meta { grid-column: 1 / -1; margin-top: 0.75rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .project-item {
