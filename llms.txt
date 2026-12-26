@@ -6,11 +6,14 @@
 - https://omtiwari.dev
 
 ## Pages
-- [Home](https://omtiwari.dev/): Engineering portfolio overview, core competencies, and featured systems.
-- [About](https://omtiwari.dev/about): Background, education timeline at Medicaps University, and AWS & AI certifications.
-- [Projects](https://omtiwari.dev/projects): Production systems including Memora personal memory vault, Kubernetes manufacturing deployment, live cricket WinPulse analytics, and multi-agent AI.
-- [Resume](https://omtiwari.dev/resume): Comprehensive technical resume, skill breakdown, and credential verifications.
-- [Contact](https://omtiwari.dev/contact): Official communication channels and social links.
+- [Home](https://omtiwari.dev/): Engineering overview, interactive 7-technology project map across 10 builds, featured systems, and experience timeline.
+- [About](https://omtiwari.dev/about): Background, grouped technical skills, engineering principles, Medi-Caps University education, and 6 verified credentials (including AWS Academy Cloud Foundations & Architecting and Generative AI Engineering).
+- [Projects](https://omtiwari.dev/projects): 10 projects total, featuring production systems at Engineer Philosophy (FitMom Belly, anonymized cross-platform Personal CRM) alongside open-source builds (Memora personal memory vault, Multi-Agent Manufacturing System, Kubernetes CI/CD deployment, Live Cricket WinPulse) with expandable architecture notes and 4 earlier desktop/web builds.
+- [Resume](https://omtiwari.dev/resume): Interactive digital CV with single-page white A4 print layout, timeline (Associate Software Engineer Oct 2026 - Present; Professional Trainee Jul 2026 - Sep 2026), skills, 10-project index, and verified credentials.
+- [Contact](https://omtiwari.dev/contact): Official contact form and social links (GitHub, LinkedIn).
+
+## Availability
+- Open to software engineering roles, backend and cloud work, and collaborations.
 
 ## Official Handles
 - GitHub: https://github.com/omtiwari17
