@@ -1114,7 +1114,7 @@ body.menu-open {
   transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
 }
 
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .map-node.is-match {
     order: -1;
     box-shadow: inset 3px 0 0 var(--accent);
@@ -3315,7 +3315,7 @@ main:has(> .not-found) {
    Mobile-First Craft & Density Polish (< 768px only - desktop untouched)
    ========================================================================== */
 
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   :root {
     --section-pad: clamp(2.5rem, 6vw, 3.25rem);
   }
@@ -3845,6 +3845,9 @@ main:has(> .not-found) {
   }
 
   .cv-meta-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
     margin: 7pt 0 0 !important;
     padding: 5.5pt 0 0 !important;
     gap: 0 13pt !important;
@@ -3853,13 +3856,22 @@ main:has(> .not-found) {
   }
 
   .cv-meta-bar li {
+    display: inline-flex !important;
+    width: auto !important;
     min-height: auto !important;
+    padding: 0 !important;
     color: #374151 !important;
   }
 
   .cv-meta-bar a {
+    display: inline !important;
+    width: auto !important;
     min-height: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
     border-bottom: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
     color: #0369A1 !important;
   }
 
