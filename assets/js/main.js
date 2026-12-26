@@ -223,6 +223,7 @@
           node.classList.toggle('is-match', isMatch);
           node.classList.toggle('is-dim', !isMatch);
         });
+        mapStage.classList.add('is-ready');
         return;
       }
 
