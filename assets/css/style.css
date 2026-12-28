@@ -3255,6 +3255,24 @@ main:has(> .not-found) {
   color: var(--error);
 }
 
+/* Desktop: place status banner directly below Send button (no input jump).
+   Mobile keeps it at the top so the on-screen keyboard never hides it. */
+@media screen and (min-width: 768px) {
+  .contact-form-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-form-panel > .form-status {
+    order: 2;
+  }
+
+  .contact-form-panel > .form-status:not(:empty) {
+    margin-top: 1rem;
+    margin-bottom: 0;
+  }
+}
+
 /* ==========================================================================
    404 Page
    ========================================================================== */
