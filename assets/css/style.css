@@ -3193,32 +3193,84 @@ main:has(> .not-found) {
   background-color: var(--bg-alt);
 }
 
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--error);
+  background-color: rgba(255, 138, 122, 0.06);
+}
+
+.field-error {
+  margin: 0.45rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--error);
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
 .form-status {
-  margin-top: 0;
+  margin: 0;
   padding: 0;
   font-size: 0.96875rem;
   font-weight: 500;
+  line-height: 1.45;
   color: var(--muted);
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.form-status:empty {
+  display: none;
 }
 
 .form-status:not(:empty) {
-  margin-top: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-control);
+  background-color: var(--bg);
+}
+
+.form-status svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
 }
 
 .form-status.is-success {
-  padding: 0.75rem 1rem;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--live);
-  background-color: rgba(95, 214, 160, 0.1);
+  border-color: var(--live);
+  background-color: rgba(95, 214, 160, 0.12);
   color: var(--live);
 }
 
 .form-status.is-error {
-  padding: 0.75rem 1rem;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--error);
-  background-color: rgba(255, 138, 122, 0.1);
+  border-color: var(--error);
+  background-color: rgba(255, 138, 122, 0.12);
   color: var(--error);
+}
+
+/* Desktop: place status banner directly below Send button (no input jump).
+   Mobile keeps it at the top so the on-screen keyboard never hides it. */
+@media screen and (min-width: 768px) {
+  .contact-form-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-form-panel > .form-status {
+    order: 2;
+  }
+
+  .contact-form-panel > .form-status:not(:empty) {
+    margin-top: 1rem;
+    margin-bottom: 0;
+  }
 }
 
 /* ==========================================================================
@@ -3628,6 +3680,11 @@ main:has(> .not-found) {
     padding-block: 1.25rem;
     gap: 0.625rem;
   }
+
+  /* Mobile order in Main personal projects: Memora -> WinPulse -> Multi-Agent/K8s */
+  #memora-vault { order: 1; }
+  #live-cricket-winpulse { order: 2; }
+  .projects-stack > .panel-pair { order: 3; }
 
   .slim-row h3 {
     font-size: 1.1875rem;
