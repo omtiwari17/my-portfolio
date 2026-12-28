@@ -3663,6 +3663,11 @@ main:has(> .not-found) {
     gap: 0.625rem;
   }
 
+  /* Mobile order in Main personal projects: Memora -> WinPulse -> Multi-Agent/K8s */
+  #memora-vault { order: 1; }
+  #live-cricket-winpulse { order: 2; }
+  .projects-stack > .panel-pair { order: 3; }
+
   .slim-row h3 {
     font-size: 1.1875rem;
   }
