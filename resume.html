@@ -57,7 +57,7 @@
 
     <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261228c" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261228d" />
     <script defer src="assets/js/main.js?v=20261228"></script>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png" />
@@ -108,6 +108,7 @@
 
           <ul class="cv-meta-bar" aria-label="Contact and links">
             <li>Indore, India</li>
+            <li class="print-only"><a href="mailto:hello@omtiwari.dev">hello@omtiwari.dev</a></li>
             <li><a href="https://omtiwari.dev">omtiwari.dev</a></li>
             <li><a href="https://github.com/omtiwari17" target="_blank" rel="noopener noreferrer">github.com/omtiwari17</a></li>
             <li><a href="https://www.linkedin.com/in/tiwariom/" target="_blank" rel="noopener noreferrer">linkedin.com/in/tiwariom</a></li>
@@ -118,6 +119,11 @@
 
       <section class="section cv-section">
         <div class="container">
+          <div class="resume-section print-only print-summary">
+            <h2>Summary</h2>
+            <p>Software Engineer building Django REST backends, PostgreSQL data models, and Dockerized AWS deployments. Shipping production mobile and web apps at Engineer Philosophy, with experience in CI/CD, Kubernetes, and multi-agent AI.</p>
+          </div>
+
           <div class="resume-layout">
             <div class="cv-main">
               <div class="resume-section">
@@ -148,8 +154,8 @@
                   </ol>
 
                   <ul class="resume-bullets">
-                    <li>Develop and maintain two cross-platform applications: a Flutter-based Personal CRM and a Capacitor-based postpartum coaching platform, both powered by Django REST APIs.</li>
-                    <li>Develop key features including CRM reminders, relationship tracking, and coaching challenges.</li>
+                    <li>Develop and maintain two cross-platform applications: a Flutter-based Personal CRM and a Capacitor-based postpartum coaching platform (FitMom Belly), both powered by Django REST APIs.</li>
+                    <li>Develop key features including CRM reminders, relationship tracking, and guided coaching challenges.</li>
                     <li>Manage infrastructure using PostgreSQL, Docker, scheduled jobs, and Firebase push notifications across iOS, Android, and web.</li>
                   </ul>
                 </article>
@@ -182,7 +188,7 @@
                     <p class="cv-entry-sub">Medi-Caps University, Indore</p>
                   </article>
 
-                  <article class="cv-edu-item">
+                  <article class="cv-edu-item print-hide">
                     <div class="resume-entry-head">
                       <h3>12th (CBSE) PCM + Computer Science</h3>
                       <span class="resume-date">2021 &ndash; 2022</span>
@@ -231,23 +237,21 @@
               </div>
 
               <div class="resume-section">
-                <h2>Projects index</h2>
+                <h2><span class="screen-only">Projects index</span><span class="print-only">Projects</span></h2>
                 <ul class="resume-index">
-                  <li>
+                  <li class="print-hide">
                     <div class="cv-proj-info">
                       <strong>FitMom Belly</strong>
                       <span>Capacitor &middot; Django REST &middot; Firebase</span>
-                      <p class="cv-proj-desc">Cross-platform postpartum coaching platform (iOS, Android, web) with PostgreSQL models, Dockerized services, scheduled jobs, and Firebase push notifications.</p>
                     </div>
                     <span class="resume-index-links">
                       <a href="https://fitmombelly.com" target="_blank" rel="noopener noreferrer">Live</a>
                     </span>
                   </li>
-                  <li>
+                  <li class="print-hide">
                     <div class="cv-proj-info">
                       <strong>Personal CRM</strong>
                       <span>Flutter &middot; Django REST &middot; PostgreSQL</span>
-                      <p class="cv-proj-desc">Cross-platform mobile CRM with reminders, relationship tracking workflows, Dockerized Django REST APIs, scheduled jobs, and Firebase push alerts.</p>
                     </div>
                     <span class="resume-index-links">
                       <a href="projects#personal-crm">Details</a>
@@ -257,7 +261,7 @@
                     <div class="cv-proj-info">
                       <strong>Memora</strong>
                       <span>Django 5 &middot; HTMX &middot; PostgreSQL</span>
-                      <p class="cv-proj-desc">Personal memory vault featuring sub-200ms auto-categorization into 8+ smart vaults, type-aware cards, handle auth, and encrypted 6-digit PIN protection.</p>
+                      <p class="cv-proj-desc">External memory vault with auto-categorization across 8+ smart vaults, handle auth, and encrypted 6-digit PIN lock.</p>
                     </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Memora" target="_blank" rel="noopener noreferrer">Code</a>
@@ -268,7 +272,7 @@
                     <div class="cv-proj-info">
                       <strong>K8s Manufacturing Deploy</strong>
                       <span>Docker &middot; Kubernetes &middot; CI/CD</span>
-                      <p class="cv-proj-desc">Multi-stage Docker build and GitHub Actions CI/CD pipeline deploying to Kubernetes with zero-downtime rolling updates and AWS Load Balancer ingress.</p>
+                      <p class="cv-proj-desc">Multi-stage Docker and GitHub Actions pipeline deploying to Kubernetes with rolling updates and AWS Load Balancer.</p>
                     </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Deploy-Manufacturing-App-to-Kubernetes" target="_blank" rel="noopener noreferrer">Code</a>
@@ -278,7 +282,7 @@
                     <div class="cv-proj-info">
                       <strong>Live Cricket WinPulse</strong>
                       <span>Django &middot; Python &middot; REST API</span>
-                      <p class="cv-proj-desc">Real-time cricket dashboard calculating ball-by-ball win probabilities via WASP algorithms with smart API polling and automatic key rotation.</p>
+                      <p class="cv-proj-desc">Real-time cricket dashboard with WASP ball-by-ball win probabilities, smart polling, and automatic API key rotation.</p>
                     </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/live-cricket-winpulse" target="_blank" rel="noopener noreferrer">Code</a>
@@ -289,7 +293,7 @@
                     <div class="cv-proj-info">
                       <strong>Multi-Agent System</strong>
                       <span>Python &middot; CrewAI &middot; Gemini</span>
-                      <p class="cv-proj-desc">Collaborative multi-agent workflow pairing Researcher and Writer agents to source supplier metrics and generate structured reports via Streamlit.</p>
+                      <p class="cv-proj-desc">CrewAI workflow pairing Researcher and Writer agents to source supplier metrics and generate structured reports.</p>
                     </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Multi-agent-system" target="_blank" rel="noopener noreferrer">Code</a>
@@ -299,12 +303,13 @@
                     <div class="cv-proj-info">
                       <strong>Patient Depict System</strong>
                       <span>Django &middot; SQLite &middot; Auth</span>
+                      <p class="cv-proj-desc">Django patient medical portal with role-based access control and expiring tokenized read-only sharing links.</p>
                     </div>
                     <span class="resume-index-links">
                       <a href="https://github.com/omtiwari17/Patient-Depict-System" target="_blank" rel="noopener noreferrer">Code</a>
                     </span>
                   </li>
-                  <li>
+                  <li class="print-hide">
                     <div class="cv-proj-info">
                       <strong>Find My Book (OCR)</strong>
                       <span>Python &middot; OCR &middot; MySQL</span>
@@ -313,7 +318,7 @@
                       <a href="https://github.com/omtiwari17/Find_My_Book" target="_blank" rel="noopener noreferrer">Code</a>
                     </span>
                   </li>
-                  <li>
+                  <li class="print-hide">
                     <div class="cv-proj-info">
                       <strong>Smart Traffic System</strong>
                       <span>Java &middot; Servlets &middot; DBMS</span>
@@ -322,7 +327,7 @@
                       <a href="https://github.com/omtiwari17/Smart_Traffic_System" target="_blank" rel="noopener noreferrer">Code</a>
                     </span>
                   </li>
-                  <li>
+                  <li class="print-hide">
                     <div class="cv-proj-info">
                       <strong>Banking System</strong>
                       <span>Python &middot; Tkinter &middot; SQL</span>
