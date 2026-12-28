@@ -519,32 +519,89 @@
 
   const contactForm = $('#contactForm');
   const formStatus = $('#formStatus');
+  const emailInput = contactForm ? contactForm.querySelector('#email') : null;
+  const emailError = contactForm ? contactForm.querySelector('#emailError') : null;
+
+  const STATUS_ICONS = {
+    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  };
+
+  function setFormStatus(type, message) {
+    if (!formStatus) return;
+    formStatus.className = type ? `form-status is-${type}` : 'form-status';
+    formStatus.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    formStatus.innerHTML = '';
+    if (!message) return;
+    if (STATUS_ICONS[type]) {
+      formStatus.insertAdjacentHTML('beforeend', STATUS_ICONS[type]);
+    }
+    const span = document.createElement('span');
+    span.textContent = message;
+    formStatus.appendChild(span);
+  }
+
+  function clearEmailError() {
+    if (emailInput) {
+      emailInput.removeAttribute('aria-invalid');
+    }
+    if (emailError) {
+      emailError.textContent = '';
+      emailError.hidden = true;
+    }
+  }
+
+  function revealStatus() {
+    if (!formStatus) return;
+    // Dismiss mobile on-screen keyboard so the banner is never covered
+    const isMobile = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+    if (isMobile && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    formStatus.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+  }
 
   if (contactForm) {
+    emailInput?.addEventListener('input', () => {
+      if (emailInput.getAttribute('aria-invalid') === 'true') {
+        clearEmailError();
+        if (formStatus?.classList.contains('is-error')) {
+          setFormStatus('', '');
+        }
+      }
+    });
+
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.textContent;
+      clearEmailError();
 
-      const emailInput = contactForm.querySelector('#email');
       if (emailInput) {
         const emailCheck = validateContactEmail(emailInput.value);
         if (!emailCheck.valid) {
-          if (formStatus) {
-            formStatus.className = 'form-status is-error';
-            formStatus.textContent = emailCheck.message;
+          emailInput.setAttribute('aria-invalid', 'true');
+          if (emailError) {
+            emailError.textContent = emailCheck.message;
+            emailError.hidden = false;
           }
-          emailInput.focus();
+          setFormStatus('error', 'Please check your email address and try again.');
+          const isMobile = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+          if (isMobile) {
+            revealStatus();
+          } else {
+            emailInput.focus();
+          }
           return;
         }
       }
 
-      if (formStatus) {
-        formStatus.className = 'form-status';
-        formStatus.textContent = 'Sending your message...';
-      }
+      setFormStatus('', 'Sending your message...');
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
+      if (window.matchMedia('(max-width: 767px), (pointer: coarse)').matches) {
+        revealStatus();
+      }
 
       try {
         // --- Cloudflare Worker API Submission (Active) ---
@@ -569,19 +626,16 @@
         -------------------------------------------------- */
 
         if (response.ok) {
-          if (formStatus) {
-            formStatus.className = 'form-status is-success';
-            formStatus.textContent = 'Message sent. I will reply within 24 hours.';
-          }
+          setFormStatus('success', 'Message sent. I will reply within 24 hours.');
+          clearEmailError();
           contactForm.reset();
+          revealStatus();
         } else {
           throw new Error('Form submission failed');
         }
       } catch (err) {
-        if (formStatus) {
-          formStatus.className = 'form-status is-error';
-          formStatus.textContent = 'Could not send message. Please try again or reach out on LinkedIn.';
-        }
+        setFormStatus('error', 'Could not send message. Please try again or reach out on LinkedIn.');
+        revealStatus();
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
