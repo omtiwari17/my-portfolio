@@ -3867,6 +3867,7 @@ main:has(> .not-found) {
 
   .resume-index li.print-hide,
   .cv-edu-item.print-hide,
+  .page-head .lead,
   .skip-link,
   .site-header,
   .site-footer,
