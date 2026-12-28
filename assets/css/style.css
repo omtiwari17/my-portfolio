@@ -3847,7 +3847,8 @@ main:has(> .not-found) {
   }
 
   body {
-    padding: 12mm 14mm !important;
+    padding: 9mm 13mm !important;
+    font-family: "Hanken Grotesk", Arial, Helvetica, sans-serif !important;
   }
 
   main,
@@ -3864,6 +3865,7 @@ main:has(> .not-found) {
   .site-footer,
   .page-head-actions,
   .page-head .eyebrow,
+  .cv-aws-badge,
   .no-print {
     display: none !important;
   }
@@ -3875,10 +3877,11 @@ main:has(> .not-found) {
     margin: 0 !important;
   }
 
+  /* Clean ATS Header */
   .page-head {
-    padding: 0 0 9pt 0 !important;
-    border-bottom: 1.5pt solid #111827 !important;
-    margin: 0 0 11pt 0 !important;
+    padding: 0 0 6pt 0 !important;
+    border-bottom: 1.25pt solid #111827 !important;
+    margin: 0 0 8pt 0 !important;
     background: none !important;
   }
 
@@ -3887,17 +3890,18 @@ main:has(> .not-found) {
   }
 
   .page-head h1 {
-    font-size: 22pt !important;
-    line-height: 1.05 !important;
+    font-family: "Bricolage Grotesque", Arial, Helvetica, sans-serif !important;
+    font-size: 19pt !important;
+    line-height: 1.08 !important;
     color: #111827 !important;
     margin: 0 !important;
   }
 
   .page-head .lead {
     color: #374151 !important;
-    margin: 3pt 0 0 !important;
-    font-size: 9.5pt !important;
-    line-height: 1.35 !important;
+    margin: 2pt 0 0 !important;
+    font-size: 9pt !important;
+    line-height: 1.3 !important;
     max-width: 100% !important;
   }
 
@@ -3905,19 +3909,31 @@ main:has(> .not-found) {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    margin: 7pt 0 0 !important;
-    padding: 5.5pt 0 0 !important;
-    gap: 0 13pt !important;
-    font-size: 8.25pt !important;
-    border-top: 0.5pt solid #D1D5DB !important;
+    margin: 4.5pt 0 0 !important;
+    padding: 0 !important;
+    gap: 0 10pt !important;
+    font-size: 8pt !important;
+    border-top: 0 !important;
   }
 
   .cv-meta-bar li {
     display: inline-flex !important;
+    align-items: center !important;
     width: auto !important;
     min-height: auto !important;
     padding: 0 !important;
     color: #374151 !important;
+  }
+
+  /* Hide web-only "Contact form" link in printed PDF */
+  .cv-meta-bar li:last-child {
+    display: none !important;
+  }
+
+  .cv-meta-bar li:not(:first-child)::before {
+    content: "|" !important;
+    margin-right: 10pt !important;
+    color: #9CA3AF !important;
   }
 
   .cv-meta-bar a {
@@ -3926,38 +3942,39 @@ main:has(> .not-found) {
     min-height: auto !important;
     padding: 0 !important;
     border: 0 !important;
-    border-bottom: 0 !important;
     border-radius: 0 !important;
     background: none !important;
-    color: #0369A1 !important;
+    color: #111827 !important;
   }
 
+  /* Single-column linear layout for 100% reliable ATS parsing */
   .resume-layout {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
-    gap: 14pt !important;
+    display: block !important;
     width: 100% !important;
-    align-items: start !important;
   }
 
   .resume-layout > * {
+    width: 100% !important;
     min-width: 0 !important;
   }
 
   .resume-section {
-    border-top: 0.75pt solid #D1D5DB !important;
-    padding-block: 10pt !important;
-  }
-
-  .resume-section:first-child {
     border-top: 0 !important;
-    padding-top: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 8pt 0 !important;
   }
 
-  .resume-section h2 {
-    font-size: 11.75pt !important;
-    line-height: 1.15 !important;
-    margin: 0 0 7pt 0 !important;
+  .resume-section h2,
+  .cv-certs-head h2 {
+    font-family: "Bricolage Grotesque", Arial, Helvetica, sans-serif !important;
+    font-size: 10pt !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    line-height: 1.2 !important;
+    margin: 0 0 4.5pt 0 !important;
+    padding-bottom: 2pt !important;
+    border-bottom: 0.75pt solid #111827 !important;
     color: #111827 !important;
   }
 
@@ -3969,269 +3986,310 @@ main:has(> .not-found) {
   }
 
   .resume-entry {
-    padding-bottom: 9pt !important;
-    margin-bottom: 9pt !important;
-    border-bottom: 0.5pt solid #E5E7EB !important;
+    padding: 0 0 5.5pt 0 !important;
+    margin: 0 0 5.5pt 0 !important;
+    border-bottom: 0 !important;
   }
 
   .resume-entry:last-child {
     padding-bottom: 0 !important;
     margin-bottom: 0 !important;
-    border-bottom: 0 !important;
   }
 
   .resume-entry-head {
+    display: flex !important;
     flex-direction: row !important;
     align-items: baseline !important;
     justify-content: space-between !important;
-    gap: 6pt !important;
+    gap: 8pt !important;
   }
 
   .resume-entry-head h3 {
-    font-size: 9.25pt !important;
+    font-size: 9pt !important;
+    font-weight: 700 !important;
     line-height: 1.2 !important;
+    color: #111827 !important;
   }
 
   .resume-date {
-    font-size: 7.5pt !important;
+    font-size: 8pt !important;
     white-space: nowrap !important;
-    color: #4B5563 !important;
+    color: #374151 !important;
   }
 
   .cv-entry-sub {
-    margin-top: 1pt !important;
-    font-size: 7.5pt !important;
+    margin: 0.5pt 0 0 !important;
+    font-size: 7.75pt !important;
     color: #4B5563 !important;
   }
 
+  /* Strip timeline graphics & positioning in print so PDF text extracts strictly in DOM order */
+  .cv-progression,
+  .cv-progression .exp-step {
+    position: static !important;
+  }
+
   .cv-progression {
-    margin-top: 4pt !important;
+    margin: 2.5pt 0 0 !important;
+    padding: 0 !important;
   }
 
   .cv-progression .exp-step {
-    padding-left: 13pt !important;
-    padding-bottom: 3.5pt !important;
+    padding: 0 0 1.5pt 0 !important;
   }
 
-  .cv-progression .exp-step:last-child {
-    padding-bottom: 0 !important;
-  }
-
-  .cv-progression .exp-step:not(:last-child)::before {
-    left: 3.5pt !important;
-    top: 9pt !important;
-    background-color: #9CA3AF !important;
-  }
-
+  .cv-progression .exp-step:not(:last-child)::before,
   .cv-progression .exp-node {
-    width: 8pt !important;
-    height: 8pt !important;
-    top: 2.5pt !important;
-    background: #FFFFFF !important;
-    border: 1.25pt solid #6B7280 !important;
-    box-shadow: none !important;
-  }
-
-  .cv-progression .exp-step.is-current .exp-node {
-    background: #059669 !important;
-    border-color: #059669 !important;
+    display: none !important;
   }
 
   .cv-role-line {
+    display: flex !important;
     flex-direction: row !important;
     align-items: baseline !important;
     justify-content: space-between !important;
-    gap: 6pt !important;
+    gap: 8pt !important;
   }
 
   .cv-role-line strong {
     font-size: 8.25pt !important;
+    font-weight: 600 !important;
     color: #111827 !important;
   }
 
   .cv-role-line span {
-    font-size: 7.25pt !important;
+    font-size: 7.75pt !important;
     color: #374151 !important;
-  }
-
-  .cv-progression .exp-step.is-current .cv-role-line span {
-    color: #047857 !important;
   }
 
   .resume-bullets {
-    margin: 6pt 0 0 !important;
+    margin: 3pt 0 0 !important;
     padding-left: 12pt !important;
-    font-size: 8.5pt !important;
-    line-height: 1.42 !important;
-    gap: 3.5pt !important;
-    color: #374151 !important;
+    font-size: 8.1pt !important;
+    line-height: 1.32 !important;
+    gap: 1.5pt !important;
+    color: #1F2937 !important;
   }
 
   .resume-bullets li::marker {
-    color: #0369A1 !important;
+    color: #111827 !important;
   }
 
   .cv-entry-aws {
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    gap: 10pt !important;
-  }
-
-  .cv-aws-badge {
-    width: 46pt !important;
-    flex-shrink: 0 !important;
+    display: block !important;
   }
 
   .cv-edu-list {
-    gap: 8pt !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3.5pt !important;
   }
 
   .cv-edu-item {
-    padding-bottom: 7pt !important;
-    border-bottom: 0.5pt solid #E5E7EB !important;
+    padding: 0 !important;
+    border-bottom: 0 !important;
   }
 
-  /* Compact grouped skills - keeps each group on 1 clean line */
+  /* Plain comma-separated skills for clean ATS keyword extraction */
   .cv-skills {
-    gap: 6.5pt !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2.5pt !important;
+  }
+
+  .cv-skill-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 0 !important;
   }
 
   .cv-skill-label {
-    margin-bottom: 2.5pt !important;
-    font-size: 7.5pt !important;
-    color: #4B5563 !important;
+    display: inline !important;
+    margin: 0 4pt 0 0 !important;
+    font-size: 8.1pt !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+  }
+
+  .cv-skill-label::after {
+    content: ":" !important;
   }
 
   .cv-skill-tags {
-    gap: 3pt !important;
+    display: inline !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .cv-skill-tags li {
-    background: #F3F4F6 !important;
-    border: 0.5pt solid #D1D5DB !important;
-    color: #111827 !important;
-    font-size: 6.65pt !important;
-    line-height: 1.25 !important;
-    padding: 2pt 4pt !important;
-    border-radius: 3pt !important;
-    white-space: nowrap !important;
+    display: inline !important;
+    background: none !important;
+    border: 0 !important;
+    color: #1F2937 !important;
+    font-size: 8.1pt !important;
+    font-weight: 400 !important;
+    line-height: 1.32 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    white-space: normal !important;
   }
 
-  /* Projects index - crisp alignment with zero right-edge clipping */
+  .cv-skill-tags li:not(:last-child)::after {
+    content: ", " !important;
+  }
+
+  /* Single-column compact Projects list */
   .resume-index {
-    border-top: 0.5pt solid #D1D5DB !important;
+    border-top: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .resume-index li {
     display: flex !important;
-    align-items: center !important;
+    align-items: baseline !important;
     justify-content: space-between !important;
-    gap: 6pt !important;
-    padding: 3.6pt 1pt !important;
-    border-bottom: 0.5pt solid #E5E7EB !important;
+    gap: 8pt !important;
+    padding: 2.2pt 0 !important;
+    border-bottom: 0.4pt solid #E5E7EB !important;
+  }
+
+  .resume-index li:last-child {
+    border-bottom: 0 !important;
   }
 
   .cv-proj-info {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 0 5pt !important;
     min-width: 0 !important;
     flex: 1 1 auto !important;
-    gap: 1pt !important;
   }
 
   .cv-proj-info strong {
     font-size: 8.1pt !important;
-    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
     color: #111827 !important;
   }
 
+  .cv-proj-info strong::after {
+    content: " -" !important;
+    font-weight: 400 !important;
+    color: #6B7280 !important;
+  }
+
   .cv-proj-info span {
-    font-size: 6.9pt !important;
-    line-height: 1.22 !important;
-    color: #4B5563 !important;
+    font-size: 7.75pt !important;
+    line-height: 1.25 !important;
+    color: #374151 !important;
   }
 
   .resume-index-links {
-    gap: 5.5pt !important;
+    display: inline-flex !important;
+    gap: 6pt !important;
     flex: 0 0 auto !important;
-    padding-right: 1pt !important;
   }
 
   .resume-index-links a {
     min-height: auto !important;
-    font-size: 7.4pt !important;
-    line-height: 1.2 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.25 !important;
     white-space: nowrap !important;
     color: #0369A1 !important;
     text-decoration: none !important;
   }
 
-  /* Certifications 3x2 grid - balanced, fills single A4 page evenly */
+  /* Single-column linear Certifications list (no 3x2 boxes for ATS) */
   .certs-section {
-    margin-top: 12pt !important;
-    padding-top: 11pt !important;
-    border-top: 0.75pt solid #D1D5DB !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-top: 0 !important;
   }
 
   .cv-certs-head {
-    margin-bottom: 7pt !important;
-  }
-
-  .cv-certs-head h2 {
-    font-size: 11.75pt !important;
+    display: block !important;
     margin: 0 !important;
-    color: #111827 !important;
   }
 
   .cv-certs-count {
-    font-size: 7.75pt !important;
-    color: #4B5563 !important;
+    display: none !important;
   }
 
   .certs-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 7.5pt !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2.2pt !important;
     width: 100% !important;
   }
 
   .cert-item {
-    padding: 8pt 9pt 5.5pt !important;
-    gap: 3pt !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 8pt !important;
+    padding: 2pt 0 !important;
+    margin: 0 !important;
     min-width: 0 !important;
-    background: #FFFFFF !important;
-    border: 0.6pt solid #D1D5DB !important;
-    border-radius: 5pt !important;
+    background: none !important;
+    border: 0 !important;
+    border-bottom: 0.4pt solid #E5E7EB !important;
+    border-radius: 0 !important;
+  }
+
+  .cert-item:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .cert-item h3 {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    font-size: 8.1pt !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: #111827 !important;
   }
 
   .cert-item-issuer {
-    font-size: 7.1pt !important;
+    order: 2 !important;
+    flex: 1 1 auto !important;
+    font-size: 7.6pt !important;
     line-height: 1.25 !important;
     color: #4B5563 !important;
   }
 
-  .cert-item h3 {
-    font-size: 9.1pt !important;
-    line-height: 1.22 !important;
-    color: #111827 !important;
+  .cert-item-issuer::before {
+    content: "- " !important;
   }
 
+  /* Hide verbose card descriptions in print so all 6 certs stay ultra-scannable on page 1 */
   .cert-item p {
-    font-size: 7.4pt !important;
-    line-height: 1.35 !important;
-    color: #374151 !important;
+    display: none !important;
   }
 
   .cert-item-foot {
-    border-top: 0.5pt solid #E5E7EB !important;
+    order: 3 !important;
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: baseline !important;
+    gap: 7pt !important;
+    border-top: 0 !important;
     min-height: auto !important;
-    padding-top: 4.5pt !important;
-    margin-top: auto !important;
-    font-size: 7.25pt !important;
-    color: #4B5563 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 7.5pt !important;
+    color: #374151 !important;
+    white-space: nowrap !important;
   }
 
   .cert-item-foot a {
     min-height: auto !important;
-    font-size: 7.25pt !important;
+    font-size: 7.5pt !important;
     color: #0369A1 !important;
     text-decoration: none !important;
     white-space: nowrap !important;
